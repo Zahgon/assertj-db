@@ -24,24 +24,17 @@ import org.assertj.db.type.Value;
  */
 public class ShouldBeLessOrEqual extends BasicErrorMessageFactory {
 
-  /**
-   * Constructor.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   */
-  private ShouldBeLessOrEqual(Value actual, Object expected) {
-    super("%nExpecting:%n  <%s>%nto be less than or equal to %n  <%s>", actual.getValue(), expected);
-  }
+    /**
+     * Constructor.
+     *
+     * @param actual   The actual value in the failed assertion.
+     * @param expected The expected value to compare to.
+     */
+    private ShouldBeLessOrEqual(Value actual, Object expected) {
+        super("%nExpecting:%n  <%s>%nto be less than or equal to %n  <%s>", actual.getValue(), expected);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldBeLessOrEqual}</code>.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldBeLessOrEqual(Value actual, Object expected) {
-    return new ShouldBeLessOrEqual(actual, expected);
-  }
+    public static ErrorMessageFactory shouldBeLessOrEqual(Value actual, Object expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

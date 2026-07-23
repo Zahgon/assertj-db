@@ -13,9 +13,7 @@
 package org.assertj.db.output;
 
 import static org.assertj.db.util.Descriptions.getRowValueDescription;
-
 import java.util.List;
-
 import org.assertj.db.exception.AssertJDBException;
 import org.assertj.db.navigation.PositionWithColumns;
 import org.assertj.db.navigation.element.RowElement;
@@ -29,88 +27,57 @@ import org.assertj.db.type.Value;
  *
  * @author Régis Pouiller
  */
-public class ChangeRowOutputter
-  extends AbstractOutputterWithOriginWithColumnsAndRowsFromChange<ChangeRowOutputter, ChangeOutputter>
-  implements RowElement,
-  OriginWithValuesFromRow<ChangesOutputter, ChangeOutputter, ChangeColumnOutputter, ChangeRowOutputter, ChangeRowValueOutputter> {
+public class ChangeRowOutputter extends AbstractOutputterWithOriginWithColumnsAndRowsFromChange<ChangeRowOutputter, ChangeOutputter> implements RowElement, OriginWithValuesFromRow<ChangesOutputter, ChangeOutputter, ChangeColumnOutputter, ChangeRowOutputter, ChangeRowValueOutputter> {
 
-  /**
-   * Position of navigation to value.
-   */
-  private final PositionWithColumns<ChangeRowOutputter, ChangeRowValueOutputter, Value> valuePosition;
+    /**
+     * Position of navigation to value.
+     */
+    private final PositionWithColumns<ChangeRowOutputter, ChangeRowValueOutputter, Value> valuePosition;
 
-  /**
-   * The actual row on which the output is.
-   */
-  private final Row row;
+    /**
+     * The actual row on which the output is.
+     */
+    private final Row row;
 
-  /**
-   * Constructor.
-   *
-   * @param origin The output of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param row    The {@link Row} on which are the displays.
-   */
-  public ChangeRowOutputter(ChangeOutputter origin, Row row) {
-    super(ChangeRowOutputter.class, origin);
-    this.row = row;
-    valuePosition = new PositionWithColumns<ChangeRowOutputter, ChangeRowValueOutputter, Value>(this, ChangeRowValueOutputter.class) {
-      @Override
-      protected String getDescription(int index) {
-        List<String> columnsNameList = ChangeRowOutputter.this.row.getColumnsNameList();
-        String columnName = columnsNameList.get(index);
-        return getRowValueDescription(info, index, columnName);
-      }
-    };
-  }
+    /**
+     * Constructor.
+     *
+     * @param origin The output of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param row    The {@link Row} on which are the displays.
+     */
+    public ChangeRowOutputter(ChangeOutputter origin, Row row) {
+        super(ChangeRowOutputter.class, origin);
+        this.row = row;
+        valuePosition = new PositionWithColumns<ChangeRowOutputter, ChangeRowValueOutputter, Value>(this, ChangeRowValueOutputter.class) {
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowValueOutputter value() {
-    if (row == null) {
-      throw new AssertJDBException("Row do not exist");
+            @Override
+            protected String getDescription(int index) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
     }
-    return valuePosition.getInstance(row.getValuesList()).withType(outputType);
-  }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowValueOutputter value(int index) {
-    if (row == null) {
-      throw new AssertJDBException("Row do not exist");
+    @Override
+    public ChangeRowValueOutputter value() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return valuePosition.getInstance(row.getValuesList(), index).withType(outputType);
-  }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowValueOutputter value(String columnName) {
-    if (row == null) {
-      throw new AssertJDBException("Row do not exist");
+    @Override
+    public ChangeRowValueOutputter value(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return valuePosition.getInstance(row.getValuesList(), row.getColumnsNameList(),
-      columnName, row.getColumnLetterCase()).withType(outputType);
-  }
 
-  /**
-   * Returns to level of output methods on a {@link org.assertj.db.type.Change}.
-   *
-   * @return a object of output methods on a {@link org.assertj.db.type.Change}.
-   */
-  public ChangeOutputter returnToChange() {
-    return returnToOrigin();
-  }
+    @Override
+    public ChangeRowValueOutputter value(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  protected String getOutput(Output outputType) {
-    return outputType.getRowOutput(info, row);
-  }
+    public ChangeOutputter returnToChange() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    protected String getOutput(Output outputType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

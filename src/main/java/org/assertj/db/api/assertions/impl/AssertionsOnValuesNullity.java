@@ -14,9 +14,7 @@ package org.assertj.db.api.assertions.impl;
 
 import static org.assertj.db.error.ShouldContainsOnlyNotNull.shouldContainsOnlyNotNull;
 import static org.assertj.db.error.ShouldContainsOnlyNull.shouldContainsOnlyNull;
-
 import java.util.List;
-
 import org.assertj.core.api.WritableAssertionInfo;
 import org.assertj.core.internal.Failures;
 import org.assertj.db.api.AbstractAssert;
@@ -31,59 +29,23 @@ import org.assertj.db.type.Value;
  */
 public class AssertionsOnValuesNullity {
 
-  /**
-   * To notice failures in the assertion.
-   */
-  private static final Failures failures = Failures.instance();
+    /**
+     * To notice failures in the assertion.
+     */
+    private static final Failures failures = Failures.instance();
 
-  /**
-   * Private constructor.
-   */
-  private AssertionsOnValuesNullity() {
-    // Empty
-  }
-
-  /**
-   * Verifies that all the values of the column are {@code null}.
-   *
-   * @param <A>        The type of the assertion which call this method.
-   * @param assertion  The assertion which call this method.
-   * @param info       Writable information about an assertion.
-   * @param valuesList The list of values.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If at least one of the values of the column are not {@code null}.
-   */
-  public static <A extends AbstractAssert<?>> A hasOnlyNullValues(A assertion, WritableAssertionInfo info,
-                                                                  List<Value> valuesList) {
-    int index = 0;
-    for (Value value : valuesList) {
-      if (value.getValue() != null) {
-        throw failures.failure(info, shouldContainsOnlyNull(index));
-      }
-      index++;
+    /**
+     * Private constructor.
+     */
+    private AssertionsOnValuesNullity() {
+        // Empty
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that all the values of the column are not {@code null}.
-   *
-   * @param <A>        The type of the assertion which call this method.
-   * @param assertion  The assertion which call this method.
-   * @param info       Writable information about an assertion.
-   * @param valuesList The list of values.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If at least one of the values of the column are {@code null}.
-   */
-  public static <A extends AbstractAssert<?>> A hasOnlyNotNullValues(A assertion, WritableAssertionInfo info,
-                                                                     List<Value> valuesList) {
-    int index = 0;
-    for (Value value : valuesList) {
-      if (value.getValue() == null) {
-        throw failures.failure(info, shouldContainsOnlyNotNull(index));
-      }
-      index++;
+    public static <A extends AbstractAssert<?>> A hasOnlyNullValues(A assertion, WritableAssertionInfo info, List<Value> valuesList) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
+
+    public static <A extends AbstractAssert<?>> A hasOnlyNotNullValues(A assertion, WritableAssertionInfo info, List<Value> valuesList) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

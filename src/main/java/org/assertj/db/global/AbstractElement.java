@@ -24,69 +24,49 @@ import org.assertj.core.description.Description;
  *            for more details.
  * @author Régis Pouiller
  */
-public abstract class AbstractElement<E extends AbstractElement<E>>
-  implements Descriptable<E> {
+public abstract class AbstractElement<E extends AbstractElement<E>> implements Descriptable<E> {
 
-  /**
-   * Writable information about an element.
-   */
-  protected final WritableAssertionInfo info;
+    /**
+     * Writable information about an element.
+     */
+    protected final WritableAssertionInfo info;
 
-  /**
-   * Class of the assertion.
-   */
-  protected final E myself;
+    /**
+     * Class of the assertion.
+     */
+    protected final E myself;
 
-  /**
-   * Constructor.
-   *
-   * @param selfType Class of this assertion class : a sub-class of {@code AbstractElement}.
-   */
-  protected AbstractElement(Class<E> selfType) {
-    myself = selfType.cast(this);
-    info = new WritableAssertionInfo();
-  }
+    /**
+     * Constructor.
+     *
+     * @param selfType Class of this assertion class : a sub-class of {@code AbstractElement}.
+     */
+    protected AbstractElement(Class<E> selfType) {
+        myself = selfType.cast(this);
+        info = new WritableAssertionInfo();
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public E as(String description, Object... args) {
-    return describedAs(description, args);
-  }
+    @Override
+    public E as(String description, Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public E as(Description description) {
-    return describedAs(description);
-  }
+    @Override
+    public E as(Description description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public E describedAs(String description, Object... args) {
-    info.description(description, args);
-    return myself;
-  }
+    @Override
+    public E describedAs(String description, Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public E describedAs(Description description) {
-    info.description(description);
-    return myself;
-  }
+    @Override
+    public E describedAs(Description description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns the information about an element.
-   *
-   * @return The information about an element.
-   */
-  public final WritableAssertionInfo getInfo() {
-    return info;
-  }
+    public final WritableAssertionInfo getInfo() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -13,7 +13,6 @@
 package org.assertj.db.output;
 
 import static org.assertj.db.util.Descriptions.getDescription;
-
 import org.assertj.db.type.Changes;
 import org.assertj.db.type.Request;
 import org.assertj.db.type.Table;
@@ -26,40 +25,22 @@ import org.assertj.db.type.Table;
  */
 public class Outputs {
 
-  /**
-   * Private constructor of the entry point.
-   */
-  private Outputs() {
-    // empty
-  }
+    /**
+     * Private constructor of the entry point.
+     */
+    private Outputs() {
+        // empty
+    }
 
-  /**
-   * Creates a new instance of {@link TableOutputter}.
-   *
-   * @param table The table to output on.
-   * @return The created output object.
-   */
-  public static TableOutputter output(Table table) {
-    return new TableOutputter(table).as(getDescription(table));
-  }
+    public static TableOutputter output(Table table) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a new instance of {@link RequestOutputter}.
-   *
-   * @param request The request to output on.
-   * @return The created output object.
-   */
-  public static RequestOutputter output(Request request) {
-    return new RequestOutputter(request).as(getDescription(request));
-  }
+    public static RequestOutputter output(Request request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a new instance of {@link ChangesOutputter}.
-   *
-   * @param changes The changes to output on.
-   * @return The created output object.
-   */
-  public static ChangesOutputter output(Changes changes) {
-    return new ChangesOutputter(changes).as(getDescription(changes));
-  }
+    public static ChangesOutputter output(Changes changes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

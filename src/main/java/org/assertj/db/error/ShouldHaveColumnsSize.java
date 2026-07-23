@@ -22,24 +22,17 @@ import org.assertj.core.error.ErrorMessageFactory;
  */
 public class ShouldHaveColumnsSize extends BasicErrorMessageFactory {
 
-  /**
-   * Constructor.
-   *
-   * @param actualSize   the size of {@code actual}.
-   * @param expectedSize the expected size.
-   */
-  private ShouldHaveColumnsSize(int actualSize, int expectedSize) {
-    super("%nExpecting size (number of columns) to be equal to :%n   <%s>%nbut was:%n   <%s>", expectedSize, actualSize);
-  }
+    /**
+     * Constructor.
+     *
+     * @param actualSize   the size of {@code actual}.
+     * @param expectedSize the expected size.
+     */
+    private ShouldHaveColumnsSize(int actualSize, int expectedSize) {
+        super("%nExpecting size (number of columns) to be equal to :%n   <%s>%nbut was:%n   <%s>", expectedSize, actualSize);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveColumnsSize}</code>.
-   *
-   * @param actualSize   the size of {@code actual}.
-   * @param expectedSize the expected size.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldHaveColumnsSize(int actualSize, int expectedSize) {
-    return new ShouldHaveColumnsSize(actualSize, expectedSize);
-  }
+    public static ErrorMessageFactory shouldHaveColumnsSize(int actualSize, int expectedSize) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

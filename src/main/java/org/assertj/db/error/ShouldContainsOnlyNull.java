@@ -22,22 +22,16 @@ import org.assertj.core.error.ErrorMessageFactory;
  */
 public class ShouldContainsOnlyNull extends BasicErrorMessageFactory {
 
-  /**
-   * Constructor.
-   *
-   * @param index The index of value in the failed assertion.
-   */
-  private ShouldContainsOnlyNull(int index) {
-    super("%nExpecting to contain only null:%nbut contains not null at index: %s", index);
-  }
+    /**
+     * Constructor.
+     *
+     * @param index The index of value in the failed assertion.
+     */
+    private ShouldContainsOnlyNull(int index) {
+        super("%nExpecting to contain only null:%nbut contains not null at index: %s", index);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldContainsOnlyNull}</code>.
-   *
-   * @param index The index of value in the failed assertion.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldContainsOnlyNull(int index) {
-    return new ShouldContainsOnlyNull(index);
-  }
+    public static ErrorMessageFactory shouldContainsOnlyNull(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

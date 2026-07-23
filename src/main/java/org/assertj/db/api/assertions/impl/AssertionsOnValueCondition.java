@@ -25,67 +25,30 @@ import org.assertj.db.type.Value;
  */
 public class AssertionsOnValueCondition {
 
-  /**
-   * Assertions for {@code Object}s provided by assertj-core.
-   */
-  private static final Conditions conditions = Conditions.instance();
+    /**
+     * Assertions for {@code Object}s provided by assertj-core.
+     */
+    private static final Conditions conditions = Conditions.instance();
 
-  /**
-   * Private constructor.
-   */
-  private AssertionsOnValueCondition() {
-    // Empty
-  }
+    /**
+     * Private constructor.
+     */
+    private AssertionsOnValueCondition() {
+        // Empty
+    }
 
-  /**
-   * Verifies that the value match with condition.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param value     The value.
-   * @param condition The condition to use for validation.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the value is not equal to the number in parameter.
-   */
-  @SuppressWarnings("unchecked")
-  public static <A extends AbstractAssert<?>> A is(A assertion, WritableAssertionInfo info, Value value, Condition<?> condition) {
-    conditions.assertIs(info, value.getValue(), (Condition<? super Object>) condition);
-    return assertion;
-  }
+    @SuppressWarnings("unchecked")
+    public static <A extends AbstractAssert<?>> A is(A assertion, WritableAssertionInfo info, Value value, Condition<?> condition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Verifies that the value not match with condition.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param value     The value.
-   * @param condition The condition to use for validation.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the value is not equal to the number in parameter.
-   */
-  @SuppressWarnings("unchecked")
-  public static <A extends AbstractAssert<?>> A isNot(A assertion, WritableAssertionInfo info, Value value, Condition<?> condition) {
-    conditions.assertIsNot(info, value.getValue(), (Condition<? super Object>) condition);
-    return assertion;
-  }
+    @SuppressWarnings("unchecked")
+    public static <A extends AbstractAssert<?>> A isNot(A assertion, WritableAssertionInfo info, Value value, Condition<?> condition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Verifies that the value satisfies with condition.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param value     The value.
-   * @param condition The condition to use for validation.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the value is not equal to the number in parameter.
-   */
-  @SuppressWarnings("unchecked")
-  public static <A extends AbstractAssert<?>> A satisfies(A assertion, WritableAssertionInfo info, Value value, Condition<?> condition) {
-    conditions.assertSatisfies(info, value.getValue(), (Condition<? super Object>) condition);
-    return assertion;
-  }
-
+    @SuppressWarnings("unchecked")
+    public static <A extends AbstractAssert<?>> A satisfies(A assertion, WritableAssertionInfo info, Value value, Condition<?> condition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

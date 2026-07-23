@@ -20,23 +20,19 @@ import org.assertj.db.type.Request;
  *
  * @author Régis Pouiller
  */
-public class RequestOutputter extends
-  AbstractDbOutputter<Request, RequestOutputter, RequestColumnOutputter, RequestColumnValueOutputter, RequestRowOutputter, RequestRowValueOutputter> {
+public class RequestOutputter extends AbstractDbOutputter<Request, RequestOutputter, RequestColumnOutputter, RequestColumnValueOutputter, RequestRowOutputter, RequestRowValueOutputter> {
 
-  /**
-   * Constructor.
-   *
-   * @param request Request on which the output is.
-   */
-  RequestOutputter(Request request) {
-    super(request, RequestOutputter.class, RequestColumnOutputter.class, RequestRowOutputter.class);
-  }
+    /**
+     * Constructor.
+     *
+     * @param request Request on which the output is.
+     */
+    RequestOutputter(Request request) {
+        super(request, RequestOutputter.class, RequestColumnOutputter.class, RequestRowOutputter.class);
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  protected String getOutput(Output outputType) {
-    return outputType.getRequestOutput(info, actual);
-  }
+    @Override
+    protected String getOutput(Output outputType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

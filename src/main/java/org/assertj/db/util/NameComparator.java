@@ -13,7 +13,6 @@
 package org.assertj.db.util;
 
 import java.util.List;
-
 import org.assertj.db.type.lettercase.CaseComparison;
 
 /**
@@ -24,44 +23,16 @@ import org.assertj.db.type.lettercase.CaseComparison;
  */
 public enum NameComparator {
 
-  /**
-   * The singleton
-   */
-  INSTANCE;
+    /**
+     * The singleton
+     */
+    INSTANCE;
 
-  /**
-   * Returns if {@code namesList} contains {@code name} by comparing using {@code comparison}.
-   *
-   * @param namesList  List of names which can contain the {@code name}.
-   * @param name       The name to search.
-   * @param comparison Case comparison to compare the name.
-   * @return The result.
-   */
-  public boolean contains(List<String> namesList, String name, CaseComparison comparison) {
-    for (String nameInTheList : namesList) {
-      if (comparison.isEqual(nameInTheList, name)) {
-        return true;
-      }
+    public boolean contains(List<String> namesList, String name, CaseComparison comparison) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return false;
-  }
 
-  /**
-   * Returns the index of {@code name}in {@code namesList} by comparing using {@code comparison}.
-   *
-   * @param namesList  List of names which can contain the {@code name}.
-   * @param name       The name to search.
-   * @param comparison Case comparison to compare the name.
-   * @return The result.
-   */
-  public int indexOf(List<String> namesList, String name, CaseComparison comparison) {
-    int index = 0;
-    for (String nameInTheList : namesList) {
-      if (comparison.isEqual(nameInTheList, name)) {
-        return index;
-      }
-      index++;
+    public int indexOf(List<String> namesList, String name, CaseComparison comparison) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return -1;
-  }
 }

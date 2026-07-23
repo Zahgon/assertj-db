@@ -13,13 +13,11 @@
 package org.assertj.db.api;
 
 import static org.assertj.db.util.Descriptions.getDescription;
-
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-
 import org.assertj.db.exception.AssertJDBException;
 import org.assertj.db.type.Changes;
 import org.assertj.db.type.ConnectionProvider;
@@ -105,107 +103,51 @@ import org.assertj.db.type.Table;
  */
 public final class Assertions {
 
-  /**
-   * Private constructor of the entry point.
-   */
-  private Assertions() {
-    // empty
-  }
-
-  /**
-   * Creates a new instance of {@link TableAssert}.
-   *
-   * @param table The table to assert on.
-   * @return The created assertion object.
-   */
-  public static TableAssert assertThat(Table table) {
-    return new TableAssert(table).as(getDescription(table));
-  }
-
-  /**
-   * Creates a new instance of {@link RequestAssert}.
-   *
-   * @param request The request to assert on.
-   * @return The created assertion object.
-   */
-  public static RequestAssert assertThat(Request request) {
-    return new RequestAssert(request).as(getDescription(request));
-  }
-
-  /**
-   * Creates a new instance of {@link ChangesAssert}.
-   *
-   * @param changes The changes to assert on.
-   * @return The created assertion object.
-   */
-  public static ChangesAssert assertThat(Changes changes) {
-    return new ChangesAssert(changes).as(getDescription(changes));
-  }
-
-  /**
-   * Reads the bytes from an {@link InputStream}.
-   *
-   * @param inputStream The {@link InputStream}
-   * @return A array of {@code byte}
-   * @throws AssertJDBException If triggered, this exception wrap a possible {@link IOException} during the loading.
-   */
-  private static byte[] read(InputStream inputStream) {
-    try {
-      ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-
-      int byteInt = inputStream.read();
-      while (byteInt != -1) {
-        byteArrayOutputStream.write(byteInt);
-        byteInt = inputStream.read();
-      }
-
-      return byteArrayOutputStream.toByteArray();
-    } catch (IOException e) {
-      throw new AssertJDBException(e);
-    }
-  }
-
-  /**
-   * Reads the bytes from a file and returns them.
-   *
-   * @param file The {@link File}
-   * @return The bytes of the file.
-   * @throws NullPointerException If the {@code file} field is {@code null}.
-   * @throws AssertJDBException   If triggered, this exception wrap a possible {@link IOException} during the loading.
-   */
-  public static byte[] bytesContentOf(File file) {
-    if (file == null) {
-      throw new NullPointerException("File must be not null");
+    /**
+     * Private constructor of the entry point.
+     */
+    private Assertions() {
+        // empty
     }
 
-    try (InputStream inputStream = new FileInputStream(file)) {
-      return read(inputStream);
-    } catch (IOException e) {
-      throw new AssertJDBException(e);
-    }
-  }
-
-  /**
-   * Reads the bytes from a file in the classpath and returns them.
-   *
-   * @param resource The name of the file in the classpath.
-   * @return The bytes of the file.
-   * @throws NullPointerException If the {@code resource} field is {@code null}.
-   */
-  public static byte[] bytesContentFromClassPathOf(String resource) {
-    if (resource == null) {
-      throw new NullPointerException("Resource must be not null");
+    public static TableAssert assertThat(Table table) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    ClassLoader classLoader = Assertions.class.getClassLoader();
-    try (InputStream inputStream = classLoader.getResourceAsStream(resource)) {
-      if (inputStream == null) {
-        throw new AssertJDBException("Resource %s not found in the classpath", resource);
-      }
-
-      return read(inputStream);
-    } catch (IOException e) {
-      throw new AssertJDBException(e);
+    public static RequestAssert assertThat(Request request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    public static ChangesAssert assertThat(Changes changes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Reads the bytes from an {@link InputStream}.
+     *
+     * @param inputStream The {@link InputStream}
+     * @return A array of {@code byte}
+     * @throws AssertJDBException If triggered, this exception wrap a possible {@link IOException} during the loading.
+     */
+    private static byte[] read(InputStream inputStream) {
+        try {
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            int byteInt = inputStream.read();
+            while (byteInt != -1) {
+                byteArrayOutputStream.write(byteInt);
+                byteInt = inputStream.read();
+            }
+            return byteArrayOutputStream.toByteArray();
+        } catch (IOException e) {
+            throw new AssertJDBException(e);
+        }
+    }
+
+    public static byte[] bytesContentOf(File file) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static byte[] bytesContentFromClassPathOf(String resource) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

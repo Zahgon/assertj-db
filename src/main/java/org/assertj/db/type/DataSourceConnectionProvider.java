@@ -15,7 +15,6 @@ package org.assertj.db.type;
 import java.sql.Connection;
 import java.sql.SQLException;
 import javax.sql.DataSource;
-
 import org.assertj.db.type.lettercase.LetterCase;
 
 /**
@@ -27,29 +26,20 @@ import org.assertj.db.type.lettercase.LetterCase;
  */
 public class DataSourceConnectionProvider extends AbstractConnectionProvider {
 
-  private final DataSource dataSource;
+    private final DataSource dataSource;
 
-  DataSourceConnectionProvider(DataSource dataSource,
-                               Class<? extends SchemaMetadata> schemaMetadataType,
-                               LetterCase tableLetterCase, LetterCase columnLetterCase, LetterCase primaryKeyLetterCase) {
+    DataSourceConnectionProvider(DataSource dataSource, Class<? extends SchemaMetadata> schemaMetadataType, LetterCase tableLetterCase, LetterCase columnLetterCase, LetterCase primaryKeyLetterCase) {
+        super(schemaMetadataType, tableLetterCase, columnLetterCase, primaryKeyLetterCase);
+        this.dataSource = dataSource;
+    }
 
-    super(schemaMetadataType, tableLetterCase, columnLetterCase, primaryKeyLetterCase);
-    this.dataSource = dataSource;
-  }
+    @Override
+    public Connection getConnection() throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public Connection getConnection() throws SQLException {
-    return dataSource.getConnection();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String toString() {
-    return "data source";
-  }
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -17,7 +17,6 @@ import static org.assertj.db.error.ShouldHaveRowsSizeGreater.shouldHaveRowsSizeG
 import static org.assertj.db.error.ShouldHaveRowsSizeGreaterOrEqual.shouldHaveRowsSizeGreaterOrEqual;
 import static org.assertj.db.error.ShouldHaveRowsSizeLess.shouldHaveRowsSizeLess;
 import static org.assertj.db.error.ShouldHaveRowsSizeLessOrEqual.shouldHaveRowsSizeLessOrEqual;
-
 import org.assertj.core.api.WritableAssertionInfo;
 import org.assertj.core.internal.Failures;
 import org.assertj.db.api.AbstractAssert;
@@ -30,114 +29,35 @@ import org.assertj.db.api.AbstractAssert;
  */
 public class AssertionsOnNumberOfRows {
 
-  /**
-   * To notice failures in the assertion.
-   */
-  private static final Failures failures = Failures.instance();
+    /**
+     * To notice failures in the assertion.
+     */
+    private static final Failures failures = Failures.instance();
 
-  /**
-   * Private constructor.
-   */
-  private AssertionsOnNumberOfRows() {
-    // Empty
-  }
-
-  /**
-   * Verifies that the number of rows is equal to the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param size      The size of the column.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of rows is different to the number in parameter.
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfRows(A assertion, WritableAssertionInfo info, int size,
-                                                                int expected) {
-    if (size != expected) {
-      throw failures.failure(info, shouldHaveRowsSize(size, expected));
+    /**
+     * Private constructor.
+     */
+    private AssertionsOnNumberOfRows() {
+        // Empty
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that the number of rows is greater than the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param size      The size of the row.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of rows is less than or equal to the number in parameter.
-   * @since 1.1.0
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfRowsGreaterThan(A assertion, WritableAssertionInfo info, int size,
-                                                                           int expected) {
-    if (size <= expected) {
-      throw failures.failure(info, shouldHaveRowsSizeGreater(size, expected));
+    public static <A extends AbstractAssert<?>> A hasNumberOfRows(A assertion, WritableAssertionInfo info, int size, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that the number of rows is less than the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param size      The size of the row.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of rows is greater than or equal to the number in parameter.
-   * @since 1.1.0
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfRowsLessThan(A assertion, WritableAssertionInfo info, int size,
-                                                                        int expected) {
-    if (size >= expected) {
-      throw failures.failure(info, shouldHaveRowsSizeLess(size, expected));
+    public static <A extends AbstractAssert<?>> A hasNumberOfRowsGreaterThan(A assertion, WritableAssertionInfo info, int size, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that the number of rows is greater than or equal to the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param size      The size of the row.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of rows is less than the number in parameter.
-   * @since 1.1.0
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfRowsGreaterThanOrEqualTo(A assertion, WritableAssertionInfo info, int size,
-                                                                                    int expected) {
-    if (size < expected) {
-      throw failures.failure(info, shouldHaveRowsSizeGreaterOrEqual(size, expected));
+    public static <A extends AbstractAssert<?>> A hasNumberOfRowsLessThan(A assertion, WritableAssertionInfo info, int size, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that the number of rows is less than or equal to the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param size      The size of the row.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of rows is greater than the number in parameter.
-   * @since 1.1.0
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfRowsLessThanOrEqualTo(A assertion, WritableAssertionInfo info, int size,
-                                                                                 int expected) {
-    if (size > expected) {
-      throw failures.failure(info, shouldHaveRowsSizeLessOrEqual(size, expected));
+    public static <A extends AbstractAssert<?>> A hasNumberOfRowsGreaterThanOrEqualTo(A assertion, WritableAssertionInfo info, int size, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
+
+    public static <A extends AbstractAssert<?>> A hasNumberOfRowsLessThanOrEqualTo(A assertion, WritableAssertionInfo info, int size, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

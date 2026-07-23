@@ -22,24 +22,17 @@ import org.assertj.core.error.ErrorMessageFactory;
  */
 public class ShouldHavePksValues extends BasicErrorMessageFactory {
 
-  /**
-   * Constructor.
-   *
-   * @param values         The values of the columns.
-   * @param expectedValues The expected values of the columns.
-   */
-  private ShouldHavePksValues(Object[] values, Object[] expectedValues) {
-    super("%nExpecting :%n  %s%nto be the values of the columns of the primary keys but was:%n  %s", expectedValues, values);
-  }
+    /**
+     * Constructor.
+     *
+     * @param values         The values of the columns.
+     * @param expectedValues The expected values of the columns.
+     */
+    private ShouldHavePksValues(Object[] values, Object[] expectedValues) {
+        super("%nExpecting :%n  %s%nto be the values of the columns of the primary keys but was:%n  %s", expectedValues, values);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldHavePksValues}</code>.
-   *
-   * @param values         The values of the columns.
-   * @param expectedValues The expected values of the columns.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldHavePksValues(Object[] values, Object[] expectedValues) {
-    return new ShouldHavePksValues(values, expectedValues);
-  }
+    public static ErrorMessageFactory shouldHavePksValues(Object[] values, Object[] expectedValues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

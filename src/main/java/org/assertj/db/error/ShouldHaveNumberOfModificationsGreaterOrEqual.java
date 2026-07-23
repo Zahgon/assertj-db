@@ -22,24 +22,17 @@ import org.assertj.core.error.ErrorMessageFactory;
  */
 public class ShouldHaveNumberOfModificationsGreaterOrEqual extends BasicErrorMessageFactory {
 
-  /**
-   * Constructor.
-   *
-   * @param numberOfModifications The number of modifications.
-   * @param expectedNumber        The expected number of modifications.
-   */
-  private ShouldHaveNumberOfModificationsGreaterOrEqual(int numberOfModifications, int expectedNumber) {
-    super("%nExpecting :%n  number of modifications is greater than or equal to %s%nbut was:%n  %s", expectedNumber, numberOfModifications);
-  }
+    /**
+     * Constructor.
+     *
+     * @param numberOfModifications The number of modifications.
+     * @param expectedNumber        The expected number of modifications.
+     */
+    private ShouldHaveNumberOfModificationsGreaterOrEqual(int numberOfModifications, int expectedNumber) {
+        super("%nExpecting :%n  number of modifications is greater than or equal to %s%nbut was:%n  %s", expectedNumber, numberOfModifications);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveNumberOfModificationsGreaterOrEqual}</code>.
-   *
-   * @param numberOfModifications The number of modifications.
-   * @param expectedNumber        The expected number of modifications.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldHaveNumberOfModificationsGreaterOrEqual(int numberOfModifications, int expectedNumber) {
-    return new ShouldHaveNumberOfModificationsGreaterOrEqual(numberOfModifications, expectedNumber);
-  }
+    public static ErrorMessageFactory shouldHaveNumberOfModificationsGreaterOrEqual(int numberOfModifications, int expectedNumber) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

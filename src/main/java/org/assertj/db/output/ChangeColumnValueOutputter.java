@@ -21,50 +21,34 @@ import org.assertj.db.type.Value;
  *
  * @author Régis Pouiller
  */
-public class ChangeColumnValueOutputter
-  extends AbstractOutputterWithValues<ChangeColumnValueOutputter, ChangeColumnOutputter>
-  implements ToValueFromColumn<ChangeColumnValueOutputter> {
+public class ChangeColumnValueOutputter extends AbstractOutputterWithValues<ChangeColumnValueOutputter, ChangeColumnOutputter> implements ToValueFromColumn<ChangeColumnValueOutputter> {
 
-  /**
-   * Constructor.
-   *
-   * @param origin The output of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param value  The value on which are the displays.
-   */
-  public ChangeColumnValueOutputter(ChangeColumnOutputter origin, Value value) {
-    super(ChangeColumnValueOutputter.class, origin, value);
-  }
+    /**
+     * Constructor.
+     *
+     * @param origin The output of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param value  The value on which are the displays.
+     */
+    public ChangeColumnValueOutputter(ChangeColumnOutputter origin, Value value) {
+        super(ChangeColumnValueOutputter.class, origin, value);
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnValueOutputter valueAtStartPoint() {
-    return origin.valueAtStartPoint();
-  }
+    @Override
+    public ChangeColumnValueOutputter valueAtStartPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnValueOutputter valueAtEndPoint() {
-    return origin.valueAtEndPoint();
-  }
+    @Override
+    public ChangeColumnValueOutputter valueAtEndPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns to level of output methods on a {@link org.assertj.db.type.Column}.
-   *
-   * @return a object of output methods on a {@link org.assertj.db.type.Column}.
-   */
-  public ChangeColumnOutputter returnToColumn() {
-    return returnToOrigin();
-  }
+    public ChangeColumnOutputter returnToColumn() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  protected String getOutput(Output outputType) {
-    return outputType.getValueOutput(info, value);
-  }
+    @Override
+    protected String getOutput(Output outputType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

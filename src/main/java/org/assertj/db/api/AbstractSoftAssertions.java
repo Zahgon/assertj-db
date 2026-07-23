@@ -13,7 +13,6 @@
 package org.assertj.db.api;
 
 import java.util.List;
-
 import org.assertj.core.util.Lists;
 
 /**
@@ -23,17 +22,17 @@ import org.assertj.core.util.Lists;
  */
 class AbstractSoftAssertions {
 
-  private final SoftProxies proxies = new SoftProxies();
+    private final SoftProxies proxies = new SoftProxies();
 
-  <T, V> V proxy(Class<V> assertClass, Class<T> actualClass, T actual) {
-    return this.proxies.create(assertClass, actualClass, actual);
-  }
+    <T, V> V proxy(Class<V> assertClass, Class<T> actualClass, T actual) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  List<Throwable> errorsCollected() {
-    return Lists.newArrayList(this.proxies.errorsCollected());
-  }
+    List<Throwable> errorsCollected() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  boolean wasSuccess() {
-    return this.proxies.wasSuccess();
-  }
+    boolean wasSuccess() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

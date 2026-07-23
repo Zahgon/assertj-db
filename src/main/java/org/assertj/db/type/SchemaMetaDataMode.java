@@ -19,30 +19,25 @@ package org.assertj.db.type;
  * @since 3.0.0
  */
 public enum SchemaMetaDataMode {
-  /**
-   * Retrieve schema metadata only once and keep in memory for all duration of connection provider.
-   * To use when database schema is not modified during tests.
-   */
-  STATIC(CachedSchemaMetaData.class),
-  /**
-   * Retrieve schema metadata each time is required.
-   * To use when database schema is modified during tests.
-   */
-  DYNAMIC(FromConnectionSchemaMetadata.class);
 
+    /**
+     * Retrieve schema metadata only once and keep in memory for all duration of connection provider.
+     * To use when database schema is not modified during tests.
+     */
+    STATIC(CachedSchemaMetaData.class),
+    /**
+     * Retrieve schema metadata each time is required.
+     * To use when database schema is modified during tests.
+     */
+    DYNAMIC(FromConnectionSchemaMetadata.class);
 
-  private final Class<? extends SchemaMetadata> type;
+    private final Class<? extends SchemaMetadata> type;
 
-  SchemaMetaDataMode(Class<? extends SchemaMetadata> type) {
-    this.type = type;
-  }
+    SchemaMetaDataMode(Class<? extends SchemaMetadata> type) {
+        this.type = type;
+    }
 
-  /**
-   * Return the underline java type that implement the strategy.
-   *
-   * @return Class to use for instantiate the schema retriever.
-   */
-  Class<? extends SchemaMetadata> getType() {
-    return type;
-  }
+    Class<? extends SchemaMetadata> getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

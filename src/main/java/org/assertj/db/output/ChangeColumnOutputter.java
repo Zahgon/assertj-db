@@ -14,7 +14,6 @@ package org.assertj.db.output;
 
 import static org.assertj.db.util.Descriptions.getColumnValueAtEndPointDescription;
 import static org.assertj.db.util.Descriptions.getColumnValueAtStartPointDescription;
-
 import org.assertj.db.navigation.PositionWithPoints;
 import org.assertj.db.navigation.element.ColumnElement;
 import org.assertj.db.navigation.origin.OriginWithValuesFromColumn;
@@ -26,88 +25,71 @@ import org.assertj.db.type.Value;
  *
  * @author Régis Pouiller
  */
-public class ChangeColumnOutputter
-  extends AbstractOutputterWithOriginWithColumnsAndRowsFromChange<ChangeColumnOutputter, ChangeOutputter>
-  implements ColumnElement,
-  OriginWithValuesFromColumn<ChangesOutputter, ChangeOutputter, ChangeColumnOutputter, ChangeRowOutputter, ChangeColumnValueOutputter> {
+public class ChangeColumnOutputter extends AbstractOutputterWithOriginWithColumnsAndRowsFromChange<ChangeColumnOutputter, ChangeOutputter> implements ColumnElement, OriginWithValuesFromColumn<ChangesOutputter, ChangeOutputter, ChangeColumnOutputter, ChangeRowOutputter, ChangeColumnValueOutputter> {
 
-  /**
-   * The name of the column.
-   */
-  private final String columnName;
-  /**
-   * The actual value at start point.
-   */
-  private final Value valueAtStartPoint;
+    /**
+     * The name of the column.
+     */
+    private final String columnName;
 
-  /**
-   * The actual value at end point.
-   */
-  private final Value valueAtEndPoint;
+    /**
+     * The actual value at start point.
+     */
+    private final Value valueAtStartPoint;
 
-  /**
-   * Position of navigation to row.
-   */
-  private final PositionWithPoints<ChangeColumnOutputter, ChangeColumnValueOutputter, Value> valuePosition;
+    /**
+     * The actual value at end point.
+     */
+    private final Value valueAtEndPoint;
 
-  /**
-   * Constructor.
-   *
-   * @param columnName        The column name.
-   * @param origin            The output of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param valueAtStartPoint The value at start point.
-   * @param valueAtEndPoint   The value at end point.
-   */
-  public ChangeColumnOutputter(ChangeOutputter origin, String columnName, Value valueAtStartPoint,
-                               Value valueAtEndPoint) {
-    super(ChangeColumnOutputter.class, origin);
-    this.columnName = columnName;
-    this.valueAtStartPoint = valueAtStartPoint;
-    this.valueAtEndPoint = valueAtEndPoint;
-    valuePosition = new PositionWithPoints<ChangeColumnOutputter, ChangeColumnValueOutputter, Value>(this, ChangeColumnValueOutputter.class, Value.class, valueAtStartPoint, valueAtEndPoint) {
+    /**
+     * Position of navigation to row.
+     */
+    private final PositionWithPoints<ChangeColumnOutputter, ChangeColumnValueOutputter, Value> valuePosition;
 
-      @Override
-      protected String getDescriptionAtStartPoint() {
-        return getColumnValueAtStartPointDescription(info);
-      }
+    /**
+     * Constructor.
+     *
+     * @param columnName        The column name.
+     * @param origin            The output of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param valueAtStartPoint The value at start point.
+     * @param valueAtEndPoint   The value at end point.
+     */
+    public ChangeColumnOutputter(ChangeOutputter origin, String columnName, Value valueAtStartPoint, Value valueAtEndPoint) {
+        super(ChangeColumnOutputter.class, origin);
+        this.columnName = columnName;
+        this.valueAtStartPoint = valueAtStartPoint;
+        this.valueAtEndPoint = valueAtEndPoint;
+        valuePosition = new PositionWithPoints<ChangeColumnOutputter, ChangeColumnValueOutputter, Value>(this, ChangeColumnValueOutputter.class, Value.class, valueAtStartPoint, valueAtEndPoint) {
 
-      @Override
-      protected String getDescriptionAtEndPoint() {
-        return getColumnValueAtEndPointDescription(info);
-      }
-    };
-  }
+            @Override
+            protected String getDescriptionAtStartPoint() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnValueOutputter valueAtStartPoint() {
-    return valuePosition.getInstanceAtStartPoint().withType(outputType);
-  }
+            @Override
+            protected String getDescriptionAtEndPoint() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnValueOutputter valueAtEndPoint() {
-    return valuePosition.getInstanceAtEndPoint().withType(outputType);
-  }
+    @Override
+    public ChangeColumnValueOutputter valueAtStartPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns to level of output methods on a {@link org.assertj.db.type.Change}.
-   *
-   * @return a object of output methods on a {@link org.assertj.db.type.Change}.
-   */
-  public ChangeOutputter returnToChange() {
-    return returnToOrigin();
-  }
+    @Override
+    public ChangeColumnValueOutputter valueAtEndPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  protected String getOutput(Output outputType) {
-    return outputType.getChangeColumnOutput(info, columnName, valueAtStartPoint, valueAtEndPoint);
-  }
+    public ChangeOutputter returnToChange() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    protected String getOutput(Output outputType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

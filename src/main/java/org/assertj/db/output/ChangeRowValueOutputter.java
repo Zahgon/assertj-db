@@ -22,59 +22,39 @@ import org.assertj.db.type.Value;
  *
  * @author Régis Pouiller
  */
-public class ChangeRowValueOutputter
-  extends AbstractOutputterWithValues<ChangeRowValueOutputter, ChangeRowOutputter>
-  implements ToValue<ChangeRowValueOutputter>,
-  ToValueFromRow<ChangeRowValueOutputter> {
+public class ChangeRowValueOutputter extends AbstractOutputterWithValues<ChangeRowValueOutputter, ChangeRowOutputter> implements ToValue<ChangeRowValueOutputter>, ToValueFromRow<ChangeRowValueOutputter> {
 
-  /**
-   * Constructor.
-   *
-   * @param origin The output of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param value  The value on which are the displays.
-   */
-  public ChangeRowValueOutputter(ChangeRowOutputter origin, Value value) {
-    super(ChangeRowValueOutputter.class, origin, value);
-  }
+    /**
+     * Constructor.
+     *
+     * @param origin The output of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param value  The value on which are the displays.
+     */
+    public ChangeRowValueOutputter(ChangeRowOutputter origin, Value value) {
+        super(ChangeRowValueOutputter.class, origin, value);
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowValueOutputter value() {
-    return origin.value();
-  }
+    @Override
+    public ChangeRowValueOutputter value() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowValueOutputter value(int index) {
-    return origin.value(index);
-  }
+    @Override
+    public ChangeRowValueOutputter value(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowValueOutputter value(String columnName) {
-    return origin.value(columnName);
-  }
+    @Override
+    public ChangeRowValueOutputter value(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns to level of output methods on a {@link org.assertj.db.type.Row}.
-   *
-   * @return a object of output methods on a {@link org.assertj.db.type.Row}.
-   */
-  public ChangeRowOutputter returnToRow() {
-    return returnToOrigin();
-  }
+    public ChangeRowOutputter returnToRow() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  protected String getOutput(Output outputType) {
-    return outputType.getValueOutput(info, value);
-  }
+    @Override
+    protected String getOutput(Output outputType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -14,7 +14,6 @@ package org.assertj.db.api.assertions.impl;
 
 import static org.assertj.db.error.ShouldBeModified.shouldBeModified;
 import static org.assertj.db.error.ShouldNotBeModified.shouldNotBeModified;
-
 import org.assertj.core.api.WritableAssertionInfo;
 import org.assertj.core.internal.Failures;
 import org.assertj.db.api.AbstractAssert;
@@ -28,57 +27,23 @@ import org.assertj.db.type.Value;
  */
 public class AssertionsOnModifiedColumn {
 
-  /**
-   * To notice failures in the assertion.
-   */
-  private static final Failures failures = Failures.instance();
+    /**
+     * To notice failures in the assertion.
+     */
+    private static final Failures failures = Failures.instance();
 
-  /**
-   * Private constructor.
-   */
-  private AssertionsOnModifiedColumn() {
-    // Empty
-  }
-
-  /**
-   * Verifies that the column is modified between the start point and the end point.
-   *
-   * @param <A>               The type of the assertion which call this method.
-   * @param assertion         The assertion which call this method.
-   * @param info              Writable information about an assertion.
-   * @param valueAtStartPoint The value at start point.
-   * @param valueAtEndPoint   The value at end point.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the column is not modified between the start point and the end point.
-   */
-  public static <A extends AbstractAssert<?>> A isModified(A assertion, WritableAssertionInfo info,
-                                                           Value valueAtStartPoint, Value valueAtEndPoint) {
-    if ((valueAtStartPoint.getValue() == null && valueAtEndPoint.getValue() == null)
-      || (valueAtStartPoint.getValue() != null && valueAtStartPoint.getValue().equals(valueAtEndPoint.getValue()))) {
-
-      throw failures.failure(info, shouldBeModified(valueAtStartPoint, valueAtEndPoint));
+    /**
+     * Private constructor.
+     */
+    private AssertionsOnModifiedColumn() {
+        // Empty
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that the column is not modified between the start point and the end point.
-   *
-   * @param <A>               The type of the assertion which call this method.
-   * @param assertion         The assertion which call this method.
-   * @param info              Writable information about an assertion.
-   * @param valueAtStartPoint The value at start point.
-   * @param valueAtEndPoint   The value at end point.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the column is modified between the start point and the end point.
-   */
-  public static <A extends AbstractAssert<?>> A isNotModified(A assertion, WritableAssertionInfo info,
-                                                              Value valueAtStartPoint, Value valueAtEndPoint) {
-    if ((valueAtStartPoint.getValue() == null && valueAtEndPoint.getValue() != null)
-      || (valueAtStartPoint.getValue() != null && !valueAtStartPoint.getValue().equals(valueAtEndPoint.getValue()))) {
-
-      throw failures.failure(info, shouldNotBeModified(valueAtStartPoint, valueAtEndPoint));
+    public static <A extends AbstractAssert<?>> A isModified(A assertion, WritableAssertionInfo info, Value valueAtStartPoint, Value valueAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
+
+    public static <A extends AbstractAssert<?>> A isNotModified(A assertion, WritableAssertionInfo info, Value valueAtStartPoint, Value valueAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

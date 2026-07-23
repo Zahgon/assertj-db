@@ -20,42 +20,29 @@ import org.assertj.db.type.Value;
  *
  * @author Régis Pouiller
  */
-public class ChangeColumnValueAssert
-  extends AbstractAssertWithValues<ChangeColumnValueAssert, ChangeColumnAssert>
-  implements ToValueFromColumn<ChangeColumnValueAssert> {
+public class ChangeColumnValueAssert extends AbstractAssertWithValues<ChangeColumnValueAssert, ChangeColumnAssert> implements ToValueFromColumn<ChangeColumnValueAssert> {
 
-  /**
-   * Constructor.
-   *
-   * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param value  The value on which are the assertions.
-   */
-  public ChangeColumnValueAssert(ChangeColumnAssert origin, Value value) {
-    super(ChangeColumnValueAssert.class, origin, value);
-  }
+    /**
+     * Constructor.
+     *
+     * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param value  The value on which are the assertions.
+     */
+    public ChangeColumnValueAssert(ChangeColumnAssert origin, Value value) {
+        super(ChangeColumnValueAssert.class, origin, value);
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnValueAssert valueAtStartPoint() {
-    return origin.valueAtStartPoint();
-  }
+    @Override
+    public ChangeColumnValueAssert valueAtStartPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnValueAssert valueAtEndPoint() {
-    return origin.valueAtEndPoint();
-  }
+    @Override
+    public ChangeColumnValueAssert valueAtEndPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns to level of assertion methods on a {@link org.assertj.db.type.Column}.
-   *
-   * @return a object of assertion methods on a {@link org.assertj.db.type.Column}.
-   */
-  public ChangeColumnAssert returnToColumn() {
-    return returnToOrigin();
-  }
+    public ChangeColumnAssert returnToColumn() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

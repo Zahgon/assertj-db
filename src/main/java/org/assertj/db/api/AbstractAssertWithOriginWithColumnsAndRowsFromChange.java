@@ -27,83 +27,55 @@ import org.assertj.db.navigation.origin.OriginWithColumnsAndRowsFromChange;
  * @param <O> The type of the assertion class of {@link org.assertj.db.navigation.origin.Origin}.
  * @author Régis Pouiller
  */
-public abstract class AbstractAssertWithOriginWithColumnsAndRowsFromChange<E extends AbstractAssertWithOriginWithColumnsAndRowsFromChange<E, O>, O extends OriginWithColumnsAndRowsFromChange<ChangesAssert, ChangeAssert, ChangeColumnAssert, ChangeRowAssert>>
-  extends AbstractAssertWithOriginWithChanges<E, O>
-  implements ToColumn<ChangeColumnAssert>,
-  ToColumnFromChange<ChangeColumnAssert>,
-  ToRowFromChange<ChangeRowAssert> {
+public abstract class AbstractAssertWithOriginWithColumnsAndRowsFromChange<E extends AbstractAssertWithOriginWithColumnsAndRowsFromChange<E, O>, O extends OriginWithColumnsAndRowsFromChange<ChangesAssert, ChangeAssert, ChangeColumnAssert, ChangeRowAssert>> extends AbstractAssertWithOriginWithChanges<E, O> implements ToColumn<ChangeColumnAssert>, ToColumnFromChange<ChangeColumnAssert>, ToRowFromChange<ChangeRowAssert> {
 
-  /**
-   * Constructor.
-   *
-   * @param selfType Type of this assertion class : a sub-class of {@code AbstractAssertWithOriginWithColumnsAndRowsFromChange}.
-   * @param origin   The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   */
-  AbstractAssertWithOriginWithColumnsAndRowsFromChange(Class<E> selfType, O origin) {
-    super(selfType, origin);
-  }
+    /**
+     * Constructor.
+     *
+     * @param selfType Type of this assertion class : a sub-class of {@code AbstractAssertWithOriginWithColumnsAndRowsFromChange}.
+     * @param origin   The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     */
+    AbstractAssertWithOriginWithColumnsAndRowsFromChange(Class<E> selfType, O origin) {
+        super(selfType, origin);
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowAssert rowAtStartPoint() {
-    return origin.rowAtStartPoint();
-  }
+    @Override
+    public ChangeRowAssert rowAtStartPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowAssert rowAtEndPoint() {
-    return origin.rowAtEndPoint();
-  }
+    @Override
+    public ChangeRowAssert rowAtEndPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert column() {
-    return origin.column();
-  }
+    @Override
+    public ChangeColumnAssert column() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert column(int index) {
-    return origin.column(index);
-  }
+    @Override
+    public ChangeColumnAssert column(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert column(String columnName) {
-    return origin.column(columnName);
-  }
+    @Override
+    public ChangeColumnAssert column(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert columnAmongTheModifiedOnes() {
-    return origin.columnAmongTheModifiedOnes();
-  }
+    @Override
+    public ChangeColumnAssert columnAmongTheModifiedOnes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert columnAmongTheModifiedOnes(int index) {
-    return origin.columnAmongTheModifiedOnes(index);
-  }
+    @Override
+    public ChangeColumnAssert columnAmongTheModifiedOnes(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert columnAmongTheModifiedOnes(String columnName) {
-    return origin.columnAmongTheModifiedOnes(columnName);
-  }
+    @Override
+    public ChangeColumnAssert columnAmongTheModifiedOnes(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -22,45 +22,31 @@ import org.assertj.core.error.ErrorMessageFactory;
  */
 public class ShouldHaveModifications extends BasicErrorMessageFactory {
 
-  /**
-   * Constructor.
-   *
-   * @param modifications         The modifications.
-   * @param expectedModifications The expected modifications.
-   */
-  private ShouldHaveModifications(Integer[] modifications, Integer[] expectedModifications) {
-    super("%nExpecting :%n  %s%nas indexes of modified columns but was:%n  %s", expectedModifications, modifications);
-  }
+    /**
+     * Constructor.
+     *
+     * @param modifications         The modifications.
+     * @param expectedModifications The expected modifications.
+     */
+    private ShouldHaveModifications(Integer[] modifications, Integer[] expectedModifications) {
+        super("%nExpecting :%n  %s%nas indexes of modified columns but was:%n  %s", expectedModifications, modifications);
+    }
 
-  /**
-   * Constructor.
-   *
-   * @param modifications         The modifications.
-   * @param expectedModifications The expected modifications.
-   */
-  private ShouldHaveModifications(String[] modifications, String[] expectedModifications) {
-    super("%nExpecting :%n  %s%nas modified columns but was:%n  %s", expectedModifications, modifications);
-  }
+    /**
+     * Constructor.
+     *
+     * @param modifications         The modifications.
+     * @param expectedModifications The expected modifications.
+     */
+    private ShouldHaveModifications(String[] modifications, String[] expectedModifications) {
+        super("%nExpecting :%n  %s%nas modified columns but was:%n  %s", expectedModifications, modifications);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveModifications}</code>.
-   *
-   * @param modifications         The modifications.
-   * @param expectedModifications The expected modifications.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldHaveModifications(Integer[] modifications, Integer[] expectedModifications) {
-    return new ShouldHaveModifications(modifications, expectedModifications);
-  }
+    public static ErrorMessageFactory shouldHaveModifications(Integer[] modifications, Integer[] expectedModifications) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveModifications}</code>.
-   *
-   * @param modifications         The modifications.
-   * @param expectedModifications The expected modifications.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldHaveModifications(String[] modifications, String[] expectedModifications) {
-    return new ShouldHaveModifications(modifications, expectedModifications);
-  }
+    public static ErrorMessageFactory shouldHaveModifications(String[] modifications, String[] expectedModifications) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

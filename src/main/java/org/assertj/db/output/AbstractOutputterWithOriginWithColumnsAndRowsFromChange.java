@@ -27,83 +27,55 @@ import org.assertj.db.navigation.origin.OriginWithColumnsAndRowsFromChange;
  * @param <O> The type of the output class of {@link org.assertj.db.navigation.origin.Origin}.
  * @author Régis Pouiller
  */
-public abstract class AbstractOutputterWithOriginWithColumnsAndRowsFromChange<E extends AbstractOutputterWithOriginWithColumnsAndRowsFromChange<E, O>, O extends OriginWithColumnsAndRowsFromChange<ChangesOutputter, ChangeOutputter, ChangeColumnOutputter, ChangeRowOutputter>>
-  extends AbstractOutputterWithOriginWithChanges<E, O>
-  implements ToColumn<ChangeColumnOutputter>,
-  ToColumnFromChange<ChangeColumnOutputter>,
-  ToRowFromChange<ChangeRowOutputter> {
+public abstract class AbstractOutputterWithOriginWithColumnsAndRowsFromChange<E extends AbstractOutputterWithOriginWithColumnsAndRowsFromChange<E, O>, O extends OriginWithColumnsAndRowsFromChange<ChangesOutputter, ChangeOutputter, ChangeColumnOutputter, ChangeRowOutputter>> extends AbstractOutputterWithOriginWithChanges<E, O> implements ToColumn<ChangeColumnOutputter>, ToColumnFromChange<ChangeColumnOutputter>, ToRowFromChange<ChangeRowOutputter> {
 
-  /**
-   * Constructor.
-   *
-   * @param selfType Type of this output class : a sub-class of {@code AbstractOutputterWithOriginWithColumnsAndRowsFromChange}.
-   * @param origin   The output of {@link org.assertj.db.navigation.origin.Origin}.
-   */
-  AbstractOutputterWithOriginWithColumnsAndRowsFromChange(Class<E> selfType, O origin) {
-    super(selfType, origin);
-  }
+    /**
+     * Constructor.
+     *
+     * @param selfType Type of this output class : a sub-class of {@code AbstractOutputterWithOriginWithColumnsAndRowsFromChange}.
+     * @param origin   The output of {@link org.assertj.db.navigation.origin.Origin}.
+     */
+    AbstractOutputterWithOriginWithColumnsAndRowsFromChange(Class<E> selfType, O origin) {
+        super(selfType, origin);
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowOutputter rowAtStartPoint() {
-    return origin.rowAtStartPoint();
-  }
+    @Override
+    public ChangeRowOutputter rowAtStartPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowOutputter rowAtEndPoint() {
-    return origin.rowAtEndPoint();
-  }
+    @Override
+    public ChangeRowOutputter rowAtEndPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnOutputter column() {
-    return origin.column();
-  }
+    @Override
+    public ChangeColumnOutputter column() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnOutputter column(int index) {
-    return origin.column(index);
-  }
+    @Override
+    public ChangeColumnOutputter column(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnOutputter column(String columnName) {
-    return origin.column(columnName);
-  }
+    @Override
+    public ChangeColumnOutputter column(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnOutputter columnAmongTheModifiedOnes() {
-    return origin.columnAmongTheModifiedOnes();
-  }
+    @Override
+    public ChangeColumnOutputter columnAmongTheModifiedOnes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnOutputter columnAmongTheModifiedOnes(int index) {
-    return origin.columnAmongTheModifiedOnes(index);
-  }
+    @Override
+    public ChangeColumnOutputter columnAmongTheModifiedOnes(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnOutputter columnAmongTheModifiedOnes(String columnName) {
-    return origin.columnAmongTheModifiedOnes(columnName);
-  }
+    @Override
+    public ChangeColumnOutputter columnAmongTheModifiedOnes(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

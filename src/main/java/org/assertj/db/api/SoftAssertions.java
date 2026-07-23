@@ -13,7 +13,6 @@
 package org.assertj.db.api;
 
 import java.util.List;
-
 import org.assertj.core.api.SoftAssertionError;
 import org.assertj.core.groups.Properties;
 import org.assertj.db.type.Changes;
@@ -32,52 +31,26 @@ import org.assertj.db.type.Table;
  */
 public final class SoftAssertions extends AbstractSoftAssertions {
 
-  /**
-   * Create a new SoftAssertions class that allow chain many assertion and detect all assertion failure ( not only the first one ).
-   */
-  public SoftAssertions() {
-    super();
-  }
-
-  /**
-   * Creates a new instance of {@link TableAssert}.
-   *
-   * @param table The table to assert on.
-   * @return The created assertion object.
-   */
-  public TableAssert assertThat(Table table) {
-    return proxy(TableAssert.class, Table.class, table);
-  }
-
-  /**
-   * Creates a new instance of {@link RequestAssert}.
-   *
-   * @param request The request to assert on.
-   * @return The created assertion object.
-   */
-  public RequestAssert assertThat(Request request) {
-    return proxy(RequestAssert.class, Request.class, request);
-  }
-
-  /**
-   * Creates a new instance of {@link ChangesAssert}.
-   *
-   * @param changes The changes to assert on.
-   * @return The created assertion object.
-   */
-  public ChangesAssert assertThat(Changes changes) {
-    return proxy(ChangesAssert.class, Changes.class, changes);
-  }
-
-  /**
-   * Assert that all assertions succeed.
-   *
-   * @throws SoftAssertionError If any assertion failed.
-   */
-  public void assertAll() {
-    List<Throwable> errors = this.errorsCollected();
-    if (!errors.isEmpty()) {
-      throw new SoftAssertionError(Properties.extractProperty("message", String.class).from(errors));
+    /**
+     * Create a new SoftAssertions class that allow chain many assertion and detect all assertion failure ( not only the first one ).
+     */
+    public SoftAssertions() {
+        super();
     }
-  }
+
+    public TableAssert assertThat(Table table) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public RequestAssert assertThat(Request request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public ChangesAssert assertThat(Changes changes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void assertAll() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

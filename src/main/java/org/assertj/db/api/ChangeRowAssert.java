@@ -13,9 +13,7 @@
 package org.assertj.db.api;
 
 import static org.assertj.db.util.Descriptions.getRowValueDescription;
-
 import java.util.List;
-
 import org.assertj.db.api.assertions.AssertOnNumberOfColumns;
 import org.assertj.db.api.assertions.AssertOnRowCondition;
 import org.assertj.db.api.assertions.AssertOnRowEquality;
@@ -37,174 +35,97 @@ import org.assertj.db.type.Value;
  * @author Régis Pouiller
  * @author Julien Roy
  */
-public class ChangeRowAssert
-  extends AbstractAssertWithOriginWithColumnsAndRowsFromChange<ChangeRowAssert, ChangeAssert>
-  implements RowElement,
-  OriginWithValuesFromRow<ChangesAssert, ChangeAssert, ChangeColumnAssert, ChangeRowAssert, ChangeRowValueAssert>,
-  AssertOnRowEquality<ChangeRowAssert>,
-  AssertOnNumberOfColumns<ChangeRowAssert>,
-  AssertOnRowOfChangeExistence<ChangeRowAssert>,
-  AssertOnRowCondition<ChangeRowAssert> {
+public class ChangeRowAssert extends AbstractAssertWithOriginWithColumnsAndRowsFromChange<ChangeRowAssert, ChangeAssert> implements RowElement, OriginWithValuesFromRow<ChangesAssert, ChangeAssert, ChangeColumnAssert, ChangeRowAssert, ChangeRowValueAssert>, AssertOnRowEquality<ChangeRowAssert>, AssertOnNumberOfColumns<ChangeRowAssert>, AssertOnRowOfChangeExistence<ChangeRowAssert>, AssertOnRowCondition<ChangeRowAssert> {
 
-  /**
-   * Position of navigation to value.
-   */
-  private final PositionWithColumns<ChangeRowAssert, ChangeRowValueAssert, Value> valuePosition;
+    /**
+     * Position of navigation to value.
+     */
+    private final PositionWithColumns<ChangeRowAssert, ChangeRowValueAssert, Value> valuePosition;
 
-  /**
-   * The actual row on which the assertion is.
-   */
-  private final Row row;
+    /**
+     * The actual row on which the assertion is.
+     */
+    private final Row row;
 
-  /**
-   * Constructor.
-   *
-   * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param row    The {@link Row} on which are the assertions.
-   */
-  public ChangeRowAssert(ChangeAssert origin, Row row) {
-    super(ChangeRowAssert.class, origin);
-    this.row = row;
-    valuePosition = new PositionWithColumns<ChangeRowAssert, ChangeRowValueAssert, Value>(this, ChangeRowValueAssert.class) {
-      @Override
-      protected String getDescription(int index) {
-        List<String> columnsNameList = ChangeRowAssert.this.row.getColumnsNameList();
-        String columnName = columnsNameList.get(index);
-        return getRowValueDescription(info, index, columnName);
-      }
-    };
-  }
+    /**
+     * Constructor.
+     *
+     * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param row    The {@link Row} on which are the assertions.
+     */
+    public ChangeRowAssert(ChangeAssert origin, Row row) {
+        super(ChangeRowAssert.class, origin);
+        this.row = row;
+        valuePosition = new PositionWithColumns<ChangeRowAssert, ChangeRowValueAssert, Value>(this, ChangeRowValueAssert.class) {
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowValueAssert value() {
-    if (row == null) {
-      throw new AssertJDBException("Row do not exist");
+            @Override
+            protected String getDescription(int index) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
     }
-    return valuePosition.getInstance(row.getValuesList());
-  }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowValueAssert value(int index) {
-    if (row == null) {
-      throw new AssertJDBException("Row do not exist");
+    @Override
+    public ChangeRowValueAssert value() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return valuePosition.getInstance(row.getValuesList(), index);
-  }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowValueAssert value(String columnName) {
-    if (row == null) {
-      throw new AssertJDBException("Row do not exist");
+    @Override
+    public ChangeRowValueAssert value(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return valuePosition.getInstance(row.getValuesList(), row.getColumnsNameList(),
-      columnName, row.getColumnLetterCase());
-  }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowAssert hasNumberOfColumns(int expected) {
-    exists();
-    List<String> columnsNameList = row.getColumnsNameList();
-    int size = columnsNameList.size();
-    return AssertionsOnNumberOfColumns.hasNumberOfColumns(myself, info, size, expected);
-  }
+    @Override
+    public ChangeRowValueAssert value(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowAssert hasNumberOfColumnsGreaterThan(int expected) {
-    exists();
-    List<String> columnsNameList = row.getColumnsNameList();
-    int size = columnsNameList.size();
-    return AssertionsOnNumberOfColumns.hasNumberOfColumnsGreaterThan(myself, info, size, expected);
-  }
+    @Override
+    public ChangeRowAssert hasNumberOfColumns(int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowAssert hasNumberOfColumnsLessThan(int expected) {
-    exists();
-    List<String> columnsNameList = row.getColumnsNameList();
-    int size = columnsNameList.size();
-    return AssertionsOnNumberOfColumns.hasNumberOfColumnsLessThan(myself, info, size, expected);
-  }
+    @Override
+    public ChangeRowAssert hasNumberOfColumnsGreaterThan(int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowAssert hasNumberOfColumnsGreaterThanOrEqualTo(int expected) {
-    exists();
-    List<String> columnsNameList = row.getColumnsNameList();
-    int size = columnsNameList.size();
-    return AssertionsOnNumberOfColumns.hasNumberOfColumnsGreaterThanOrEqualTo(myself, info, size,
-      expected);
-  }
+    @Override
+    public ChangeRowAssert hasNumberOfColumnsLessThan(int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowAssert hasNumberOfColumnsLessThanOrEqualTo(int expected) {
-    exists();
-    List<String> columnsNameList = row.getColumnsNameList();
-    int size = columnsNameList.size();
-    return AssertionsOnNumberOfColumns.hasNumberOfColumnsLessThanOrEqualTo(myself, info, size, expected);
-  }
+    @Override
+    public ChangeRowAssert hasNumberOfColumnsGreaterThanOrEqualTo(int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowAssert hasValues(Object... expected) {
-    exists();
-    return AssertionsOnRowEquality.hasValues(myself, info, row.getValuesList(), expected);
-  }
+    @Override
+    public ChangeRowAssert hasNumberOfColumnsLessThanOrEqualTo(int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowAssert exists() {
-    return AssertionsOnRowOfChangeExistence.exists(myself, info, row);
-  }
+    @Override
+    public ChangeRowAssert hasValues(Object... expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowAssert doesNotExist() {
-    return AssertionsOnRowOfChangeExistence.doesNotExist(myself, info, row);
-  }
+    @Override
+    public ChangeRowAssert exists() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowAssert hasValuesSatisfying(Object... expected) {
-    exists();
-    return AssertionsOnRowCondition.hasValuesSatisfying(myself, info, row.getValuesList(), expected);
-  }
+    @Override
+    public ChangeRowAssert doesNotExist() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns to level of assertion methods on a {@link org.assertj.db.type.Change}.
-   *
-   * @return a object of assertion methods on a {@link org.assertj.db.type.Change}.
-   */
-  public ChangeAssert returnToChange() {
-    return returnToOrigin();
-  }
+    @Override
+    public ChangeRowAssert hasValuesSatisfying(Object... expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public ChangeAssert returnToChange() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

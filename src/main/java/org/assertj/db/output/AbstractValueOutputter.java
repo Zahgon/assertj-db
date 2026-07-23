@@ -34,49 +34,37 @@ import org.assertj.db.type.Value;
  * @param <RV> The class of the equivalent row assertion on the value (an sub-class of {@link AbstractRowValueOutputter}).
  * @author Régis Pouiller
  */
-public abstract class AbstractValueOutputter<D extends AbstractDbData<D>, A extends AbstractDbOutputter<D, A, C, CV, R, RV>, S extends AbstractSubOutputter<D, A, S, V, C, CV, R, RV>, V extends AbstractValueOutputter<D, A, S, V, C, CV, R, RV>, C extends AbstractColumnOutputter<D, A, C, CV, R, RV>, CV extends AbstractColumnValueOutputter<D, A, C, CV, R, RV>, R extends AbstractRowOutputter<D, A, C, CV, R, RV>, RV extends AbstractRowValueOutputter<D, A, C, CV, R, RV>>
-  extends AbstractOutputterWithOriginWithColumnsAndRows<V, S, D, A, C, CV, R, RV>
-  implements ValueElement,
-  ToValue<V> {
+public abstract class AbstractValueOutputter<D extends AbstractDbData<D>, A extends AbstractDbOutputter<D, A, C, CV, R, RV>, S extends AbstractSubOutputter<D, A, S, V, C, CV, R, RV>, V extends AbstractValueOutputter<D, A, S, V, C, CV, R, RV>, C extends AbstractColumnOutputter<D, A, C, CV, R, RV>, CV extends AbstractColumnValueOutputter<D, A, C, CV, R, RV>, R extends AbstractRowOutputter<D, A, C, CV, R, RV>, RV extends AbstractRowValueOutputter<D, A, C, CV, R, RV>> extends AbstractOutputterWithOriginWithColumnsAndRows<V, S, D, A, C, CV, R, RV> implements ValueElement, ToValue<V> {
 
-  /**
-   * The actual value on which this assertion is.
-   */
-  protected final Value value;
+    /**
+     * The actual value on which this assertion is.
+     */
+    protected final Value value;
 
-  /**
-   * Constructor.
-   *
-   * @param selfType Type of this assertion class : a sub-class of {@code AbstractValueOutputter}.
-   * @param origin   The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param value    The value on which are the assertion methods.
-   */
-  AbstractValueOutputter(Class<V> selfType, S origin, Value value) {
-    super(selfType, origin);
-    this.value = value;
-  }
+    /**
+     * Constructor.
+     *
+     * @param selfType Type of this assertion class : a sub-class of {@code AbstractValueOutputter}.
+     * @param origin   The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param value    The value on which are the assertion methods.
+     */
+    AbstractValueOutputter(Class<V> selfType, S origin, Value value) {
+        super(selfType, origin);
+        this.value = value;
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public V value() {
-    return returnToOrigin().value();
-  }
+    @Override
+    public V value() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public V value(int index) {
-    return returnToOrigin().value(index);
-  }
+    @Override
+    public V value(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  protected String getOutput(Output outputType) {
-    return outputType.getValueOutput(info, value);
-  }
+    @Override
+    protected String getOutput(Output outputType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

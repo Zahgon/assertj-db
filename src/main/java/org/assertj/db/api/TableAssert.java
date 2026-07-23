@@ -21,50 +21,24 @@ import org.assertj.db.type.Table;
  *
  * @author Régis Pouiller
  */
-public class TableAssert
-  extends AbstractDbAssert<Table, TableAssert, TableColumnAssert, TableColumnValueAssert, TableRowAssert, TableRowValueAssert>
-  implements AssertOnExistence<TableAssert> {
+public class TableAssert extends AbstractDbAssert<Table, TableAssert, TableColumnAssert, TableColumnValueAssert, TableRowAssert, TableRowValueAssert> implements AssertOnExistence<TableAssert> {
 
-  /**
-   * Constructor.
-   *
-   * @param table Table on which the assertion is.
-   */
-  public TableAssert(Table table) {
-    super(table, TableAssert.class, TableColumnAssert.class, TableRowAssert.class);
-  }
+    /**
+     * Constructor.
+     *
+     * @param table Table on which the assertion is.
+     */
+    public TableAssert(Table table) {
+        super(table, TableAssert.class, TableColumnAssert.class, TableRowAssert.class);
+    }
 
-  /**
-   * Verifies that the table exist.
-   * <p>
-   * Example where the assertion verifies that the table exists:
-   * </p>
-   *
-   * <pre><code class='java'>
-   * assertThat(table).exists();
-   * </code></pre>
-   *
-   * @return {@code this} assertion object.
-   */
-  @Override
-  public TableAssert exists() {
-    return AssertionsOnTableExistence.exists(this, info, actual.getName(), actual.getConnectionProvider());
-  }
+    @Override
+    public TableAssert exists() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Verifies that the table doesn't exist.
-   * <p>
-   * Example where the assertion verifies that the table doesn't exists:
-   * </p>
-   *
-   * <pre><code class='java'>
-   * assertThat(table).doesNotExists();
-   * </code></pre>
-   *
-   * @return {@code this} assertion object.
-   */
-  @Override
-  public TableAssert doesNotExist() {
-    return AssertionsOnTableExistence.doesNotExists(this, info, actual.getName(), actual.getConnectionProvider());
-  }
+    @Override
+    public TableAssert doesNotExist() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

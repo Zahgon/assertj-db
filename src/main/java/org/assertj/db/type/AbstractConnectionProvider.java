@@ -13,7 +13,6 @@
 package org.assertj.db.type;
 
 import java.lang.reflect.InvocationTargetException;
-
 import org.assertj.db.type.lettercase.LetterCase;
 
 /**
@@ -24,44 +23,46 @@ import org.assertj.db.type.lettercase.LetterCase;
  */
 abstract class AbstractConnectionProvider implements ConnectionProvider {
 
-  private final SchemaMetadata schemaMetadata;
+    private final SchemaMetadata schemaMetadata;
 
-  private final LetterCase tableLetterCase;
-  private final LetterCase columnLetterCase;
-  private final LetterCase primaryKeyLetterCase;
+    private final LetterCase tableLetterCase;
 
-  protected AbstractConnectionProvider(Class<? extends SchemaMetadata> schemaMetadataType, LetterCase tableLetterCase, LetterCase columnLetterCase, LetterCase primaryKeyLetterCase) {
-    this.schemaMetadata = instantiateSchemaMetadata(schemaMetadataType);
-    this.tableLetterCase = tableLetterCase;
-    this.columnLetterCase = columnLetterCase;
-    this.primaryKeyLetterCase = primaryKeyLetterCase;
-  }
+    private final LetterCase columnLetterCase;
 
-  private SchemaMetadata instantiateSchemaMetadata(Class<? extends SchemaMetadata> schemaMetadataType) {
-    try {
-      return schemaMetadataType.getConstructor(ConnectionProvider.class).newInstance(this);
-    } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
-      throw new IllegalArgumentException("Schema metadata instantiation failure", e);
+    private final LetterCase primaryKeyLetterCase;
+
+    protected AbstractConnectionProvider(Class<? extends SchemaMetadata> schemaMetadataType, LetterCase tableLetterCase, LetterCase columnLetterCase, LetterCase primaryKeyLetterCase) {
+        this.schemaMetadata = instantiateSchemaMetadata(schemaMetadataType);
+        this.tableLetterCase = tableLetterCase;
+        this.columnLetterCase = columnLetterCase;
+        this.primaryKeyLetterCase = primaryKeyLetterCase;
     }
-  }
 
-  @Override
-  public LetterCase getTableLetterCase() {
-    return tableLetterCase;
-  }
+    private SchemaMetadata instantiateSchemaMetadata(Class<? extends SchemaMetadata> schemaMetadataType) {
+        try {
+            return schemaMetadataType.getConstructor(ConnectionProvider.class).newInstance(this);
+        } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
+            throw new IllegalArgumentException("Schema metadata instantiation failure", e);
+        }
+    }
 
-  @Override
-  public LetterCase getColumnLetterCase() {
-    return columnLetterCase;
-  }
+    @Override
+    public LetterCase getTableLetterCase() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public LetterCase getPrimaryKeyLetterCase() {
-    return primaryKeyLetterCase;
-  }
+    @Override
+    public LetterCase getColumnLetterCase() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public SchemaMetadata getMetaData() {
-    return this.schemaMetadata;
-  }
+    @Override
+    public LetterCase getPrimaryKeyLetterCase() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SchemaMetadata getMetaData() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

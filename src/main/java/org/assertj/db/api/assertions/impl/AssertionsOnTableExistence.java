@@ -14,12 +14,10 @@ package org.assertj.db.api.assertions.impl;
 
 import static org.assertj.db.error.ShouldExist.shouldExist;
 import static org.assertj.db.error.ShouldNotExist.shouldNotExist;
-
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-
 import org.assertj.core.api.WritableAssertionInfo;
 import org.assertj.core.internal.Failures;
 import org.assertj.db.api.AbstractDbAssert;
@@ -33,71 +31,20 @@ import org.assertj.db.type.ConnectionProvider;
  */
 public class AssertionsOnTableExistence {
 
-  /**
-   * To notice failures in the assertion.
-   */
-  private static final Failures failures = Failures.instance();
+    /**
+     * To notice failures in the assertion.
+     */
+    private static final Failures failures = Failures.instance();
 
-  private AssertionsOnTableExistence() {
-    // Empty
-  }
+    private AssertionsOnTableExistence() {
+        // Empty
+    }
 
-  /**
-   * Verifies that the table exists.
-   *
-   * @param <A>                The type of the assertion which call this method.
-   * @param assertion          The assertion which call this method.
-   * @param info               Writable information about an assertion.
-   * @param table              The table name to search in DB.
-   * @param connectionProvider The provider to connect to DB.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the table does not exist.
-   */
-  public static <A extends AbstractDbAssert<?, ?, ?, ?, ?, ?>> A exists(A assertion, WritableAssertionInfo info,
-                                                                        String table, ConnectionProvider connectionProvider) {
-    if (connectionProvider == null) {
-      throw new NullPointerException("connectionProvider must be not null");
+    public static <A extends AbstractDbAssert<?, ?, ?, ?, ?, ?>> A exists(A assertion, WritableAssertionInfo info, String table, ConnectionProvider connectionProvider) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    try (Connection connection = connectionProvider.getConnection()) {
-      DatabaseMetaData metaData = connection.getMetaData();
-      ResultSet result = metaData.getTables(null, null, table, null);
-      if (!result.next()) {
-        throw failures.failure(info, shouldExist());
-      }
-      result.close();
-    } catch (SQLException e) {
-      throw new AssertJDBException(e);
-    }
-    return assertion;
-  }
 
-
-  /**
-   * Verifies that the database not contains the table.
-   *
-   * @param <A>                The type of the assertion which call this method.
-   * @param assertion          The assertion which call this method.
-   * @param info               Writable information about an assertion.
-   * @param table              The table name to search in DB.
-   * @param connectionProvider The provider to connect to DB.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the table does not exist.
-   */
-  public static <A extends AbstractDbAssert<?, ?, ?, ?, ?, ?>> A doesNotExists(A assertion, WritableAssertionInfo info,
-                                                                               String table, ConnectionProvider connectionProvider) {
-    if (connectionProvider == null) {
-      throw new NullPointerException("connectionProvider must be not null");
+    public static <A extends AbstractDbAssert<?, ?, ?, ?, ?, ?>> A doesNotExists(A assertion, WritableAssertionInfo info, String table, ConnectionProvider connectionProvider) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    try (Connection connection = connectionProvider.getConnection()) {
-      DatabaseMetaData metaData = connection.getMetaData();
-      ResultSet result = metaData.getTables(null, null, table, null);
-      if (result.next()) {
-        throw failures.failure(info, shouldNotExist());
-      }
-      result.close();
-    } catch (SQLException e) {
-      throw new AssertJDBException(e);
-    }
-    return assertion;
-  }
 }

@@ -19,7 +19,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-
 import org.assertj.db.exception.AssertJDBException;
 
 /**
@@ -28,92 +27,58 @@ import org.assertj.db.exception.AssertJDBException;
  */
 class FromConnectionSchemaMetadata implements SchemaMetadata {
 
-  private final ConnectionProvider connectionProvider;
+    private final ConnectionProvider connectionProvider;
 
-  public FromConnectionSchemaMetadata(ConnectionProvider connectionProvider) {
-    this.connectionProvider = connectionProvider;
-  }
-
-  /**
-   * Returns the catalog from a connection.
-   *
-   * @param connection The connection with the catalog
-   * @return The catalog from a connection.
-   * @throws SQLException SQL Exception
-   */
-  private static String getCatalog(Connection connection) throws SQLException {
-    try {
-      return connection.getCatalog();
-    } catch (SQLException exception) {
-      throw exception;
-    } catch (Exception throwable) {
-      return null;
+    public FromConnectionSchemaMetadata(ConnectionProvider connectionProvider) {
+        this.connectionProvider = connectionProvider;
     }
-  }
 
-  /**
-   * Returns the schema from a connection.
-   *
-   * @param connection The connection with the catalog
-   * @return The schema from a connection.
-   * @throws SQLException SQL Exception
-   */
-  private static String getSchema(Connection connection) throws SQLException {
-    try {
-      return connection.getSchema();
-    } catch (SQLException exception) {
-      throw exception;
-    } catch (Exception throwable) {
-      return null;
-    }
-  }
-
-  @Override
-  public Collection<String> getTablesName() {
-    try (Connection connection = connectionProvider.getConnection()) {
-      List<String> tables = new ArrayList<>();
-      DatabaseMetaData metaData = connection.getMetaData();
-      try (ResultSet tableResultSet = metaData.getTables(getCatalog(connection), getSchema(connection), null, new String[]{"TABLE"})) {
-        while (tableResultSet.next()) {
-          String tableName = tableResultSet.getString("TABLE_NAME");
-          tables.add(tableName);
+    /**
+     * Returns the catalog from a connection.
+     *
+     * @param connection The connection with the catalog
+     * @return The catalog from a connection.
+     * @throws SQLException SQL Exception
+     */
+    private static String getCatalog(Connection connection) throws SQLException {
+        try {
+            return connection.getCatalog();
+        } catch (SQLException exception) {
+            throw exception;
+        } catch (Exception throwable) {
+            return null;
         }
-      }
-      return tables;
-    } catch (SQLException e) {
-      throw new AssertJDBException(e);
     }
-  }
 
-  @Override
-  public Collection<String> getColumnsName(String tableName) {
-    try (Connection connection = connectionProvider.getConnection()) {
-      List<String> columnsList = new ArrayList<>();
-      try (ResultSet columnsResultSet = connection.getMetaData().getColumns(getCatalog(connection), getSchema(connection), tableName, null)) {
-        while (columnsResultSet.next()) {
-          String column = columnsResultSet.getString("COLUMN_NAME");
-          columnsList.add(column);
+    /**
+     * Returns the schema from a connection.
+     *
+     * @param connection The connection with the catalog
+     * @return The schema from a connection.
+     * @throws SQLException SQL Exception
+     */
+    private static String getSchema(Connection connection) throws SQLException {
+        try {
+            return connection.getSchema();
+        } catch (SQLException exception) {
+            throw exception;
+        } catch (Exception throwable) {
+            return null;
         }
-      }
-      return columnsList;
-    } catch (SQLException e) {
-      throw new AssertJDBException(e);
     }
-  }
 
-  @Override
-  public Collection<String> getPrimaryKeys(String tableName) {
-    try (Connection connection = connectionProvider.getConnection()) {
-      List<String> pksNameList = new ArrayList<>();
-      try (ResultSet resultSet = connection.getMetaData().getPrimaryKeys(getCatalog(connection), getSchema(connection), tableName)) {
-        while (resultSet.next()) {
-          String pkName = resultSet.getString("COLUMN_NAME");
-          pksNameList.add(pkName);
-        }
-      }
-      return pksNameList;
-    } catch (SQLException e) {
-      throw new AssertJDBException(e);
+    @Override
+    public Collection<String> getTablesName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    @Override
+    public Collection<String> getColumnsName(String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Collection<String> getPrimaryKeys(String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

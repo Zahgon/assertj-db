@@ -15,7 +15,6 @@ package org.assertj.db.type;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-
 import org.assertj.db.type.lettercase.LetterCase;
 
 /**
@@ -27,33 +26,26 @@ import org.assertj.db.type.lettercase.LetterCase;
  */
 public class JdbcUrlConnectionProvider extends AbstractConnectionProvider {
 
-  private final String url;
-  private final String user;
-  private final String password;
+    private final String url;
 
-  JdbcUrlConnectionProvider(String url, String user, String password,
-                            Class<? extends SchemaMetadata> schemaMetadataType,
-                            LetterCase tableLetterCase, LetterCase columnLetterCase, LetterCase primaryKeyLetterCase) {
+    private final String user;
 
-    super(schemaMetadataType, tableLetterCase, columnLetterCase, primaryKeyLetterCase);
-    this.url = url;
-    this.user = user;
-    this.password = password;
-  }
+    private final String password;
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public Connection getConnection() throws SQLException {
-    return DriverManager.getConnection(this.url, this.user, this.password);
-  }
+    JdbcUrlConnectionProvider(String url, String user, String password, Class<? extends SchemaMetadata> schemaMetadataType, LetterCase tableLetterCase, LetterCase columnLetterCase, LetterCase primaryKeyLetterCase) {
+        super(schemaMetadataType, tableLetterCase, columnLetterCase, primaryKeyLetterCase);
+        this.url = url;
+        this.user = user;
+        this.password = password;
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String toString() {
-    return this.user + "/" + this.url;
-  }
+    @Override
+    public Connection getConnection() throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

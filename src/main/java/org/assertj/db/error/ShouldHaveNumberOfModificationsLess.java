@@ -22,24 +22,17 @@ import org.assertj.core.error.ErrorMessageFactory;
  */
 public class ShouldHaveNumberOfModificationsLess extends BasicErrorMessageFactory {
 
-  /**
-   * Constructor.
-   *
-   * @param numberOfModifications The number of modifications.
-   * @param expectedNumber        The expected number of modifications.
-   */
-  private ShouldHaveNumberOfModificationsLess(int numberOfModifications, int expectedNumber) {
-    super("%nExpecting :%n  number of modifications is less than %s%nbut was:%n  %s", expectedNumber, numberOfModifications);
-  }
+    /**
+     * Constructor.
+     *
+     * @param numberOfModifications The number of modifications.
+     * @param expectedNumber        The expected number of modifications.
+     */
+    private ShouldHaveNumberOfModificationsLess(int numberOfModifications, int expectedNumber) {
+        super("%nExpecting :%n  number of modifications is less than %s%nbut was:%n  %s", expectedNumber, numberOfModifications);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveNumberOfModificationsLess}</code>.
-   *
-   * @param numberOfModifications The number of modifications.
-   * @param expectedNumber        The expected number of modifications.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldHaveNumberOfModificationsLess(int numberOfModifications, int expectedNumber) {
-    return new ShouldHaveNumberOfModificationsLess(numberOfModifications, expectedNumber);
-  }
+    public static ErrorMessageFactory shouldHaveNumberOfModificationsLess(int numberOfModifications, int expectedNumber) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

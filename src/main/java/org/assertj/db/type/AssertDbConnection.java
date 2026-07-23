@@ -41,41 +41,24 @@ package org.assertj.db.type;
  */
 public class AssertDbConnection {
 
-  private final ConnectionProvider connectionProvider;
+    private final ConnectionProvider connectionProvider;
 
-  AssertDbConnection(ConnectionProvider connectionProvider) {
-    if (connectionProvider == null) {
-      throw new IllegalArgumentException("connectionProvider can not be null");
+    AssertDbConnection(ConnectionProvider connectionProvider) {
+        if (connectionProvider == null) {
+            throw new IllegalArgumentException("connectionProvider can not be null");
+        }
+        this.connectionProvider = connectionProvider;
     }
-    this.connectionProvider = connectionProvider;
-  }
 
-  /**
-   * Start building Table element.
-   *
-   * @param name Name of the table
-   * @return Table builder
-   */
-  public Table.Builder table(String name) {
-    return new Table.Builder(this.connectionProvider, name);
-  }
+    public Table.Builder table(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Start building Request element.
-   *
-   * @param request SQL request
-   * @return Request builder
-   */
-  public Request.Builder request(String request) {
-    return new Request.Builder(this.connectionProvider, request);
-  }
+    public Request.Builder request(String request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Start building Changes element.
-   *
-   * @return Changes builder
-   */
-  public Changes.Builder changes() {
-    return new Changes.Builder(this.connectionProvider);
-  }
+    public Changes.Builder changes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

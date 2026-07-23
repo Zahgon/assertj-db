@@ -13,7 +13,6 @@
 package org.assertj.db.type;
 
 import java.util.List;
-
 import org.assertj.db.type.lettercase.LetterCase;
 import org.assertj.db.type.lettercase.WithColumnLetterCase;
 
@@ -31,67 +30,50 @@ import org.assertj.db.type.lettercase.WithColumnLetterCase;
  */
 public class Column implements DbElement, WithColumnLetterCase {
 
-  /**
-   * The name of the column.
-   */
-  private final String name;
-  /**
-   * The values of the column.
-   */
-  private final List<Value> valuesList;
-  /**
-   * Letter case of the columns.
-   *
-   * @since 1.1.0
-   */
-  private final LetterCase columnLetterCase;
+    /**
+     * The name of the column.
+     */
+    private final String name;
 
-  /**
-   * Constructor of the column with visibility in the package.
-   *
-   * @param name             The name of the column.
-   * @param valuesList       The values in the column.
-   * @param columnLetterCase The letter case of the columns.
-   */
-  Column(String name, List<Value> valuesList, LetterCase columnLetterCase) {
-    this.name = name;
-    this.valuesList = valuesList;
-    this.columnLetterCase = columnLetterCase;
-  }
+    /**
+     * The values of the column.
+     */
+    private final List<Value> valuesList;
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public LetterCase getColumnLetterCase() {
-    return columnLetterCase;
-  }
+    /**
+     * Letter case of the columns.
+     *
+     * @since 1.1.0
+     */
+    private final LetterCase columnLetterCase;
 
-  /**
-   * Returns the name of the column.
-   *
-   * @return The name of the column.
-   */
-  public String getName() {
-    return name;
-  }
+    /**
+     * Constructor of the column with visibility in the package.
+     *
+     * @param name             The name of the column.
+     * @param valuesList       The values in the column.
+     * @param columnLetterCase The letter case of the columns.
+     */
+    Column(String name, List<Value> valuesList, LetterCase columnLetterCase) {
+        this.name = name;
+        this.valuesList = valuesList;
+        this.columnLetterCase = columnLetterCase;
+    }
 
-  /**
-   * Returns the values of the column.
-   *
-   * @return The values of the column.
-   */
-  public List<Value> getValuesList() {
-    return valuesList;
-  }
+    @Override
+    public LetterCase getColumnLetterCase() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns the value corresponding to the row index.
-   *
-   * @param index The index
-   * @return The value
-   */
-  public Value getRowValue(int index) {
-    return valuesList.get(index);
-  }
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<Value> getValuesList() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Value getRowValue(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

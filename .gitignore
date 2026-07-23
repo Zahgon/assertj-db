@@ -17,3 +17,7 @@ out
 /bin/
 .mvn/wrapper/maven-wrapper.jar
 dependency-reduced-pom.xml
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

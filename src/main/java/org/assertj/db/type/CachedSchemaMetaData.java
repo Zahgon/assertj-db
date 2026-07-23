@@ -24,34 +24,26 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 class CachedSchemaMetaData implements SchemaMetadata {
 
-  private final FromConnectionSchemaMetadata metadata;
-  private final Map<String, Collection<String>> cache = new ConcurrentHashMap<>();
+    private final FromConnectionSchemaMetadata metadata;
 
-  public CachedSchemaMetaData(ConnectionProvider connectionProvider) {
-    this.metadata = new FromConnectionSchemaMetadata(connectionProvider);
-  }
+    private final Map<String, Collection<String>> cache = new ConcurrentHashMap<>();
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public Collection<String> getTablesName() {
-    return cache.computeIfAbsent("TABLES", key -> this.metadata.getTablesName());
-  }
+    public CachedSchemaMetaData(ConnectionProvider connectionProvider) {
+        this.metadata = new FromConnectionSchemaMetadata(connectionProvider);
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public Collection<String> getColumnsName(String tableName) {
-    return cache.computeIfAbsent("COLUMNS#" + tableName, key -> this.metadata.getColumnsName(tableName));
-  }
+    @Override
+    public Collection<String> getTablesName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public Collection<String> getPrimaryKeys(String tableName) {
-    return cache.computeIfAbsent("PKS#" + tableName, key -> this.metadata.getPrimaryKeys(tableName));
-  }
+    @Override
+    public Collection<String> getColumnsName(String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Collection<String> getPrimaryKeys(String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -15,9 +15,7 @@ package org.assertj.db.api.assertions.impl;
 import static org.assertj.db.error.ShouldBeCompatible.shouldBeCompatible;
 import static org.assertj.db.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.db.util.Values.areEqual;
-
 import java.util.List;
-
 import org.assertj.core.api.WritableAssertionInfo;
 import org.assertj.core.internal.Failures;
 import org.assertj.db.api.AbstractAssert;
@@ -33,48 +31,19 @@ import org.assertj.db.util.Values;
  */
 public class AssertionsOnRowEquality {
 
-  /**
-   * To notice failures in the assertion.
-   */
-  private static final Failures failures = Failures.instance();
+    /**
+     * To notice failures in the assertion.
+     */
+    private static final Failures failures = Failures.instance();
 
-  /**
-   * Private constructor.
-   */
-  private AssertionsOnRowEquality() {
-    // Empty
-  }
-
-  /**
-   * Verifies that the values of a column are equal to values in parameter.
-   *
-   * @param <A>        The type of the assertion which call this method.
-   * @param assertion  The assertion which call this method.
-   * @param info       Writable information about an assertion.
-   * @param valuesList The list of values.
-   * @param expected   The expected values.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the value is not equal to the values in parameter.
-   */
-  public static <A extends AbstractAssert<?>> A hasValues(A assertion, WritableAssertionInfo info,
-                                                          List<Value> valuesList, Object... expected) {
-    AssertionsOnNumberOfColumns.hasNumberOfColumns(assertion, info, valuesList.size(), expected.length);
-    int index = 0;
-    for (Value value : valuesList) {
-      Object object = expected[index];
-      if (!value.isComparisonPossible(object)) {
-        throw failures.failure(info, shouldBeCompatible(value, object));
-      }
-      if (!areEqual(value, expected[index])) {
-        if (value.getValueType() == ValueType.BYTES) {
-          throw failures.failure(info, shouldBeEqual(index));
-        } else {
-          Object actual = Values.getRepresentationFromValueInFrontOfExpected(value, expected[index]);
-          throw failures.failure(info, shouldBeEqual(index, actual, expected[index]));
-        }
-      }
-      index++;
+    /**
+     * Private constructor.
+     */
+    private AssertionsOnRowEquality() {
+        // Empty
     }
-    return assertion;
-  }
+
+    public static <A extends AbstractAssert<?>> A hasValues(A assertion, WritableAssertionInfo info, List<Value> valuesList, Object... expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -33,59 +33,40 @@ import org.assertj.db.type.AbstractDbData;
  * @param <RV> The class of the equivalent row assertion on the value (an sub-class of {@link AbstractRowValueOutputter}).
  * @author Régis Pouiller
  */
-public abstract class AbstractOutputterWithOriginWithColumnsAndRows<E extends AbstractOutputterWithOriginWithColumnsAndRows<E, O, D, A, C, CV, R, RV>, O extends OriginWithColumnsAndRows<C, R>, D extends AbstractDbData<D>, A extends AbstractDbOutputter<D, A, C, CV, R, RV>, C extends AbstractColumnOutputter<D, A, C, CV, R, RV>, CV extends AbstractColumnValueOutputter<D, A, C, CV, R, RV>, R extends AbstractRowOutputter<D, A, C, CV, R, RV>, RV extends AbstractRowValueOutputter<D, A, C, CV, R, RV>>
-  extends AbstractOutputterWithOrigin<E, O>
-  implements ToColumn<C>,
-  ToRow<R> {
+public abstract class AbstractOutputterWithOriginWithColumnsAndRows<E extends AbstractOutputterWithOriginWithColumnsAndRows<E, O, D, A, C, CV, R, RV>, O extends OriginWithColumnsAndRows<C, R>, D extends AbstractDbData<D>, A extends AbstractDbOutputter<D, A, C, CV, R, RV>, C extends AbstractColumnOutputter<D, A, C, CV, R, RV>, CV extends AbstractColumnValueOutputter<D, A, C, CV, R, RV>, R extends AbstractRowOutputter<D, A, C, CV, R, RV>, RV extends AbstractRowValueOutputter<D, A, C, CV, R, RV>> extends AbstractOutputterWithOrigin<E, O> implements ToColumn<C>, ToRow<R> {
 
-  /**
-   * Constructor.
-   *
-   * @param selfType Type of this assertion class : a sub-class of {@code AbstractOutputterWithOriginWithColumnsAndRows}.
-   * @param origin   The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   */
-  AbstractOutputterWithOriginWithColumnsAndRows(Class<E> selfType, O origin) {
-    super(selfType, origin);
-  }
+    /**
+     * Constructor.
+     *
+     * @param selfType Type of this assertion class : a sub-class of {@code AbstractOutputterWithOriginWithColumnsAndRows}.
+     * @param origin   The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     */
+    AbstractOutputterWithOriginWithColumnsAndRows(Class<E> selfType, O origin) {
+        super(selfType, origin);
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public R row() {
-    return returnToOrigin().row();
-  }
+    @Override
+    public R row() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public R row(int index) {
-    return returnToOrigin().row(index);
-  }
+    @Override
+    public R row(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public C column() {
-    return returnToOrigin().column();
-  }
+    @Override
+    public C column() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public C column(int index) {
-    return returnToOrigin().column(index);
-  }
+    @Override
+    public C column(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public C column(String columnName) {
-    return returnToOrigin().column(columnName);
-  }
-
+    @Override
+    public C column(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

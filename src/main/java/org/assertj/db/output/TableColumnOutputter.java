@@ -20,26 +20,19 @@ import org.assertj.db.type.Table;
  *
  * @author Régis Pouiller
  */
-public class TableColumnOutputter
-  extends
-  AbstractColumnOutputter<Table, TableOutputter, TableColumnOutputter, TableColumnValueOutputter, TableRowOutputter, TableRowValueOutputter> {
+public class TableColumnOutputter extends AbstractColumnOutputter<Table, TableOutputter, TableColumnOutputter, TableColumnValueOutputter, TableRowOutputter, TableRowValueOutputter> {
 
-  /**
-   * Constructor.
-   *
-   * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param column The column on which do assertion.
-   */
-  public TableColumnOutputter(TableOutputter origin, Column column) {
-    super(origin, TableColumnOutputter.class, TableColumnValueOutputter.class, column);
-  }
+    /**
+     * Constructor.
+     *
+     * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param column The column on which do assertion.
+     */
+    public TableColumnOutputter(TableOutputter origin, Column column) {
+        super(origin, TableColumnOutputter.class, TableColumnValueOutputter.class, column);
+    }
 
-  /**
-   * Returns to level of assertion methods on a {@link Table}.
-   *
-   * @return a object of assertion methods on a {@link Table}.
-   */
-  public TableOutputter returnToTable() {
-    return returnToOrigin();
-  }
+    public TableOutputter returnToTable() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

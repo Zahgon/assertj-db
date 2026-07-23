@@ -20,23 +20,19 @@ import org.assertj.db.type.Table;
  *
  * @author Régis Pouiller
  */
-public class TableOutputter extends
-  AbstractDbOutputter<Table, TableOutputter, TableColumnOutputter, TableColumnValueOutputter, TableRowOutputter, TableRowValueOutputter> {
+public class TableOutputter extends AbstractDbOutputter<Table, TableOutputter, TableColumnOutputter, TableColumnValueOutputter, TableRowOutputter, TableRowValueOutputter> {
 
-  /**
-   * Constructor.
-   *
-   * @param table Table on which the output is.
-   */
-  TableOutputter(Table table) {
-    super(table, TableOutputter.class, TableColumnOutputter.class, TableRowOutputter.class);
-  }
+    /**
+     * Constructor.
+     *
+     * @param table Table on which the output is.
+     */
+    TableOutputter(Table table) {
+        super(table, TableOutputter.class, TableColumnOutputter.class, TableRowOutputter.class);
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  protected String getOutput(Output outputType) {
-    return outputType.getTableOutput(info, actual);
-  }
+    @Override
+    protected String getOutput(Output outputType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

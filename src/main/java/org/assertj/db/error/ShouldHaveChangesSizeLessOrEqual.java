@@ -22,24 +22,17 @@ import org.assertj.core.error.ErrorMessageFactory;
  */
 public class ShouldHaveChangesSizeLessOrEqual extends BasicErrorMessageFactory {
 
-  /**
-   * Constructor.
-   *
-   * @param actualSize   the size of {@code actual}.
-   * @param expectedSize the expected size.
-   */
-  private ShouldHaveChangesSizeLessOrEqual(int actualSize, int expectedSize) {
-    super("%nExpecting size (number of changes) to be less than or equal to :%n   <%s>%nbut was:%n   <%s>", expectedSize, actualSize);
-  }
+    /**
+     * Constructor.
+     *
+     * @param actualSize   the size of {@code actual}.
+     * @param expectedSize the expected size.
+     */
+    private ShouldHaveChangesSizeLessOrEqual(int actualSize, int expectedSize) {
+        super("%nExpecting size (number of changes) to be less than or equal to :%n   <%s>%nbut was:%n   <%s>", expectedSize, actualSize);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldHaveChangesSizeLessOrEqual}</code>.
-   *
-   * @param actualSize   the size of {@code actual}.
-   * @param expectedSize the expected size.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldHaveChangesSizeLessOrEqual(int actualSize, int expectedSize) {
-    return new ShouldHaveChangesSizeLessOrEqual(actualSize, expectedSize);
-  }
+    public static ErrorMessageFactory shouldHaveChangesSizeLessOrEqual(int actualSize, int expectedSize) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

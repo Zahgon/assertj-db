@@ -24,91 +24,67 @@ import org.assertj.db.type.ValueType;
  */
 public class ShouldBeValueType extends BasicErrorMessageFactory {
 
-  private static final String EXPECTED_MESSAGE =
-    "%nExpecting:%n  <%s>%nto be of type%n  <%s>%nbut was of type%n  <%s>";
-  private static final String EXPECTED_MESSAGE_WITH_INDEX =
-    "%nExpecting that the value at index %s:%n  <%s>%nto be of type%n  <%s>%nbut was of type%n  <%s>";
-  private static final String EXPECTED_MESSAGE_NOT_IDENTIFIED =
-    "%nExpecting:%n  <%s>%nto be of type%n  <%s>%nbut was of type%n  <%s> (%s)";
-  private static final String EXPECTED_MESSAGE_NOT_IDENTIFIED_WITH_INDEX =
-    "%nExpecting that the value at index %s:%n  <%s>%nto be of type%n  <%s>%nbut was of type%n  <%s> (%s)";
+    private static final String EXPECTED_MESSAGE = "%nExpecting:%n  <%s>%nto be of type%n  <%s>%nbut was of type%n  <%s>";
 
-  /**
-   * Constructor.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param tested   The tested type.
-   * @param expected The expected type.
-   */
-  private ShouldBeValueType(Value actual, ValueType tested, ValueType expected) {
-    super(EXPECTED_MESSAGE, actual.getValue(), expected, tested);
-  }
+    private static final String EXPECTED_MESSAGE_WITH_INDEX = "%nExpecting that the value at index %s:%n  <%s>%nto be of type%n  <%s>%nbut was of type%n  <%s>";
 
-  /**
-   * Constructor.
-   *
-   * @param index    The index of the value.
-   * @param actual   The actual value in the failed assertion.
-   * @param tested   The tested type.
-   * @param expected The expected type.
-   */
-  private ShouldBeValueType(int index, Value actual, ValueType tested, ValueType expected) {
-    super(EXPECTED_MESSAGE_WITH_INDEX, index, actual.getValue(), expected, tested);
-  }
+    private static final String EXPECTED_MESSAGE_NOT_IDENTIFIED = "%nExpecting:%n  <%s>%nto be of type%n  <%s>%nbut was of type%n  <%s> (%s)";
 
-  /**
-   * Constructor.
-   *
-   * @param actual        The actual value in the failed assertion.
-   * @param classOfActual Class of the actual value (for not identified type).
-   * @param tested        The tested type.
-   * @param expected      The expected type.
-   */
-  private ShouldBeValueType(Value actual, Class<?> classOfActual, ValueType tested, ValueType expected) {
-    super(EXPECTED_MESSAGE_NOT_IDENTIFIED, actual.getValue(), expected, tested, classOfActual);
-  }
+    private static final String EXPECTED_MESSAGE_NOT_IDENTIFIED_WITH_INDEX = "%nExpecting that the value at index %s:%n  <%s>%nto be of type%n  <%s>%nbut was of type%n  <%s> (%s)";
 
-  /**
-   * Constructor.
-   *
-   * @param index         The index of the value.
-   * @param actual        The actual value in the failed assertion.
-   * @param classOfActual Class of the actual value (for not identified type).
-   * @param tested        The tested type.
-   * @param expected      The expected type.
-   */
-  private ShouldBeValueType(int index, Value actual, Class<?> classOfActual, ValueType tested, ValueType expected) {
-    super(EXPECTED_MESSAGE_NOT_IDENTIFIED_WITH_INDEX, index, actual.getValue(), expected, tested, classOfActual);
-  }
-
-  /**
-   * Creates a new <code>{@link ShouldBeValueType}</code>.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param tested   The tested type.
-   * @param expected The expected type.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldBeValueType(Value actual, ValueType tested, ValueType expected) {
-    if (actual.getValue() != null && tested == ValueType.NOT_IDENTIFIED) {
-      return new ShouldBeValueType(actual, actual.getValue().getClass(), tested, expected);
+    /**
+     * Constructor.
+     *
+     * @param actual   The actual value in the failed assertion.
+     * @param tested   The tested type.
+     * @param expected The expected type.
+     */
+    private ShouldBeValueType(Value actual, ValueType tested, ValueType expected) {
+        super(EXPECTED_MESSAGE, actual.getValue(), expected, tested);
     }
-    return new ShouldBeValueType(actual, tested, expected);
-  }
 
-  /**
-   * Creates a new <code>{@link ShouldBeValueType}</code>.
-   *
-   * @param index    The index of the value.
-   * @param actual   The actual value in the failed assertion.
-   * @param tested   The tested type.
-   * @param expected The expected type.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldBeValueType(int index, Value actual, ValueType tested, ValueType expected) {
-    if (actual.getValue() != null && tested == ValueType.NOT_IDENTIFIED) {
-      return new ShouldBeValueType(index, actual, actual.getValue().getClass(), tested, expected);
+    /**
+     * Constructor.
+     *
+     * @param index    The index of the value.
+     * @param actual   The actual value in the failed assertion.
+     * @param tested   The tested type.
+     * @param expected The expected type.
+     */
+    private ShouldBeValueType(int index, Value actual, ValueType tested, ValueType expected) {
+        super(EXPECTED_MESSAGE_WITH_INDEX, index, actual.getValue(), expected, tested);
     }
-    return new ShouldBeValueType(index, actual, tested, expected);
-  }
+
+    /**
+     * Constructor.
+     *
+     * @param actual        The actual value in the failed assertion.
+     * @param classOfActual Class of the actual value (for not identified type).
+     * @param tested        The tested type.
+     * @param expected      The expected type.
+     */
+    private ShouldBeValueType(Value actual, Class<?> classOfActual, ValueType tested, ValueType expected) {
+        super(EXPECTED_MESSAGE_NOT_IDENTIFIED, actual.getValue(), expected, tested, classOfActual);
+    }
+
+    /**
+     * Constructor.
+     *
+     * @param index         The index of the value.
+     * @param actual        The actual value in the failed assertion.
+     * @param classOfActual Class of the actual value (for not identified type).
+     * @param tested        The tested type.
+     * @param expected      The expected type.
+     */
+    private ShouldBeValueType(int index, Value actual, Class<?> classOfActual, ValueType tested, ValueType expected) {
+        super(EXPECTED_MESSAGE_NOT_IDENTIFIED_WITH_INDEX, index, actual.getValue(), expected, tested, classOfActual);
+    }
+
+    public static ErrorMessageFactory shouldBeValueType(Value actual, ValueType tested, ValueType expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static ErrorMessageFactory shouldBeValueType(int index, Value actual, ValueType tested, ValueType expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

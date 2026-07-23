@@ -20,7 +20,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
 import org.assertj.core.api.AssertProvider;
 import org.assertj.db.api.Assertions;
 import org.assertj.db.api.RequestAssert;
@@ -67,178 +66,124 @@ import org.assertj.db.type.lettercase.LetterCase;
  */
 public class Request extends AbstractDbData<Request> implements AssertProvider<RequestAssert> {
 
-  /**
-   * SQL request to get the values.
-   */
-  private final String request;
-  /**
-   * Parameters of the SQL request.
-   */
-  private final Object[] parameters;
-
-  /**
-   * Constructor with a connection.
-   *
-   * @param connectionProvider Connection provider to connect to the database.
-   * @param request            SQL Request to get the values.
-   * @param parameters         Parameters of the SQL request.
-   * @since 3.0.0
-   */
-  private Request(ConnectionProvider connectionProvider, String request, Object[] parameters, String[] pksName) {
-    super(Request.class, DataType.REQUEST, connectionProvider);
-    if (request == null) {
-      throw new IllegalArgumentException("request can not be null");
-    }
-    if (pksName != null) {
-      super.setPksNameList(new ArrayList<>(Arrays.asList(pksName)));
-    }
-    this.request = request;
-    this.parameters = parameters;
-  }
-
-  /**
-   * Only used for tests.
-   */
-  private Request() {
-    super(Request.class, DataType.REQUEST);
-    this.request = null;
-    this.parameters = null;
-  }
-
-  /**
-   * Returns the SQL request.
-   *
-   * @return The SQL request.
-   */
-  public String getRequest() {
-    return request;
-  }
-
-  /**
-   * The parameters of the SQL request.
-   *
-   * @return The SQL request.
-   */
-  public Object[] getParameters() {
-    if (parameters == null) {
-      return new Object[0];
-    }
-    return parameters.clone();
-  }
-
-  /**
-   * Collects the columns name from the {@code ResultSet} from the SQL request.
-   * <p>
-   * This method use the {@link ResultSetMetaData} from the <code>resultSet</code> parameter to list the name of the
-   * columns.
-   * </p>
-   *
-   * @param resultSet The {@code ResultSet}.
-   * @throws SQLException A SQL Exception
-   */
-  private void collectColumnsNameFromResultSet(ResultSet resultSet) throws SQLException {
-    LetterCase letterCase = getColumnLetterCase();
-    ResultSetMetaData resultSetMetaData = resultSet.getMetaData();
-    List<String> columnsNameList = new ArrayList<>();
-    for (int i = 1; i <= resultSetMetaData.getColumnCount(); i++) {
-      String columnName = resultSetMetaData.getColumnLabel(i);
-      columnsNameList.add(letterCase.convert(columnName));
-    }
-    setColumnsNameList(columnsNameList);
-    controlIfAllThePksNameExistInTheColumns();
-  }
-
-  /**
-   * Specific implementation of the loading for a {@code Request}.
-   *
-   * @param connection {@link Connection} to the database provided by {@link AbstractDbData#load()} private method.
-   * @throws NullPointerException If the {@link #request} field is {@code null}.
-   * @throws SQLException         SQL Exception.
-   * @see AbstractDbData#loadImpl(Connection)
-   */
-  @Override
-  protected void loadImpl(Connection connection) throws SQLException {
-    if (request == null) {
-      throw new NullPointerException("request can not be null");
-    }
-
-    try (PreparedStatement statement = connection.prepareStatement(request)) {
-      for (int i = 0; i < parameters.length; i++) {
-        statement.setObject(i + 1, parameters[i]);
-      }
-      try (ResultSet resultSet = statement.executeQuery()) {
-        collectColumnsNameFromResultSet(resultSet);
-        collectRowsFromResultSet(resultSet);
-      }
-    }
-  }
-
-  /**
-   * Fluent {@link Request} builder.
-   * Use {@link AssertDbConnection} to construct new instance of this builder.
-   * <pre>
-   * <code class='java'>
-   * AssertDbConnection connection = ....;
-   * Request request = connection.request(&quot;select * from actor;&quot;).build();
-   * Request request = connection.request(&quot;select * from actor where id = ?;&quot;).parameters(1).build();
-   * </code>
-   * </pre>
-   *
-   * @author Julien Roy
-   * @since 3.0.0
-   */
-  public static class Builder {
-    private final ConnectionProvider connectionProvider;
+    /**
+     * SQL request to get the values.
+     */
     private final String request;
-    private Object[] parameters = new Object[0];
-    private String[] pksName = null;
 
-    Builder(ConnectionProvider connectionProvider, String request) {
-      this.connectionProvider = connectionProvider;
-      this.request = request;
+    /**
+     * Parameters of the SQL request.
+     */
+    private final Object[] parameters;
+
+    /**
+     * Constructor with a connection.
+     *
+     * @param connectionProvider Connection provider to connect to the database.
+     * @param request            SQL Request to get the values.
+     * @param parameters         Parameters of the SQL request.
+     * @since 3.0.0
+     */
+    private Request(ConnectionProvider connectionProvider, String request, Object[] parameters, String[] pksName) {
+        super(Request.class, DataType.REQUEST, connectionProvider);
+        if (request == null) {
+            throw new IllegalArgumentException("request can not be null");
+        }
+        if (pksName != null) {
+            super.setPksNameList(new ArrayList<>(Arrays.asList(pksName)));
+        }
+        this.request = request;
+        this.parameters = parameters;
     }
 
     /**
-     * Specify parameters to use in SQL request.
-     *
-     * @param parameters List of SQL parameters.
-     * @return Current builder instance.
+     * Only used for tests.
      */
-    public Request.Builder parameters(Object... parameters) {
-      this.parameters = parameters;
-      return this;
+    private Request() {
+        super(Request.class, DataType.REQUEST);
+        this.request = null;
+        this.parameters = null;
+    }
+
+    public String getRequest() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Object[] getParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Set the list of primary keys
+     * Collects the columns name from the {@code ResultSet} from the SQL request.
+     * <p>
+     * This method use the {@link ResultSetMetaData} from the <code>resultSet</code> parameter to list the name of the
+     * columns.
+     * </p>
      *
-     * @param pksName List of column name to use as primary keys.
-     * @return Current builder instance.
+     * @param resultSet The {@code ResultSet}.
+     * @throws SQLException A SQL Exception
      */
-    public Request.Builder pksName(String... pksName) {
-      this.pksName = pksName;
-      return this;
+    private void collectColumnsNameFromResultSet(ResultSet resultSet) throws SQLException {
+        LetterCase letterCase = getColumnLetterCase();
+        ResultSetMetaData resultSetMetaData = resultSet.getMetaData();
+        List<String> columnsNameList = new ArrayList<>();
+        for (int i = 1; i <= resultSetMetaData.getColumnCount(); i++) {
+            String columnName = resultSetMetaData.getColumnLabel(i);
+            columnsNameList.add(letterCase.convert(columnName));
+        }
+        setColumnsNameList(columnsNameList);
+        controlIfAllThePksNameExistInTheColumns();
+    }
+
+    @Override
+    protected void loadImpl(Connection connection) throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Build the Request instance.
+     * Fluent {@link Request} builder.
+     * Use {@link AssertDbConnection} to construct new instance of this builder.
+     * <pre>
+     * <code class='java'>
+     * AssertDbConnection connection = ....;
+     * Request request = connection.request(&quot;select * from actor;&quot;).build();
+     * Request request = connection.request(&quot;select * from actor where id = ?;&quot;).parameters(1).build();
+     * </code>
+     * </pre>
      *
-     * @return Request instance to use in assertThat.
+     * @author Julien Roy
+     * @since 3.0.0
      */
-    public Request build() {
-      return new Request(this.connectionProvider, this.request, this.parameters, this.pksName);
-    }
-  }
+    public static class Builder {
 
-  /**
-   * Makes both AssertJ Core and AssertJ DB assertions able to coexist in the same class with {@link org.assertj.core.api.Assertions org.assertj.core.api.Assertions.assertThat} as the only import necessary.<br/><br/>
-   * Also works for both <code>BDDAssertions.then</code> static methods from AssertJ Core and AssertJ DB.<br/><br/>
-   * 
-   * @see org.assertj.core.api.Assertions#assertThat(AssertProvider) &lt;T&gt; org.assertj.core.api.Assertions.assertThat(AssertProvider&lt;T&gt; component) 
-   * @see org.assertj.core.api.BDDAssertions#then(AssertProvider) &lt;T&gt; org.assertj.core.api.BDDAssertions.then(AssertProvider&lt;T&gt; component)
-   */
-  @Override
-  public RequestAssert assertThat() {
-    return Assertions.assertThat(this);
-  }
+        private final ConnectionProvider connectionProvider;
+
+        private final String request;
+
+        private Object[] parameters = new Object[0];
+
+        private String[] pksName = null;
+
+        Builder(ConnectionProvider connectionProvider, String request) {
+            this.connectionProvider = connectionProvider;
+            this.request = request;
+        }
+
+        public Request.Builder parameters(Object... parameters) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public Request.Builder pksName(String... pksName) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public Request build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    @Override
+    public RequestAssert assertThat() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

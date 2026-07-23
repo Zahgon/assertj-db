@@ -13,13 +13,11 @@
 package org.assertj.db.navigation;
 
 import static org.assertj.db.util.Proxies.unProxy;
-
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import org.assertj.db.exception.AssertJDBException;
 import org.assertj.db.global.AbstractElement;
 import org.assertj.db.type.Change;
@@ -39,196 +37,67 @@ import org.assertj.db.util.NameComparator;
  */
 public abstract class PositionWithColumnsChange<E extends AbstractElement<E> & Navigation, N extends AbstractElement<N> & Navigation> {
 
-  /**
-   * Actual value.
-   */
-  private final E myself;
-  /**
-   * Class of the element of navigation (used to make instance).
-   */
-  private final Class<N> elementClass;
-  /**
-   * Map the elements of navigation with their index in key (contains the elements of navigation already generated).
-   */
-  private final Map<Integer, N> elementsMap = new HashMap<>();
-  /**
-   * Index of the next to get.
-   */
-  private int nextIndex;
+    /**
+     * Actual value.
+     */
+    private final E myself;
 
-  /**
-   * Constructor.
-   *
-   * @param myself       Actual value.
-   * @param elementClass Class of the element of navigation (used to make instance).
-   */
-  public PositionWithColumnsChange(E myself, Class<N> elementClass) {
-    this.myself = myself;
-    this.elementClass = elementClass;
-  }
+    /**
+     * Class of the element of navigation (used to make instance).
+     */
+    private final Class<N> elementClass;
 
-  /**
-   * Gets an instance of element corresponding to the index. If this instance is already instanced, the method
-   * returns it from the cache.
-   *
-   * @param change The change
-   * @return The instance.
-   * @throws org.assertj.db.exception.AssertJDBException If the {@code index} is out of the bounds.
-   */
-  public N getChangeColumnInstance(Change change) {
-    return getChangeColumnInstance(change, nextIndex);
-  }
+    /**
+     * Map the elements of navigation with their index in key (contains the elements of navigation already generated).
+     */
+    private final Map<Integer, N> elementsMap = new HashMap<>();
 
-  /**
-   * Gets an instance of element corresponding to the index. If this instance is already instanced, the method
-   * returns it from the cache.
-   *
-   * @param change The change
-   * @param index  Index of the instance.
-   * @return The instance.
-   * @throws org.assertj.db.exception.AssertJDBException If the {@code index} is out of the bounds.
-   */
-  public N getChangeColumnInstance(Change change, int index) {
-    if (elementsMap.containsKey(index)) {
-      N instance = elementsMap.get(index);
-      nextIndex = index + 1;
-      return instance;
+    /**
+     * Index of the next to get.
+     */
+    private int nextIndex;
+
+    /**
+     * Constructor.
+     *
+     * @param myself       Actual value.
+     * @param elementClass Class of the element of navigation (used to make instance).
+     */
+    public PositionWithColumnsChange(E myself, Class<N> elementClass) {
+        this.myself = myself;
+        this.elementClass = elementClass;
     }
 
-    int size = change.getColumnsNameList().size();
-    if (index < 0 || index >= size) {
-      throw new AssertJDBException("Index %s out of the limits [0, %s[", index, size);
+    public N getChangeColumnInstance(Change change) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    List<String> columnsNameList = change.getColumnsNameList();
-    String columnName = columnsNameList.get(index);
-    Row rowAtStartPoint = change.getRowAtStartPoint();
-    Row rowAtEndPoint = change.getRowAtEndPoint();
-    Value valueAtStartPoint;
-    Value valueAtEndPoint;
-    if (rowAtStartPoint != null) {
-      List<Value> valuesAtStartPoint = rowAtStartPoint.getValuesList();
-      valueAtStartPoint = valuesAtStartPoint.get(index);
-    } else {
-      valueAtStartPoint = Value.getNullValue(columnName, change.getColumnLetterCase());
-    }
-    if (rowAtEndPoint != null) {
-      List<Value> valuesAtEndPoint = rowAtEndPoint.getValuesList();
-      valueAtEndPoint = valuesAtEndPoint.get(index);
-    } else {
-      valueAtEndPoint = Value.getNullValue(columnName, change.getColumnLetterCase());
-    }
-    try {
-      Class clazz = unProxy(myself.getClass());
-      Constructor<N> constructor = elementClass.getDeclaredConstructor(clazz, String.class, Value.class, Value.class);
-      N instance = constructor.newInstance(myself, columnName, valueAtStartPoint, valueAtEndPoint);
-      elementsMap.put(index, instance);
-      nextIndex = index + 1;
-      instance.as(getDescription(index, columnName));
-      return instance;
-    } catch (Exception e) {
-      throw new AssertJDBException(String.format("There is an exception '" + e.getMessage()
-        + "'%n\t in the instantiation of the element " + elementClass.getName() + "%n"
-        + "\t with " + myself.getClass() + ".%n "
-        + "It is normally impossible.%n That means there is a big mistake in the development of AssertJDB.%n "
-        + "Please write an issue for that if you meet this problem."));
-    }
-  }
 
-  /**
-   * Gets an instance of element corresponding to the column name in parameter.
-   * If this instance is already instanced, the method returns it from the cache.
-   *
-   * @param change     The change
-   * @param columnName Name of the column of the element on which is the instance of element of navigation.
-   * @param comparison Case comparison for column name.
-   * @return The instance.
-   * @throws org.assertj.db.exception.AssertJDBException If the {@code index} is out of the bounds.
-   */
-  public N getChangeColumnInstance(Change change, String columnName, CaseComparison comparison) {
-    if (columnName == null) {
-      throw new NullPointerException("Column name must be not null");
+    public N getChangeColumnInstance(Change change, int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    List<String> columnsNameList = change.getColumnsNameList();
-    int index = NameComparator.INSTANCE.indexOf(columnsNameList, columnName, comparison);
-    if (index == -1) {
-      throw new AssertJDBException(String.format("Column <%s> does not exist%nin <%s>%nwith comparison %s",
-        columnName, columnsNameList, comparison.getComparisonName()));
-    }
-    return getChangeColumnInstance(change, index);
-  }
 
-  /**
-   * Gets an instance of next modified element. If this instance is already instanced, the method
-   * returns it from the cache.
-   *
-   * @param change The change
-   * @return The instance.
-   * @throws org.assertj.db.exception.AssertJDBException If the {@code index} is out of the bounds.
-   */
-  public N getModifiedChangeColumnInstance(Change change) {
-    Integer[] indexesOfModifiedColumns = Changes.getIndexesOfModifiedColumns(change);
-    for (Integer indexModified : indexesOfModifiedColumns) {
-      if (indexModified >= nextIndex) {
-        return getChangeColumnInstance(change, indexModified);
-      }
+    public N getChangeColumnInstance(Change change, String columnName, CaseComparison comparison) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    throw new AssertJDBException("No more modified columns");
-  }
 
-  /**
-   * Gets an instance of modified element corresponding to the index. If this instance is already instanced, the method
-   * returns it from the cache.
-   *
-   * @param change The change
-   * @param index  Index of the instance.
-   * @return The instance.
-   * @throws org.assertj.db.exception.AssertJDBException If the {@code index} is out of the bounds.
-   */
-  public N getModifiedChangeColumnInstance(Change change, int index) {
-    Integer[] indexesOfModifiedColumns = Changes.getIndexesOfModifiedColumns(change);
-    int size = indexesOfModifiedColumns.length;
-    if (index < 0 || index >= size) {
-      throw new AssertJDBException("Index %s out of the limits of the modified columns [0, %s[", index, size);
+    public N getModifiedChangeColumnInstance(Change change) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    int indexModified = indexesOfModifiedColumns[index];
-    return getChangeColumnInstance(change, indexModified);
-  }
 
-  /**
-   * Gets an instance of modified element corresponding to the column name in parameter.
-   * If this instance is already instanced, the method returns it from the cache.
-   *
-   * @param change     The change
-   * @param columnName Name of the column of the element on which is the instance of element of navigation.
-   * @param comparison Case comparison for column name.
-   * @return The instance.
-   * @throws org.assertj.db.exception.AssertJDBException If the {@code index} is out of the bounds.
-   */
-  public N getModifiedChangeColumnInstance(Change change, String columnName, CaseComparison comparison) {
-    if (columnName == null) {
-      throw new NullPointerException("Column name must be not null");
+    public N getModifiedChangeColumnInstance(Change change, int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    Integer[] indexesOfModifiedColumns = Changes.getIndexesOfModifiedColumns(change);
-    List<String> modifiedColumnsNameList = new ArrayList<>();
-    List<String> columnsNameList = change.getColumnsNameList();
-    for (Integer indexModified : indexesOfModifiedColumns) {
-      String modifiedColumnName = columnsNameList.get(indexModified);
-      modifiedColumnsNameList.add(modifiedColumnName);
-      if (comparison.isEqual(modifiedColumnName, columnName)) {
-        return getChangeColumnInstance(change, indexModified);
-      }
-    }
-    throw new AssertJDBException(
-      String.format("Column <%s> does not exist among the modified columns%nin <%s>%nwith comparison %s",
-        columnName, modifiedColumnsNameList, comparison.getComparisonName()));
-  }
 
-  /**
-   * Returns the description.
-   *
-   * @param index      Index of the value.
-   * @param columnName Name of the column of the element.
-   * @return The description
-   */
-  protected abstract String getDescription(int index, String columnName);
+    public N getModifiedChangeColumnInstance(Change change, String columnName, CaseComparison comparison) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the description.
+     *
+     * @param index      Index of the value.
+     * @param columnName Name of the column of the element.
+     * @return The description
+     */
+    protected abstract String getDescription(int index, String columnName);
 }

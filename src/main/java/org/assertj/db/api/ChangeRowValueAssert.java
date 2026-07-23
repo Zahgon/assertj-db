@@ -23,60 +23,39 @@ import org.assertj.db.type.Value;
  *
  * @author Régis Pouiller
  */
-public class ChangeRowValueAssert
-  extends AbstractAssertWithValues<ChangeRowValueAssert, ChangeRowAssert>
-  implements ToValue<ChangeRowValueAssert>,
-  ToValueFromRow<ChangeRowValueAssert>,
-  AssertOnColumnName<ChangeRowValueAssert> {
+public class ChangeRowValueAssert extends AbstractAssertWithValues<ChangeRowValueAssert, ChangeRowAssert> implements ToValue<ChangeRowValueAssert>, ToValueFromRow<ChangeRowValueAssert>, AssertOnColumnName<ChangeRowValueAssert> {
 
-  /**
-   * Constructor.
-   *
-   * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param value  The value on which are the assertions.
-   */
-  public ChangeRowValueAssert(ChangeRowAssert origin, Value value) {
-    super(ChangeRowValueAssert.class, origin, value);
-  }
+    /**
+     * Constructor.
+     *
+     * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param value  The value on which are the assertions.
+     */
+    public ChangeRowValueAssert(ChangeRowAssert origin, Value value) {
+        super(ChangeRowValueAssert.class, origin, value);
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowValueAssert value() {
-    return origin.value();
-  }
+    @Override
+    public ChangeRowValueAssert value() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowValueAssert value(int index) {
-    return origin.value(index);
-  }
+    @Override
+    public ChangeRowValueAssert value(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowValueAssert value(String columnName) {
-    return origin.value(columnName);
-  }
+    @Override
+    public ChangeRowValueAssert value(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowValueAssert hasColumnName(String columnName) {
-    return AssertionsOnColumnName.hasColumnName(myself, info, value.getColumnName(), columnName, value.getColumnLetterCase());
-  }
+    @Override
+    public ChangeRowValueAssert hasColumnName(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns to level of assertion methods on a {@link org.assertj.db.type.Row}.
-   *
-   * @return a object of assertion methods on a {@link org.assertj.db.type.Row}.
-   */
-  public ChangeRowAssert returnToRow() {
-    return returnToOrigin();
-  }
+    public ChangeRowAssert returnToRow() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -20,25 +20,19 @@ import org.assertj.db.type.Table;
  *
  * @author Régis Pouiller
  */
-public class TableColumnAssert
-  extends AbstractColumnAssert<Table, TableAssert, TableColumnAssert, TableColumnValueAssert, TableRowAssert, TableRowValueAssert> {
+public class TableColumnAssert extends AbstractColumnAssert<Table, TableAssert, TableColumnAssert, TableColumnValueAssert, TableRowAssert, TableRowValueAssert> {
 
-  /**
-   * Constructor.
-   *
-   * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param column The column on which do assertion.
-   */
-  public TableColumnAssert(TableAssert origin, Column column) {
-    super(origin, TableColumnAssert.class, TableColumnValueAssert.class, column);
-  }
+    /**
+     * Constructor.
+     *
+     * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param column The column on which do assertion.
+     */
+    public TableColumnAssert(TableAssert origin, Column column) {
+        super(origin, TableColumnAssert.class, TableColumnValueAssert.class, column);
+    }
 
-  /**
-   * Returns to level of assertion methods on a {@link Table}.
-   *
-   * @return a object of assertion methods on a {@link Table}.
-   */
-  public TableAssert returnToTable() {
-    return returnToOrigin();
-  }
+    public TableAssert returnToTable() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

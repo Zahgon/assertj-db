@@ -16,7 +16,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.PrintStream;
-
 import org.assertj.db.exception.AssertJDBException;
 import org.assertj.db.global.AbstractElement;
 import org.assertj.db.output.impl.Output;
@@ -30,80 +29,44 @@ import org.assertj.db.output.impl.Output;
  * @author Régis Pouiller
  * @since 1.1.0
  */
-public abstract class AbstractOutputter<E extends AbstractOutputter<E>>
-  extends AbstractElement<E> {
+public abstract class AbstractOutputter<E extends AbstractOutputter<E>> extends AbstractElement<E> {
 
-  /**
-   * Type of output.
-   */
-  protected Output outputType;
+    /**
+     * Type of output.
+     */
+    protected Output outputType;
 
-  /**
-   * Constructor.
-   *
-   * @param selfType Class of this assertion class : a sub-class of {@code AbstractOutputter}.
-   */
-  AbstractOutputter(Class<E> selfType) {
-    super(selfType);
-  }
-
-  /**
-   * Changes the type of the output.
-   *
-   * @param outputType Type of output.
-   * @return {@code this} output object.
-   */
-  public E withType(Output outputType) {
-    this.outputType = outputType;
-    return myself;
-  }
-
-  /**
-   * Returns the output for the output
-   *
-   * @param outputType Type of output.
-   * @return The output.
-   */
-  protected abstract String getOutput(Output outputType);
-
-  /**
-   * Output {@code this} to the {@code System.out}.
-   *
-   * @return {@code this} output object.
-   */
-  @SuppressWarnings("squid:S106")
-  public E toConsole() {
-    return toStream(System.out);
-  }
-
-  /**
-   * Output {@code this} to the {@code OutputStream}.
-   *
-   * @param outputStream {@code OutputStream} to use for output.
-   * @return {@code this} output object.
-   */
-  public E toStream(OutputStream outputStream) {
-    String output = getOutput(outputType);
-    PrintStream printStream = new PrintStream(outputStream);
-    printStream.print(output);
-    return myself;
-  }
-
-  /**
-   * Output {@code this} to a file.
-   *
-   * @param fileName The file name.
-   * @return {@code this} output object.
-   * @throws AssertJDBException If exception in IO.
-   */
-  public E toFile(String fileName) {
-    String output = getOutput(outputType);
-    try (FileOutputStream fileOutputStream = new FileOutputStream(fileName)) {
-      PrintStream printStream = new PrintStream(fileOutputStream);
-      printStream.print(output);
-    } catch (IOException e) {
-      throw new AssertJDBException(e);
+    /**
+     * Constructor.
+     *
+     * @param selfType Class of this assertion class : a sub-class of {@code AbstractOutputter}.
+     */
+    AbstractOutputter(Class<E> selfType) {
+        super(selfType);
     }
-    return myself;
-  }
+
+    public E withType(Output outputType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the output for the output
+     *
+     * @param outputType Type of output.
+     * @return The output.
+     */
+    protected abstract String getOutput(Output outputType);
+
+    @SuppressWarnings("squid:S106")
+    public E toConsole() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public E toStream(OutputStream outputStream) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public E toFile(String fileName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

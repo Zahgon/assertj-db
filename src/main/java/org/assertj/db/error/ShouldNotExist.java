@@ -22,21 +22,16 @@ import org.assertj.core.error.ErrorMessageFactory;
  */
 public class ShouldNotExist extends BasicErrorMessageFactory {
 
-  private static final String EXPECTED_MESSAGE = "%nExpecting not exist but exists";
+    private static final String EXPECTED_MESSAGE = "%nExpecting not exist but exists";
 
-  /**
-   * Constructor.
-   */
-  private ShouldNotExist() {
-    super(EXPECTED_MESSAGE);
-  }
+    /**
+     * Constructor.
+     */
+    private ShouldNotExist() {
+        super(EXPECTED_MESSAGE);
+    }
 
-  /**
-   * Creates a new <code>{@link org.assertj.db.error.ShouldNotExist}</code>.
-   *
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldNotExist() {
-    return new ShouldNotExist();
-  }
+    public static ErrorMessageFactory shouldNotExist() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

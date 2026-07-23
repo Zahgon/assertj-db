@@ -22,24 +22,17 @@ import org.assertj.core.error.ErrorMessageFactory;
  */
 public class ShouldBeAfterOrEqual extends BasicErrorMessageFactory {
 
-  /**
-   * Constructor.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   */
-  private ShouldBeAfterOrEqual(Object actual, Object expected) {
-    super("%nExpecting:%n  <%s>%nto be after or equal to %n  <%s>", actual, expected);
-  }
+    /**
+     * Constructor.
+     *
+     * @param actual   The actual value in the failed assertion.
+     * @param expected The expected value to compare to.
+     */
+    private ShouldBeAfterOrEqual(Object actual, Object expected) {
+        super("%nExpecting:%n  <%s>%nto be after or equal to %n  <%s>", actual, expected);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldBeAfterOrEqual}</code>.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldBeAfterOrEqual(Object actual, Object expected) {
-    return new ShouldBeAfterOrEqual(actual, expected);
-  }
+    public static ErrorMessageFactory shouldBeAfterOrEqual(Object actual, Object expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

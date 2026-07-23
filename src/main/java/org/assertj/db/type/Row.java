@@ -14,7 +14,6 @@ package org.assertj.db.type;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.assertj.db.type.lettercase.LetterCase;
 import org.assertj.db.type.lettercase.WithColumnLetterCase;
 import org.assertj.db.type.lettercase.WithPrimaryKeyLetterCase;
@@ -36,202 +35,99 @@ import org.assertj.db.util.Values;
  */
 public class Row implements DbElement, WithColumnLetterCase, WithPrimaryKeyLetterCase {
 
-  /**
-   * The list of columns name.
-   */
-  private final List<String> columnsNameList;
-  /**
-   * The list of value.
-   */
-  private final List<Value> valuesList;
-  /**
-   * Letter case of the columns.
-   *
-   * @since 1.1.0
-   */
-  private final LetterCase columnLetterCase;
-  /**
-   * Letter case of the primary keys.
-   *
-   * @since 1.1.0
-   */
-  private final LetterCase primaryKeyLetterCase;
-  /**
-   * List of the primary key names.
-   */
-  private List<String> pksNameList;
+    /**
+     * The list of columns name.
+     */
+    private final List<String> columnsNameList;
 
-  /**
-   * Constructor of the row with visibility in the package.
-   *
-   * @param pksNameList          The list of the primary keys name.
-   * @param columnsNameList      The list of the columns name.
-   * @param valuesList           The values in the row.
-   * @param columnLetterCase     The letter case of the columns.
-   * @param primaryKeyLetterCase The letter case of the primary keys.
-   */
-  Row(List<String> pksNameList, List<String> columnsNameList, List<Value> valuesList,
-      LetterCase columnLetterCase, LetterCase primaryKeyLetterCase) {
+    /**
+     * The list of value.
+     */
+    private final List<Value> valuesList;
 
-    this.pksNameList = pksNameList;
-    this.columnsNameList = columnsNameList;
-    this.valuesList = valuesList;
-    this.columnLetterCase = columnLetterCase;
-    this.primaryKeyLetterCase = primaryKeyLetterCase;
-  }
+    /**
+     * Letter case of the columns.
+     *
+     * @since 1.1.0
+     */
+    private final LetterCase columnLetterCase;
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public LetterCase getColumnLetterCase() {
-    return columnLetterCase;
-  }
+    /**
+     * Letter case of the primary keys.
+     *
+     * @since 1.1.0
+     */
+    private final LetterCase primaryKeyLetterCase;
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public LetterCase getPrimaryKeyLetterCase() {
-    return primaryKeyLetterCase;
-  }
+    /**
+     * List of the primary key names.
+     */
+    private List<String> pksNameList;
 
-  /**
-   * Return the list of the primary keys name.
-   *
-   * @return The list of the primary keys name.
-   */
-  public List<String> getPksNameList() {
-    return pksNameList;
-  }
-
-  /**
-   * Sets the list of the primary keys name.
-   *
-   * @param pksNameList The list of the primary keys name.
-   */
-  void setPksNameList(List<String> pksNameList) {
-    this.pksNameList = pksNameList;
-  }
-
-  /**
-   * Return the list of the primary keys value.
-   *
-   * @return The list of the primary keys value.
-   */
-  public List<Value> getPksValueList() {
-    List<Value> pksValueList = new ArrayList<>();
-    if (pksNameList != null) {
-      for (String name : pksNameList) {
-        int index = NameComparator.INSTANCE.indexOf(columnsNameList, name, primaryKeyLetterCase);
-        Value value = valuesList.get(index);
-        pksValueList.add(value);
-      }
-    }
-    return pksValueList;
-  }
-
-  /**
-   * Returns the list of the columns name.
-   *
-   * @return The list of the columns name.
-   */
-  public List<String> getColumnsNameList() {
-    return columnsNameList;
-  }
-
-  /**
-   * Returns the list of the values for the data from database.
-   *
-   * @return The list of the values.
-   */
-  public List<Value> getValuesList() {
-    return valuesList;
-  }
-
-  /**
-   * Returns the primary keys value.
-   *
-   * @return The primary keys value.
-   */
-  public Value[] getPksValues() {
-    List<Value> pksValuesList = new ArrayList<>();
-    if (pksNameList != null) {
-      for (String pkName : pksNameList) {
-        int index = NameComparator.INSTANCE.indexOf(columnsNameList, pkName, primaryKeyLetterCase);
-        Value value = valuesList.get(index);
-        pksValuesList.add(value);
-      }
-    }
-    return pksValuesList.toArray(new Value[0]);
-  }
-
-  /**
-   * Returns if the values of the primary keys are equal to the values in parameter.
-   *
-   * @param pksValues The values of the primary keys to compare.
-   * @return If the values of the primary keys are equal.
-   */
-  public boolean hasPksValuesEqualTo(Value[] pksValues) {
-    Value[] pksValues1 = getPksValues();
-    if (pksValues1.length != 0 && pksValues1.length == pksValues.length) {
-      for (int index = 0; index < pksValues1.length; index++) {
-        if (!Values.areEqual(pksValues1[index], pksValues[index].getValue())) {
-          return false;
-        }
-      }
-      return true;
+    /**
+     * Constructor of the row with visibility in the package.
+     *
+     * @param pksNameList          The list of the primary keys name.
+     * @param columnsNameList      The list of the columns name.
+     * @param valuesList           The values in the row.
+     * @param columnLetterCase     The letter case of the columns.
+     * @param primaryKeyLetterCase The letter case of the primary keys.
+     */
+    Row(List<String> pksNameList, List<String> columnsNameList, List<Value> valuesList, LetterCase columnLetterCase, LetterCase primaryKeyLetterCase) {
+        this.pksNameList = pksNameList;
+        this.columnsNameList = columnsNameList;
+        this.valuesList = valuesList;
+        this.columnLetterCase = columnLetterCase;
+        this.primaryKeyLetterCase = primaryKeyLetterCase;
     }
 
-    return false;
-  }
-
-  /**
-   * Returns if the values are equal to the value of the {@code Row} in parameter.
-   *
-   * @param row The {@code Row} to compare with.
-   * @return If the values are equal.
-   */
-  public boolean hasValues(Row row) {
-    List<Value> currentValuesList = getValuesList();
-    List<Value> rowValuesList = row.getValuesList();
-    for (int index = 0; index < currentValuesList.size(); index++) {
-      Value value = currentValuesList.get(index);
-      Value rowValue = rowValuesList.get(index);
-      if (!Values.areEqual(value, rowValue.getValue())) {
-        return false;
-      }
+    @Override
+    public LetterCase getColumnLetterCase() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    return true;
-  }
-
-  /**
-   * Returns the value corresponding to the column index.
-   *
-   * @param index The index
-   * @return The value
-   */
-  public Value getColumnValue(int index) {
-    return valuesList.get(index);
-  }
-
-  /**
-   * Returns the value corresponding to the column name in the {@code Row}.
-   *
-   * @param columnName The column name (must be not {@code null}).
-   * @return The value
-   * @throws NullPointerException If the {@code columnName} parameter is {@code null}.
-   */
-  public Value getColumnValue(String columnName) {
-    if (columnName == null) {
-      throw new NullPointerException("Column name must be not null");
+    @Override
+    public LetterCase getPrimaryKeyLetterCase() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    int index = NameComparator.INSTANCE.indexOf(columnsNameList, columnName, columnLetterCase);
-    if (index == -1) {
-      return null;
+    public List<String> getPksNameList() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return getColumnValue(index);
-  }
+
+    void setPksNameList(List<String> pksNameList) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<Value> getPksValueList() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getColumnsNameList() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<Value> getValuesList() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Value[] getPksValues() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean hasPksValuesEqualTo(Value[] pksValues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean hasValues(Row row) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Value getColumnValue(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Value getColumnValue(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

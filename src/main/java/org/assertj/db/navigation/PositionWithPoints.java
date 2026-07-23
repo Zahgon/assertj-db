@@ -13,9 +13,7 @@
 package org.assertj.db.navigation;
 
 import static org.assertj.db.util.Proxies.unProxy;
-
 import java.lang.reflect.Constructor;
-
 import org.assertj.db.exception.AssertJDBException;
 import org.assertj.db.global.AbstractElement;
 import org.assertj.db.type.DbElement;
@@ -31,116 +29,81 @@ import org.assertj.db.type.DbElement;
  */
 public abstract class PositionWithPoints<E extends AbstractElement<E> & Navigation, N extends AbstractElement<N> & Navigation, D extends DbElement> {
 
-  /**
-   * Actual value.
-   */
-  private final E myself;
-  /**
-   * Class of the element of navigation (used to make instance).
-   */
-  private final Class<N> elementClass;
-  /**
-   * Class of the database element at the next point (used to make instance).
-   */
-  private final Class<D> pointClass;
+    /**
+     * Actual value.
+     */
+    private final E myself;
 
-  /**
-   * The element at start point.
-   */
-  private final D atStartPoint;
+    /**
+     * Class of the element of navigation (used to make instance).
+     */
+    private final Class<N> elementClass;
 
-  /**
-   * The element at end point.
-   */
-  private final D atEndPoint;
+    /**
+     * Class of the database element at the next point (used to make instance).
+     */
+    private final Class<D> pointClass;
 
-  /**
-   * The instance at start point.
-   */
-  private N instanceAtStartPoint;
-  /**
-   * The instance at end point.
-   */
-  private N instanceAtEndPoint;
+    /**
+     * The element at start point.
+     */
+    private final D atStartPoint;
 
-  /**
-   * Constructor.
-   *
-   * @param myself       Actual value.
-   * @param elementClass Class of the element of navigation (used to make instance).
-   * @param pointClass   Class of the database element at the next point (used to make instance).
-   * @param atStartPoint The element at start point
-   * @param atEndPoint   The element at end point
-   */
-  public PositionWithPoints(E myself, Class<N> elementClass, Class<D> pointClass, D atStartPoint, D atEndPoint) {
-    this.myself = myself;
-    this.elementClass = elementClass;
-    this.pointClass = pointClass;
-    this.atStartPoint = atStartPoint;
-    this.atEndPoint = atEndPoint;
-  }
+    /**
+     * The element at end point.
+     */
+    private final D atEndPoint;
 
-  /**
-   * Gets an instance of element of navigation at start point.
-   * If this instance is already instanced, the method returns it from the cache.
-   *
-   * @return The instance of element of navigation.
-   */
-  public N getInstanceAtStartPoint() {
-    if (instanceAtStartPoint == null) {
-      instanceAtStartPoint = getInstance(atStartPoint);
-      instanceAtStartPoint.as(getDescriptionAtStartPoint());
+    /**
+     * The instance at start point.
+     */
+    private N instanceAtStartPoint;
+
+    /**
+     * The instance at end point.
+     */
+    private N instanceAtEndPoint;
+
+    /**
+     * Constructor.
+     *
+     * @param myself       Actual value.
+     * @param elementClass Class of the element of navigation (used to make instance).
+     * @param pointClass   Class of the database element at the next point (used to make instance).
+     * @param atStartPoint The element at start point
+     * @param atEndPoint   The element at end point
+     */
+    public PositionWithPoints(E myself, Class<N> elementClass, Class<D> pointClass, D atStartPoint, D atEndPoint) {
+        this.myself = myself;
+        this.elementClass = elementClass;
+        this.pointClass = pointClass;
+        this.atStartPoint = atStartPoint;
+        this.atEndPoint = atEndPoint;
     }
-    return instanceAtStartPoint;
-  }
 
-  /**
-   * Gets an instance of element of navigation at end point.
-   * If this instance is already instanced, the method returns it from the cache.
-   *
-   * @return The instance of element of navigation.
-   */
-  public N getInstanceAtEndPoint() {
-    if (instanceAtEndPoint == null) {
-      instanceAtEndPoint = getInstance(atEndPoint);
-      instanceAtEndPoint.as(getDescriptionAtEndPoint());
+    public N getInstanceAtStartPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return instanceAtEndPoint;
-  }
 
-  /**
-   * Gets an instance of element of navigation corresponding to the element in parameter.
-   *
-   * @param element The element.
-   * @return The instance of element of navigation.
-   */
-  protected N getInstance(D element) {
-    try {
-      Class clazz = unProxy(myself.getClass());
-      Constructor<N> constructor = elementClass.getDeclaredConstructor(clazz, pointClass);
-      return constructor.newInstance(myself, element);
-    } catch (Exception e) {
-      throw new AssertJDBException(String.format("There is an exception '" + e.getMessage()
-        + "'%n\t in the instantiation of the element " + elementClass.getName()
-        + "%n\t on "
-        + pointClass
-        + " with " + myself.getClass() + ".%n "
-        + "It is normally impossible.%n That means there is a big mistake in the development of AssertJDB.%n "
-        + "Please write an issue for that if you meet this problem."));
+    public N getInstanceAtEndPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  /**
-   * Returns the description at start point.
-   *
-   * @return The description at start point
-   */
-  protected abstract String getDescriptionAtStartPoint();
+    protected N getInstance(D element) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns the description at end point.
-   *
-   * @return The description at end point
-   */
-  protected abstract String getDescriptionAtEndPoint();
+    /**
+     * Returns the description at start point.
+     *
+     * @return The description at start point
+     */
+    protected abstract String getDescriptionAtStartPoint();
+
+    /**
+     * Returns the description at end point.
+     *
+     * @return The description at end point
+     */
+    protected abstract String getDescriptionAtEndPoint();
 }

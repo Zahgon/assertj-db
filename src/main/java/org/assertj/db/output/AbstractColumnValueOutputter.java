@@ -27,26 +27,20 @@ import org.assertj.db.type.Value;
  * @param <RV> The class of the equivalent row assertion on the value (an sub-class of {@link AbstractRowValueOutputter}).
  * @author Régis Pouiller
  */
-public abstract class AbstractColumnValueOutputter<D extends AbstractDbData<D>, A extends AbstractDbOutputter<D, A, C, CV, R, RV>, C extends AbstractColumnOutputter<D, A, C, CV, R, RV>, CV extends AbstractColumnValueOutputter<D, A, C, CV, R, RV>, R extends AbstractRowOutputter<D, A, C, CV, R, RV>, RV extends AbstractRowValueOutputter<D, A, C, CV, R, RV>>
-  extends AbstractValueOutputter<D, A, C, CV, C, CV, R, RV> {
+public abstract class AbstractColumnValueOutputter<D extends AbstractDbData<D>, A extends AbstractDbOutputter<D, A, C, CV, R, RV>, C extends AbstractColumnOutputter<D, A, C, CV, R, RV>, CV extends AbstractColumnValueOutputter<D, A, C, CV, R, RV>, R extends AbstractRowOutputter<D, A, C, CV, R, RV>, RV extends AbstractRowValueOutputter<D, A, C, CV, R, RV>> extends AbstractValueOutputter<D, A, C, CV, C, CV, R, RV> {
 
-  /**
-   * Constructor.
-   *
-   * @param selfType    Type of this assertion class : a sub-class of {@code AbstractColumnValueOutputter}.
-   * @param origin      The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param actualValue The value on which are the assertion methods.
-   */
-  AbstractColumnValueOutputter(Class<CV> selfType, C origin, Value actualValue) {
-    super(selfType, origin, actualValue);
-  }
+    /**
+     * Constructor.
+     *
+     * @param selfType    Type of this assertion class : a sub-class of {@code AbstractColumnValueOutputter}.
+     * @param origin      The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param actualValue The value on which are the assertion methods.
+     */
+    AbstractColumnValueOutputter(Class<CV> selfType, C origin, Value actualValue) {
+        super(selfType, origin, actualValue);
+    }
 
-  /**
-   * Returns to level of assertion methods on a {@link Column}.
-   *
-   * @return a object of assertion methods on a {@link Column}.
-   */
-  public C returnToColumn() {
-    return returnToOrigin();
-  }
+    public C returnToColumn() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -14,7 +14,6 @@ package org.assertj.db.util;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.assertj.core.api.WritableAssertionInfo;
 import org.assertj.db.type.Change;
 import org.assertj.db.type.ChangeType;
@@ -31,230 +30,89 @@ import org.assertj.db.type.Value;
  */
 public class Descriptions {
 
-  /**
-   * Private constructor.
-   */
-  private Descriptions() {
-    // Empty
-  }
-
-  /**
-   * Returns the description of the {@code table}.
-   *
-   * @param table The table
-   * @return The description
-   */
-  public static String getDescription(Table table) {
-    return table.getName() + " table";
-  }
-
-  /**
-   * Returns the description of the {@code request}.
-   *
-   * @param request The request
-   * @return The description
-   */
-  public static String getDescription(Request request) {
-    String sql = request.getRequest();
-    if (sql.length() > 30) {
-      sql = sql.substring(0, 30) + "...";
+    /**
+     * Private constructor.
+     */
+    private Descriptions() {
+        // Empty
     }
-    return "'" + sql + "' request";
-  }
 
-  /**
-   * Returns the description of the {@code changes}.
-   *
-   * @param changes The changes
-   * @return The description
-   */
-  public static String getDescription(Changes changes) {
-    StringBuilder stringBuilder = new StringBuilder();
-    if (changes.getTablesList() != null) {
-      List<Table> tablesList = changes.getTablesList();
-      if (tablesList.size() == 1) {
-        Table table = tablesList.get(0);
-        stringBuilder.append("Changes on ").append(table.getName()).append(" table");
-      } else {
-        stringBuilder.append("Changes on tables");
-      }
-    } else {
-      Request request = changes.getRequest();
-      if (request != null) {
-        String sql = request.getRequest();
-        if (sql.length() > 30) {
-          sql = sql.substring(0, 30) + "...";
+    public static String getDescription(Table table) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String getDescription(Request request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String getDescription(Changes changes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String getRowDescription(WritableAssertionInfo info, int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String getRowAtStartPointDescription(WritableAssertionInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String getRowAtEndPointDescription(WritableAssertionInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String getColumnDescription(WritableAssertionInfo info, int index, String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String getColumnValueDescription(WritableAssertionInfo info, int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String getColumnValueAtStartPointDescription(WritableAssertionInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String getColumnValueAtEndPointDescription(WritableAssertionInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String getRowValueDescription(WritableAssertionInfo info, int index, String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Gets a StringBuilder about the type of change and the table name.
+     *
+     * @param changeType Type of the change.
+     * @param tableName  Name of the table.
+     * @return The changes assert implementation.
+     */
+    private static StringBuilder getStringBuilderAboutChangeTypeAndTableName(ChangeType changeType, String tableName) {
+        StringBuilder stringBuilder = new StringBuilder();
+        if (changeType != null || tableName != null) {
+            stringBuilder.append(" (only");
+            if (changeType != null) {
+                stringBuilder.append(" ");
+                stringBuilder.append(changeType.name().toLowerCase());
+            }
+            stringBuilder.append(" ");
+            stringBuilder.append("changes");
+            if (tableName != null) {
+                stringBuilder.append(" on ");
+                stringBuilder.append(tableName);
+                stringBuilder.append(" table");
+            }
+            stringBuilder.append(")");
         }
-        stringBuilder.append("Changes on '").append(sql).append("' request");
-      } else {
-        stringBuilder.append("Changes");
-      }
+        return stringBuilder;
     }
-    stringBuilder.append(" of '").append(changes.getConnectionProvider().toString()).append("'");
-    return stringBuilder.toString();
-  }
 
-  /**
-   * Returns the description of the {@code row}.
-   *
-   * @param info  Writable information about an assertion.
-   * @param index Index of the row.
-   * @return The description
-   */
-  public static String getRowDescription(WritableAssertionInfo info, int index) {
-    return "Row at index " + index + " of " + info.descriptionText();
-  }
-
-  /**
-   * Returns the description of the {@code row}.
-   *
-   * @param info Writable information about an assertion.
-   * @return The description
-   */
-  public static String getRowAtStartPointDescription(WritableAssertionInfo info) {
-    return "Row at start point of " + info.descriptionText();
-  }
-
-  /**
-   * Returns the description of the {@code row}.
-   *
-   * @param info Writable information about an assertion.
-   * @return The description
-   */
-  public static String getRowAtEndPointDescription(WritableAssertionInfo info) {
-    return "Row at end point of " + info.descriptionText();
-  }
-
-  /**
-   * Returns the description of the {@code column}.
-   *
-   * @param info       Writable information about an assertion.
-   * @param index      Index of the column.
-   * @param columnName Name of column.
-   * @return The description
-   */
-  public static String getColumnDescription(WritableAssertionInfo info, int index, String columnName) {
-    return "Column at index " + index + " (column name : " + columnName + ") of " + info.descriptionText();
-  }
-
-  /**
-   * Returns the description of the {@code value} of the {@code column}.
-   *
-   * @param info  Writable information about an assertion.
-   * @param index Index of the value.
-   * @return The description
-   */
-  public static String getColumnValueDescription(WritableAssertionInfo info, int index) {
-    return "Value at index " + index + " of " + info.descriptionText();
-  }
-
-  /**
-   * Returns the description of the {@code value} of the {@code column}.
-   *
-   * @param info Writable information about an assertion.
-   * @return The description
-   */
-  public static String getColumnValueAtStartPointDescription(WritableAssertionInfo info) {
-    return "Value at start point of " + info.descriptionText();
-  }
-
-  /**
-   * Returns the description of the {@code value} of the {@code column}.
-   *
-   * @param info Writable information about an assertion.
-   * @return The description
-   */
-  public static String getColumnValueAtEndPointDescription(WritableAssertionInfo info) {
-    return "Value at end point of " + info.descriptionText();
-  }
-
-  /**
-   * Returns the description of the {@code value} of the {@code row}.
-   *
-   * @param info       Writable information about an assertion.
-   * @param index      Index of the value.
-   * @param columnName Name of column of the value.
-   * @return The description
-   */
-  public static String getRowValueDescription(WritableAssertionInfo info, int index, String columnName) {
-    return "Value at index " + index + " (column name : " + columnName + ") of " + info.descriptionText();
-  }
-
-  /**
-   * Gets a StringBuilder about the type of change and the table name.
-   *
-   * @param changeType Type of the change.
-   * @param tableName  Name of the table.
-   * @return The changes assert implementation.
-   */
-  private static StringBuilder getStringBuilderAboutChangeTypeAndTableName(ChangeType changeType, String tableName) {
-    StringBuilder stringBuilder = new StringBuilder();
-    if (changeType != null || tableName != null) {
-      stringBuilder.append(" (only");
-      if (changeType != null) {
-        stringBuilder.append(" ");
-        stringBuilder.append(changeType.name().toLowerCase());
-      }
-      stringBuilder.append(" ");
-      stringBuilder.append("changes");
-      if (tableName != null) {
-        stringBuilder.append(" on ");
-        stringBuilder.append(tableName);
-        stringBuilder.append(" table");
-      }
-      stringBuilder.append(")");
+    public static String getChangesDescription(WritableAssertionInfo info, ChangeType changeType, String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return stringBuilder;
-  }
 
-  /**
-   * Returns the description of the {@code changes}.
-   *
-   * @param info       Writable information about an assertion.
-   * @param changeType Type of the change.
-   * @param tableName  Name of the table.
-   * @return The description
-   */
-  public static String getChangesDescription(WritableAssertionInfo info, ChangeType changeType, String tableName) {
-    return info.descriptionText() + getStringBuilderAboutChangeTypeAndTableName(changeType, tableName);
-  }
-
-  /**
-   * Returns the description of the {@code changes}.
-   *
-   * @param info       Writable information about an assertion.
-   * @param changes    The changes
-   * @param change     The change
-   * @param index      Index of the value.
-   * @param changeType Type of the change.
-   * @param tableName  Name of the table.
-   * @return The description
-   */
-  public static String getChangeDescription(WritableAssertionInfo info, Changes changes, Change change, int index,
-                                            ChangeType changeType, String tableName) {
-    StringBuilder stringBuilder = new StringBuilder("Change at index " + index);
-    List<Value> pksValueList = change.getPksValueList();
-    boolean isAChangeOnATableAmongOtherTables = changes.getTablesList() != null && changes.getTablesList().size() > 1;
-    boolean havePksValues = !pksValueList.isEmpty();
-    if (isAChangeOnATableAmongOtherTables || havePksValues) {
-      stringBuilder.append(" (");
-      if (isAChangeOnATableAmongOtherTables) {
-        stringBuilder.append("on table : ").append(change.getDataName());
-      }
-      if (isAChangeOnATableAmongOtherTables && havePksValues) {
-        stringBuilder.append(" and ");
-      }
-      if (havePksValues) {
-        List<Object> objectsList = new ArrayList<>();
-        for (Value value : pksValueList) {
-          objectsList.add(value.getValue());
-        }
-        stringBuilder.append("with primary key : ").append(objectsList);
-      }
-      stringBuilder.append(")");
+    public static String getChangeDescription(WritableAssertionInfo info, Changes changes, Change change, int index, ChangeType changeType, String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    stringBuilder.append(" of ").append(info.descriptionText());
-    stringBuilder.append(getStringBuilderAboutChangeTypeAndTableName(changeType, tableName));
-    return stringBuilder.toString();
-  }
 }

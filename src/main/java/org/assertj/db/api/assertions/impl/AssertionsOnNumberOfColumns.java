@@ -17,7 +17,6 @@ import static org.assertj.db.error.ShouldHaveColumnsSizeGreater.shouldHaveColumn
 import static org.assertj.db.error.ShouldHaveColumnsSizeGreaterOrEqual.shouldHaveColumnsSizeGreaterOrEqual;
 import static org.assertj.db.error.ShouldHaveColumnsSizeLess.shouldHaveColumnsSizeLess;
 import static org.assertj.db.error.ShouldHaveColumnsSizeLessOrEqual.shouldHaveColumnsSizeLessOrEqual;
-
 import org.assertj.core.api.WritableAssertionInfo;
 import org.assertj.core.internal.Failures;
 import org.assertj.db.api.AbstractAssert;
@@ -30,114 +29,35 @@ import org.assertj.db.api.AbstractAssert;
  */
 public class AssertionsOnNumberOfColumns {
 
-  /**
-   * To notice failures in the assertion.
-   */
-  private static final Failures failures = Failures.instance();
+    /**
+     * To notice failures in the assertion.
+     */
+    private static final Failures failures = Failures.instance();
 
-  /**
-   * Private constructor.
-   */
-  private AssertionsOnNumberOfColumns() {
-    // Empty
-  }
-
-  /**
-   * Verifies that the number of columns is equal to the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param size      The size of the row.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of columns is different to the number in parameter.
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfColumns(A assertion, WritableAssertionInfo info, int size,
-                                                                   int expected) {
-    if (size != expected) {
-      throw failures.failure(info, shouldHaveColumnsSize(size, expected));
+    /**
+     * Private constructor.
+     */
+    private AssertionsOnNumberOfColumns() {
+        // Empty
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that the number of columns is greater than the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param size      The size of the row.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of columns is less than or equal to the number in parameter.
-   * @since 1.1.0
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfColumnsGreaterThan(A assertion, WritableAssertionInfo info, int size,
-                                                                              int expected) {
-    if (size <= expected) {
-      throw failures.failure(info, shouldHaveColumnsSizeGreater(size, expected));
+    public static <A extends AbstractAssert<?>> A hasNumberOfColumns(A assertion, WritableAssertionInfo info, int size, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that the number of columns is less than the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param size      The size of the row.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of columns is greater than or equal to the number in parameter.
-   * @since 1.1.0
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfColumnsLessThan(A assertion, WritableAssertionInfo info, int size,
-                                                                           int expected) {
-    if (size >= expected) {
-      throw failures.failure(info, shouldHaveColumnsSizeLess(size, expected));
+    public static <A extends AbstractAssert<?>> A hasNumberOfColumnsGreaterThan(A assertion, WritableAssertionInfo info, int size, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that the number of columns is greater than or equal to the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param size      The size of the row.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of columns is less than the number in parameter.
-   * @since 1.1.0
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfColumnsGreaterThanOrEqualTo(A assertion, WritableAssertionInfo info, int size,
-                                                                                       int expected) {
-    if (size < expected) {
-      throw failures.failure(info, shouldHaveColumnsSizeGreaterOrEqual(size, expected));
+    public static <A extends AbstractAssert<?>> A hasNumberOfColumnsLessThan(A assertion, WritableAssertionInfo info, int size, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that the number of columns is less than or equal to the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param size      The size of the row.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of columns is greater than the number in parameter.
-   * @since 1.1.0
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfColumnsLessThanOrEqualTo(A assertion, WritableAssertionInfo info, int size,
-                                                                                    int expected) {
-    if (size > expected) {
-      throw failures.failure(info, shouldHaveColumnsSizeLessOrEqual(size, expected));
+    public static <A extends AbstractAssert<?>> A hasNumberOfColumnsGreaterThanOrEqualTo(A assertion, WritableAssertionInfo info, int size, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
+
+    public static <A extends AbstractAssert<?>> A hasNumberOfColumnsLessThanOrEqualTo(A assertion, WritableAssertionInfo info, int size, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -22,43 +22,32 @@ import org.assertj.core.error.ErrorMessageFactory;
  */
 public class ShouldBeEqualWithEndPoint extends BasicErrorMessageFactory {
 
-  private static final String EXPECTED_MESSAGE = "%nExpecting that end point:%n  <%s>%nto be equal to: %n  <%s>";
-  private static final String EXPECTED_MESSAGE_WITHOUT_VALUES = "%nExpecting that end point to be equal to the expected value but was not equal";
+    private static final String EXPECTED_MESSAGE = "%nExpecting that end point:%n  <%s>%nto be equal to: %n  <%s>";
 
-  /**
-   * Constructor.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   */
-  private ShouldBeEqualWithEndPoint(Object actual, Object expected) {
-    super(EXPECTED_MESSAGE, actual, expected);
-  }
+    private static final String EXPECTED_MESSAGE_WITHOUT_VALUES = "%nExpecting that end point to be equal to the expected value but was not equal";
 
-  /**
-   * Constructor.
-   */
-  private ShouldBeEqualWithEndPoint() {
-    super(EXPECTED_MESSAGE_WITHOUT_VALUES);
-  }
+    /**
+     * Constructor.
+     *
+     * @param actual   The actual value in the failed assertion.
+     * @param expected The expected value to compare to.
+     */
+    private ShouldBeEqualWithEndPoint(Object actual, Object expected) {
+        super(EXPECTED_MESSAGE, actual, expected);
+    }
 
-  /**
-   * Creates a new <code>{@link org.assertj.db.error.ShouldBeEqualWithEndPoint}</code>.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldBeEqualWithEndPoint(Object actual, Object expected) {
-    return new ShouldBeEqualWithEndPoint(actual, expected);
-  }
+    /**
+     * Constructor.
+     */
+    private ShouldBeEqualWithEndPoint() {
+        super(EXPECTED_MESSAGE_WITHOUT_VALUES);
+    }
 
-  /**
-   * Creates a new <code>{@link org.assertj.db.error.ShouldBeEqualWithEndPoint}</code>.
-   *
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldBeEqualWithEndPoint() {
-    return new ShouldBeEqualWithEndPoint();
-  }
+    public static ErrorMessageFactory shouldBeEqualWithEndPoint(Object actual, Object expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static ErrorMessageFactory shouldBeEqualWithEndPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

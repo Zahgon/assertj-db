@@ -22,87 +22,64 @@ import org.assertj.core.error.ErrorMessageFactory;
  */
 public class ShouldBeEqual extends BasicErrorMessageFactory {
 
-  private static final String EXPECTED_MESSAGE = "%nExpecting:%n  <%s>%nto be equal to: %n  <%s>";
-  private static final String EXPECTED_MESSAGE_BUT_NOT = "%nExpecting to be equal to the expected value but was not equal";
-  private static final String EXPECTED_MESSAGE_WITH_INDEX = "%nExpecting that the value at index %s:%n  <%s>%nto be equal to: %n  <%s>";
-  private static final String EXPECTED_MESSAGE_BUT_NOT_WITH_INDEX = "%nExpecting that the value at index %s to be equal to the expected value but was not equal";
+    private static final String EXPECTED_MESSAGE = "%nExpecting:%n  <%s>%nto be equal to: %n  <%s>";
 
-  /**
-   * Constructor.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   */
-  private ShouldBeEqual(Object actual, Object expected) {
-    super(EXPECTED_MESSAGE, actual, expected);
-  }
+    private static final String EXPECTED_MESSAGE_BUT_NOT = "%nExpecting to be equal to the expected value but was not equal";
 
-  /**
-   * Constructor.
-   */
-  private ShouldBeEqual() {
-    super(EXPECTED_MESSAGE_BUT_NOT);
-  }
+    private static final String EXPECTED_MESSAGE_WITH_INDEX = "%nExpecting that the value at index %s:%n  <%s>%nto be equal to: %n  <%s>";
 
-  /**
-   * Constructor.
-   *
-   * @param index    The index of the value.
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   */
-  private ShouldBeEqual(int index, Object actual, Object expected) {
-    super(EXPECTED_MESSAGE_WITH_INDEX, index, actual, expected);
-  }
+    private static final String EXPECTED_MESSAGE_BUT_NOT_WITH_INDEX = "%nExpecting that the value at index %s to be equal to the expected value but was not equal";
 
-  /**
-   * Constructor.
-   *
-   * @param index The index of the value.
-   */
-  private ShouldBeEqual(int index) {
-    super(EXPECTED_MESSAGE_BUT_NOT_WITH_INDEX, index);
-  }
+    /**
+     * Constructor.
+     *
+     * @param actual   The actual value in the failed assertion.
+     * @param expected The expected value to compare to.
+     */
+    private ShouldBeEqual(Object actual, Object expected) {
+        super(EXPECTED_MESSAGE, actual, expected);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqual}</code>.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldBeEqual(Object actual, Object expected) {
-    return new ShouldBeEqual(actual, expected);
-  }
+    /**
+     * Constructor.
+     */
+    private ShouldBeEqual() {
+        super(EXPECTED_MESSAGE_BUT_NOT);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqual}</code>.
-   *
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldBeEqual() {
-    return new ShouldBeEqual();
-  }
+    /**
+     * Constructor.
+     *
+     * @param index    The index of the value.
+     * @param actual   The actual value in the failed assertion.
+     * @param expected The expected value to compare to.
+     */
+    private ShouldBeEqual(int index, Object actual, Object expected) {
+        super(EXPECTED_MESSAGE_WITH_INDEX, index, actual, expected);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqual}</code>.
-   *
-   * @param index    The index of the value.
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldBeEqual(int index, Object actual, Object expected) {
-    return new ShouldBeEqual(index, actual, expected);
-  }
+    /**
+     * Constructor.
+     *
+     * @param index The index of the value.
+     */
+    private ShouldBeEqual(int index) {
+        super(EXPECTED_MESSAGE_BUT_NOT_WITH_INDEX, index);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldBeEqual}</code>.
-   *
-   * @param index The index of the value.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldBeEqual(int index) {
-    return new ShouldBeEqual(index);
-  }
+    public static ErrorMessageFactory shouldBeEqual(Object actual, Object expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static ErrorMessageFactory shouldBeEqual() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static ErrorMessageFactory shouldBeEqual(int index, Object actual, Object expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static ErrorMessageFactory shouldBeEqual(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

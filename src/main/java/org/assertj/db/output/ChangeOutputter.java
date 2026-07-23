@@ -15,7 +15,6 @@ package org.assertj.db.output;
 import static org.assertj.db.util.Descriptions.getColumnDescription;
 import static org.assertj.db.util.Descriptions.getRowAtEndPointDescription;
 import static org.assertj.db.util.Descriptions.getRowAtStartPointDescription;
-
 import org.assertj.db.navigation.PositionWithColumnsChange;
 import org.assertj.db.navigation.PositionWithPoints;
 import org.assertj.db.navigation.element.ChangeElement;
@@ -30,136 +29,99 @@ import org.assertj.db.util.Changes;
  *
  * @author Régis Pouiller
  */
-public class ChangeOutputter
-  extends AbstractOutputterWithOriginWithChanges<ChangeOutputter, ChangesOutputter>
-  implements ChangeElement,
-  OriginWithColumnsAndRowsFromChange<ChangesOutputter, ChangeOutputter, ChangeColumnOutputter, ChangeRowOutputter> {
+public class ChangeOutputter extends AbstractOutputterWithOriginWithChanges<ChangeOutputter, ChangesOutputter> implements ChangeElement, OriginWithColumnsAndRowsFromChange<ChangesOutputter, ChangeOutputter, ChangeColumnOutputter, ChangeRowOutputter> {
 
-  /**
-   * The actual change on which the output is.
-   */
-  private final Change change;
+    /**
+     * The actual change on which the output is.
+     */
+    private final Change change;
 
-  /**
-   * Position of navigation to row.
-   */
-  private final PositionWithPoints<ChangeOutputter, ChangeRowOutputter, Row> rowPosition;
+    /**
+     * Position of navigation to row.
+     */
+    private final PositionWithPoints<ChangeOutputter, ChangeRowOutputter, Row> rowPosition;
 
-  /**
-   * Position of navigation to column.
-   */
-  private final PositionWithColumnsChange<ChangeOutputter, ChangeColumnOutputter> columnPosition;
+    /**
+     * Position of navigation to column.
+     */
+    private final PositionWithColumnsChange<ChangeOutputter, ChangeColumnOutputter> columnPosition;
 
-  /**
-   * Constructor.
-   *
-   * @param origin The output of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param change The {@link Change} on which are the displays.
-   */
-  public ChangeOutputter(ChangesOutputter origin, Change change) {
-    super(ChangeOutputter.class, origin);
-    this.change = change;
-    rowPosition = new PositionWithPoints<ChangeOutputter, ChangeRowOutputter, Row>(this, ChangeRowOutputter.class, Row.class, change.getRowAtStartPoint(), change.getRowAtEndPoint()) {
+    /**
+     * Constructor.
+     *
+     * @param origin The output of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param change The {@link Change} on which are the displays.
+     */
+    public ChangeOutputter(ChangesOutputter origin, Change change) {
+        super(ChangeOutputter.class, origin);
+        this.change = change;
+        rowPosition = new PositionWithPoints<ChangeOutputter, ChangeRowOutputter, Row>(this, ChangeRowOutputter.class, Row.class, change.getRowAtStartPoint(), change.getRowAtEndPoint()) {
 
-      @Override
-      protected String getDescriptionAtStartPoint() {
-        return getRowAtStartPointDescription(info);
-      }
+            @Override
+            protected String getDescriptionAtStartPoint() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
 
-      @Override
-      protected String getDescriptionAtEndPoint() {
-        return getRowAtEndPointDescription(info);
-      }
-    };
-    columnPosition = new PositionWithColumnsChange<ChangeOutputter, ChangeColumnOutputter>(this, ChangeColumnOutputter.class) {
+            @Override
+            protected String getDescriptionAtEndPoint() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
+        columnPosition = new PositionWithColumnsChange<ChangeOutputter, ChangeColumnOutputter>(this, ChangeColumnOutputter.class) {
 
-      @Override
-      protected String getDescription(int index, String columnName) {
-        return getColumnDescription(info, index, columnName);
-      }
-    };
-  }
+            @Override
+            protected String getDescription(int index, String columnName) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowOutputter rowAtStartPoint() {
-    return rowPosition.getInstanceAtStartPoint().withType(outputType);
-  }
+    @Override
+    public ChangeRowOutputter rowAtStartPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeRowOutputter rowAtEndPoint() {
-    return rowPosition.getInstanceAtEndPoint().withType(outputType);
-  }
+    @Override
+    public ChangeRowOutputter rowAtEndPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnOutputter column() {
-    return columnPosition.getChangeColumnInstance(change).withType(outputType);
-  }
+    @Override
+    public ChangeColumnOutputter column() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnOutputter column(int index) {
-    return columnPosition.getChangeColumnInstance(change, index).withType(outputType);
-  }
+    @Override
+    public ChangeColumnOutputter column(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnOutputter column(String columnName) {
-    return columnPosition.getChangeColumnInstance(change, columnName, change.getColumnLetterCase()).withType(
-      outputType);
-  }
+    @Override
+    public ChangeColumnOutputter column(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnOutputter columnAmongTheModifiedOnes() {
-    return columnPosition.getModifiedChangeColumnInstance(change).withType(outputType);
-  }
+    @Override
+    public ChangeColumnOutputter columnAmongTheModifiedOnes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnOutputter columnAmongTheModifiedOnes(int index) {
-    return columnPosition.getModifiedChangeColumnInstance(change, index).withType(outputType);
-  }
+    @Override
+    public ChangeColumnOutputter columnAmongTheModifiedOnes(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnOutputter columnAmongTheModifiedOnes(String columnName) {
-    return columnPosition.getModifiedChangeColumnInstance(change, columnName, change.getColumnLetterCase()).withType(
-      outputType);
-  }
+    @Override
+    public ChangeColumnOutputter columnAmongTheModifiedOnes(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns to level of output methods on {@link Changes}.
-   *
-   * @return a object of output methods on {@link Changes}.
-   */
-  public ChangesOutputter returnToChanges() {
-    return returnToOrigin();
-  }
+    public ChangesOutputter returnToChanges() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  protected String getOutput(Output outputType) {
-    return outputType.getChangeOutput(info, change);
-  }
+    @Override
+    protected String getOutput(Output outputType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

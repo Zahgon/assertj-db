@@ -25,45 +25,23 @@ import org.assertj.db.type.Value;
  */
 public class AssertionsOnValueNullity {
 
-  /**
-   * Assertions for {@code Object}s provided by assertj-core.
-   */
-  private static final Objects objects = Objects.instance();
+    /**
+     * Assertions for {@code Object}s provided by assertj-core.
+     */
+    private static final Objects objects = Objects.instance();
 
-  /**
-   * Private constructor.
-   */
-  private AssertionsOnValueNullity() {
-    // Empty
-  }
+    /**
+     * Private constructor.
+     */
+    private AssertionsOnValueNullity() {
+        // Empty
+    }
 
-  /**
-   * Verifies that the value is {@code null}.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param value     The value.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the value is not {@code null}.
-   */
-  public static <A extends AbstractAssert<?>> A isNull(A assertion, WritableAssertionInfo info, Value value) {
-    objects.assertNull(info, value.getValue());
-    return assertion;
-  }
+    public static <A extends AbstractAssert<?>> A isNull(A assertion, WritableAssertionInfo info, Value value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Verifies that the value is not {@code null}.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param value     The value.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the value is {@code null}.
-   */
-  public static <A extends AbstractAssert<?>> A isNotNull(A assertion, WritableAssertionInfo info, Value value) {
-    objects.assertNotNull(info, value.getValue());
-    return assertion;
-  }
+    public static <A extends AbstractAssert<?>> A isNotNull(A assertion, WritableAssertionInfo info, Value value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

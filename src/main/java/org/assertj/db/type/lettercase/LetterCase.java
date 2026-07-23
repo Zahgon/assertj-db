@@ -23,113 +23,73 @@ import java.util.Map;
  */
 public class LetterCase implements CaseConversion, CaseComparison {
 
-  /**
-   * The cache containing the different possible letter case after the first instantiation.
-   */
-  private static Map<CaseConversion, Map<CaseComparison, LetterCase>> cache;
-  /**
-   * The default letter case for table.
-   */
-  public static final LetterCase TABLE_DEFAULT = getLetterCase(CaseConversions.NO, CaseComparisons.IGNORE);
-  /**
-   * The default letter case for table.
-   */
-  public static final LetterCase COLUMN_DEFAULT = getLetterCase(CaseConversions.UPPER, CaseComparisons.IGNORE);
-  /**
-   * The default letter case for table.
-   */
-  public static final LetterCase PRIMARY_KEY_DEFAULT = getLetterCase(CaseConversions.UPPER, CaseComparisons.IGNORE);
-  /**
-   * The conversion of the case of a {@link java.lang.String}.
-   */
-  private final CaseConversion conversion;
-  /**
-   * The comparison on {@link java.lang.String} which consider the case.
-   */
-  private final CaseComparison comparison;
+    /**
+     * The cache containing the different possible letter case after the first instantiation.
+     */
+    private static Map<CaseConversion, Map<CaseComparison, LetterCase>> cache;
 
-  /**
-   * Constructor.
-   *
-   * @param conversion The conversion of the case of a {@link java.lang.String}.
-   * @param comparison The comparison on {@link java.lang.String} which consider the case.
-   */
-  private LetterCase(CaseConversion conversion, CaseComparison comparison) {
-    this.conversion = conversion;
-    this.comparison = comparison;
-  }
+    /**
+     * The default letter case for table.
+     */
+    public static final LetterCase TABLE_DEFAULT = getLetterCase(CaseConversions.NO, CaseComparisons.IGNORE);
 
-  /**
-   * Returns a instance of a letter case.
-   *
-   * @param conversion The conversion of the case of a {@link java.lang.String}.
-   * @param comparison The comparison on {@link java.lang.String} which consider the case.
-   * @return An instance of a letter case.
-   */
-  public static synchronized LetterCase getLetterCase(CaseConversion conversion, CaseComparison comparison) {
-    if (conversion == null) {
-      throw new NullPointerException("The case conversion must be not null");
-    }
-    if (comparison == null) {
-      throw new NullPointerException("The case comparison must be not null");
+    /**
+     * The default letter case for table.
+     */
+    public static final LetterCase COLUMN_DEFAULT = getLetterCase(CaseConversions.UPPER, CaseComparisons.IGNORE);
+
+    /**
+     * The default letter case for table.
+     */
+    public static final LetterCase PRIMARY_KEY_DEFAULT = getLetterCase(CaseConversions.UPPER, CaseComparisons.IGNORE);
+
+    /**
+     * The conversion of the case of a {@link java.lang.String}.
+     */
+    private final CaseConversion conversion;
+
+    /**
+     * The comparison on {@link java.lang.String} which consider the case.
+     */
+    private final CaseComparison comparison;
+
+    /**
+     * Constructor.
+     *
+     * @param conversion The conversion of the case of a {@link java.lang.String}.
+     * @param comparison The comparison on {@link java.lang.String} which consider the case.
+     */
+    private LetterCase(CaseConversion conversion, CaseComparison comparison) {
+        this.conversion = conversion;
+        this.comparison = comparison;
     }
 
-    if (cache == null) {
-      cache = new HashMap<>();
+    public static synchronized LetterCase getLetterCase(CaseConversion conversion, CaseComparison comparison) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    Map<CaseComparison, LetterCase> map = cache.get(conversion);
-    if (map == null) {
-      map = new HashMap<>();
-      cache.put(conversion, map);
-      LetterCase letterCase = new LetterCase(conversion, comparison);
-      map.put(comparison, letterCase);
-      return letterCase;
+
+    @Override
+    public String getComparisonName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    LetterCase letterCase = map.get(comparison);
-    if (letterCase == null) {
-      letterCase = new LetterCase(conversion, comparison);
-      map.put(comparison, letterCase);
+
+    @Override
+    public boolean isEqual(String value1, String value2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return letterCase;
-  }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String getComparisonName() {
-    return comparison.getComparisonName();
-  }
+    @Override
+    public int compare(String value1, String value2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isEqual(String value1, String value2) {
-    return comparison.isEqual(value1, value2);
-  }
+    @Override
+    public String getConversionName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public int compare(String value1, String value2) {
-    return comparison.compare(value1, value2);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String getConversionName() {
-    return conversion.getConversionName();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String convert(String value) {
-    return conversion.convert(value);
-  }
+    @Override
+    public String convert(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -13,7 +13,6 @@
 package org.assertj.db.output;
 
 import java.util.List;
-
 import org.assertj.db.api.RequestAssert;
 import org.assertj.db.api.TableAssert;
 import org.assertj.db.navigation.Position;
@@ -37,56 +36,47 @@ import org.assertj.db.type.Value;
  * @param <RV> The class of the equivalent row assertion on the value (an sub-class of {@link AbstractRowValueOutputter}).
  * @author Régis Pouiller
  */
-public abstract class AbstractSubOutputter<D extends AbstractDbData<D>, A extends AbstractDbOutputter<D, A, C, CV, R, RV>, S extends AbstractSubOutputter<D, A, S, V, C, CV, R, RV>, V extends AbstractValueOutputter<D, A, S, V, C, CV, R, RV>, C extends AbstractColumnOutputter<D, A, C, CV, R, RV>, CV extends AbstractColumnValueOutputter<D, A, C, CV, R, RV>, R extends AbstractRowOutputter<D, A, C, CV, R, RV>, RV extends AbstractRowValueOutputter<D, A, C, CV, R, RV>>
-  extends AbstractOutputterWithOriginWithColumnsAndRows<S, A, D, A, C, CV, R, RV>
-  implements OriginWithColumnsAndRows<C, R>,
-  ToValue<V> {
+public abstract class AbstractSubOutputter<D extends AbstractDbData<D>, A extends AbstractDbOutputter<D, A, C, CV, R, RV>, S extends AbstractSubOutputter<D, A, S, V, C, CV, R, RV>, V extends AbstractValueOutputter<D, A, S, V, C, CV, R, RV>, C extends AbstractColumnOutputter<D, A, C, CV, R, RV>, CV extends AbstractColumnValueOutputter<D, A, C, CV, R, RV>, R extends AbstractRowOutputter<D, A, C, CV, R, RV>, RV extends AbstractRowValueOutputter<D, A, C, CV, R, RV>> extends AbstractOutputterWithOriginWithColumnsAndRows<S, A, D, A, C, CV, R, RV> implements OriginWithColumnsAndRows<C, R>, ToValue<V> {
 
-  /**
-   * Constructor.
-   *
-   * @param originalDbAssert The original assert. That could be a {@link RequestAssert} or a {@link TableAssert}.
-   * @param selfType         Type of this assertion class : a sub-class of {@code AbstractSubAssert}.
-   */
-  AbstractSubOutputter(A originalDbAssert, Class<S> selfType) {
-    super(selfType, originalDbAssert);
-  }
+    /**
+     * Constructor.
+     *
+     * @param originalDbAssert The original assert. That could be a {@link RequestAssert} or a {@link TableAssert}.
+     * @param selfType         Type of this assertion class : a sub-class of {@code AbstractSubAssert}.
+     */
+    AbstractSubOutputter(A originalDbAssert, Class<S> selfType) {
+        super(selfType, originalDbAssert);
+    }
 
-  /**
-   * Returns the value description.
-   *
-   * @param index The index of the value.
-   * @return The description.
-   */
-  protected abstract String getValueDescription(int index);
+    /**
+     * Returns the value description.
+     *
+     * @param index The index of the value.
+     * @return The description.
+     */
+    protected abstract String getValueDescription(int index);
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public V value() {
-    return getValuePosition().getInstance(getValuesList()).withType(outputType);
-  }
+    @Override
+    public V value() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public V value(int index) {
-    return getValuePosition().getInstance(getValuesList(), index).withType(outputType);
-  }
+    @Override
+    public V value(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns the position of navigation to value.
-   *
-   * @return The position of navigation to value.
-   */
-  protected abstract Position<S, V, Value> getValuePosition();
+    /**
+     * Returns the position of navigation to value.
+     *
+     * @return The position of navigation to value.
+     */
+    protected abstract Position<S, V, Value> getValuePosition();
 
-  /**
-   * Returns the list of values.
-   *
-   * @return The list of values.
-   */
-  protected abstract List<Value> getValuesList();
+    /**
+     * Returns the list of values.
+     *
+     * @return The list of values.
+     */
+    protected abstract List<Value> getValuesList();
 }

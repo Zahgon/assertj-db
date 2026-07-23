@@ -26,218 +26,140 @@ import org.assertj.db.navigation.origin.OriginWithChanges;
  * @param <O> The type of the assertion class of {@link org.assertj.db.navigation.origin.Origin}.
  * @author Régis Pouiller
  */
-public abstract class AbstractOutputterWithOriginWithChanges<E extends AbstractOutputterWithOriginWithChanges<E, O>, O extends OriginWithChanges<ChangesOutputter, ChangeOutputter>>
-  extends AbstractOutputterWithOrigin<E, O>
-  implements ToChanges<ChangesOutputter>,
-  ToChange<ChangeOutputter> {
+public abstract class AbstractOutputterWithOriginWithChanges<E extends AbstractOutputterWithOriginWithChanges<E, O>, O extends OriginWithChanges<ChangesOutputter, ChangeOutputter>> extends AbstractOutputterWithOrigin<E, O> implements ToChanges<ChangesOutputter>, ToChange<ChangeOutputter> {
 
-  /**
-   * Constructor.
-   *
-   * @param selfType Type of this output class : a sub-class of {@code AbstractOutputterWithOriginWithChanges}.
-   * @param origin   The output of {@link org.assertj.db.navigation.origin.Origin}.
-   */
-  AbstractOutputterWithOriginWithChanges(Class<E> selfType, O origin) {
-    super(selfType, origin);
-  }
+    /**
+     * Constructor.
+     *
+     * @param selfType Type of this output class : a sub-class of {@code AbstractOutputterWithOriginWithChanges}.
+     * @param origin   The output of {@link org.assertj.db.navigation.origin.Origin}.
+     */
+    AbstractOutputterWithOriginWithChanges(Class<E> selfType, O origin) {
+        super(selfType, origin);
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangesOutputter ofAll() {
-    return origin.ofAll();
-  }
+    @Override
+    public ChangesOutputter ofAll() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangesOutputter ofCreation() {
-    return origin.ofCreation();
-  }
+    @Override
+    public ChangesOutputter ofCreation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangesOutputter ofModification() {
-    return origin.ofModification();
-  }
+    @Override
+    public ChangesOutputter ofModification() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangesOutputter ofDeletion() {
-    return origin.ofDeletion();
-  }
+    @Override
+    public ChangesOutputter ofDeletion() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangesOutputter ofCreationOnTable(String tableName) {
-    return origin.ofCreationOnTable(tableName);
-  }
+    @Override
+    public ChangesOutputter ofCreationOnTable(String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangesOutputter ofModificationOnTable(String tableName) {
-    return origin.ofModificationOnTable(tableName);
-  }
+    @Override
+    public ChangesOutputter ofModificationOnTable(String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangesOutputter ofDeletionOnTable(String tableName) {
-    return origin.ofDeletionOnTable(tableName);
-  }
+    @Override
+    public ChangesOutputter ofDeletionOnTable(String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangesOutputter onTable(String tableName) {
-    return origin.onTable(tableName);
-  }
+    @Override
+    public ChangesOutputter onTable(String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter change() {
-    return origin.change();
-  }
+    @Override
+    public ChangeOutputter change() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter change(int index) {
-    return origin.change(index);
-  }
+    @Override
+    public ChangeOutputter change(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOfCreation() {
-    return origin.changeOfCreation();
-  }
+    @Override
+    public ChangeOutputter changeOfCreation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOfCreation(int index) {
-    return origin.changeOfCreation(index);
-  }
+    @Override
+    public ChangeOutputter changeOfCreation(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOfModification() {
-    return origin.changeOfModification();
-  }
+    @Override
+    public ChangeOutputter changeOfModification() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOfModification(int index) {
-    return origin.changeOfModification(index);
-  }
+    @Override
+    public ChangeOutputter changeOfModification(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOfDeletion() {
-    return origin.changeOfDeletion();
-  }
+    @Override
+    public ChangeOutputter changeOfDeletion() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOfDeletion(int index) {
-    return origin.changeOfDeletion(index);
-  }
+    @Override
+    public ChangeOutputter changeOfDeletion(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOnTable(String tableName) {
-    return origin.changeOnTable(tableName);
-  }
+    @Override
+    public ChangeOutputter changeOnTable(String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOnTable(String tableName, int index) {
-    return origin.changeOnTable(tableName, index);
-  }
+    @Override
+    public ChangeOutputter changeOnTable(String tableName, int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOnTableWithPks(String tableName, Object... pksValues) {
-    return origin.changeOnTableWithPks(tableName, pksValues);
-  }
+    @Override
+    public ChangeOutputter changeOnTableWithPks(String tableName, Object... pksValues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOfCreationOnTable(String tableName) {
-    return origin.changeOfCreationOnTable(tableName);
-  }
+    @Override
+    public ChangeOutputter changeOfCreationOnTable(String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOfCreationOnTable(String tableName, int index) {
-    return origin.changeOfCreationOnTable(tableName, index);
-  }
+    @Override
+    public ChangeOutputter changeOfCreationOnTable(String tableName, int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOfModificationOnTable(String tableName) {
-    return origin.changeOfModificationOnTable(tableName);
-  }
+    @Override
+    public ChangeOutputter changeOfModificationOnTable(String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOfModificationOnTable(String tableName, int index) {
-    return origin.changeOfModificationOnTable(tableName, index);
-  }
+    @Override
+    public ChangeOutputter changeOfModificationOnTable(String tableName, int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOfDeletionOnTable(String tableName) {
-    return origin.changeOfDeletionOnTable(tableName);
-  }
+    @Override
+    public ChangeOutputter changeOfDeletionOnTable(String tableName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeOutputter changeOfDeletionOnTable(String tableName, int index) {
-    return origin.changeOfDeletionOnTable(tableName, index);
-  }
+    @Override
+    public ChangeOutputter changeOfDeletionOnTable(String tableName, int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

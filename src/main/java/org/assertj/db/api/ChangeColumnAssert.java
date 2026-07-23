@@ -14,9 +14,7 @@ package org.assertj.db.api;
 
 import static org.assertj.db.util.Descriptions.getColumnValueAtEndPointDescription;
 import static org.assertj.db.util.Descriptions.getColumnValueAtStartPointDescription;
-
 import java.util.UUID;
-
 import org.assertj.db.api.assertions.AssertOnColumnClass;
 import org.assertj.db.api.assertions.AssertOnColumnName;
 import org.assertj.db.api.assertions.AssertOnColumnOfChangeEquality;
@@ -42,386 +40,236 @@ import org.assertj.db.type.ValueType;
  * @author Régis Pouiller
  * @author Otoniel Isidoro
  */
-public class ChangeColumnAssert
-  extends AbstractAssertWithOriginWithColumnsAndRowsFromChange<ChangeColumnAssert, ChangeAssert>
-  implements ColumnElement,
-  OriginWithValuesFromColumn<ChangesAssert, ChangeAssert, ChangeColumnAssert, ChangeRowAssert, ChangeColumnValueAssert>,
-  AssertOnColumnClass<ChangeColumnAssert>,
-  AssertOnColumnOfChangeEquality<ChangeColumnAssert>,
-  AssertOnModifiedColumn<ChangeColumnAssert>,
-  AssertOnColumnName<ChangeColumnAssert>,
-  AssertOnColumnType<ChangeColumnAssert> {
+public class ChangeColumnAssert extends AbstractAssertWithOriginWithColumnsAndRowsFromChange<ChangeColumnAssert, ChangeAssert> implements ColumnElement, OriginWithValuesFromColumn<ChangesAssert, ChangeAssert, ChangeColumnAssert, ChangeRowAssert, ChangeColumnValueAssert>, AssertOnColumnClass<ChangeColumnAssert>, AssertOnColumnOfChangeEquality<ChangeColumnAssert>, AssertOnModifiedColumn<ChangeColumnAssert>, AssertOnColumnName<ChangeColumnAssert>, AssertOnColumnType<ChangeColumnAssert> {
 
-  /**
-   * The name of the column.
-   */
-  protected final String columnName;
-  /**
-   * The actual value at start point.
-   */
-  protected final Value valueAtStartPoint;
+    /**
+     * The name of the column.
+     */
+    protected final String columnName;
 
-  /**
-   * The actual value at end point.
-   */
-  protected final Value valueAtEndPoint;
+    /**
+     * The actual value at start point.
+     */
+    protected final Value valueAtStartPoint;
 
-  /**
-   * Position of navigation to row.
-   */
-  private final PositionWithPoints<ChangeColumnAssert, ChangeColumnValueAssert, Value> valuePosition;
+    /**
+     * The actual value at end point.
+     */
+    protected final Value valueAtEndPoint;
 
-  /**
-   * Constructor.
-   *
-   * @param columnName        The column name.
-   * @param origin            The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param valueAtStartPoint The value at start point.
-   * @param valueAtEndPoint   The value at end point.
-   */
-  public ChangeColumnAssert(ChangeAssert origin, String columnName, Value valueAtStartPoint, Value valueAtEndPoint) {
-    super(ChangeColumnAssert.class, origin);
-    this.columnName = columnName;
-    this.valueAtStartPoint = valueAtStartPoint;
-    this.valueAtEndPoint = valueAtEndPoint;
-    valuePosition = new PositionWithPoints<ChangeColumnAssert, ChangeColumnValueAssert, Value>(this, ChangeColumnValueAssert.class, Value.class, valueAtStartPoint, valueAtEndPoint) {
+    /**
+     * Position of navigation to row.
+     */
+    private final PositionWithPoints<ChangeColumnAssert, ChangeColumnValueAssert, Value> valuePosition;
 
-      @Override
-      protected String getDescriptionAtStartPoint() {
-        return getColumnValueAtStartPointDescription(info);
-      }
+    /**
+     * Constructor.
+     *
+     * @param columnName        The column name.
+     * @param origin            The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param valueAtStartPoint The value at start point.
+     * @param valueAtEndPoint   The value at end point.
+     */
+    public ChangeColumnAssert(ChangeAssert origin, String columnName, Value valueAtStartPoint, Value valueAtEndPoint) {
+        super(ChangeColumnAssert.class, origin);
+        this.columnName = columnName;
+        this.valueAtStartPoint = valueAtStartPoint;
+        this.valueAtEndPoint = valueAtEndPoint;
+        valuePosition = new PositionWithPoints<ChangeColumnAssert, ChangeColumnValueAssert, Value>(this, ChangeColumnValueAssert.class, Value.class, valueAtStartPoint, valueAtEndPoint) {
 
-      @Override
-      protected String getDescriptionAtEndPoint() {
-        return getColumnValueAtEndPointDescription(info);
-      }
-    };
-  }
+            @Override
+            protected String getDescriptionAtStartPoint() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnValueAssert valueAtStartPoint() {
-    return valuePosition.getInstanceAtStartPoint();
-  }
+            @Override
+            protected String getDescriptionAtEndPoint() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnValueAssert valueAtEndPoint() {
-    return valuePosition.getInstanceAtEndPoint();
-  }
+    @Override
+    public ChangeColumnValueAssert valueAtStartPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert isModified() {
-    return AssertionsOnModifiedColumn.isModified(myself, info, valueAtStartPoint, valueAtEndPoint);
-  }
+    @Override
+    public ChangeColumnValueAssert valueAtEndPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert isNotModified() {
-    return AssertionsOnModifiedColumn.isNotModified(myself, info, valueAtStartPoint, valueAtEndPoint);
-  }
+    @Override
+    public ChangeColumnAssert isModified() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(Object expected) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expected);
-  }
+    @Override
+    public ChangeColumnAssert isNotModified() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(Object expectedAtStartPoint, Object expectedAtEndPoint) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expectedAtStartPoint,
-        expectedAtEndPoint);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(Object expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(Boolean expected) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expected);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(Object expectedAtStartPoint, Object expectedAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(Boolean expectedAtStartPoint, Boolean expectedAtEndPoint) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expectedAtStartPoint,
-        expectedAtEndPoint);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(Boolean expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(Number expected) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expected);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(Boolean expectedAtStartPoint, Boolean expectedAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(Number expectedAtStartPoint, Number expectedAtEndPoint) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expectedAtStartPoint,
-        expectedAtEndPoint);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(Number expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(byte[] expected) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expected);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(Number expectedAtStartPoint, Number expectedAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(byte[] expectedAtStartPoint, byte[] expectedAtEndPoint) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expectedAtStartPoint,
-        expectedAtEndPoint);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(byte[] expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(String expected) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expected);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(byte[] expectedAtStartPoint, byte[] expectedAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(String expectedAtStartPoint, String expectedAtEndPoint) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expectedAtStartPoint,
-        expectedAtEndPoint);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(String expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(Character expected) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expected);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(String expectedAtStartPoint, String expectedAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(Character expectedAtStartPoint, Character expectedAtEndPoint) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expectedAtStartPoint,
-        expectedAtEndPoint);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(Character expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(UUID expected) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expected);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(Character expectedAtStartPoint, Character expectedAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(UUID expectedAtStartPoint, UUID expectedAtEndPoint) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expectedAtStartPoint,
-        expectedAtEndPoint);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(UUID expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(DateValue expected) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expected);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(UUID expectedAtStartPoint, UUID expectedAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(DateValue expectedAtStartPoint, DateValue expectedAtEndPoint) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expectedAtStartPoint,
-        expectedAtEndPoint);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(DateValue expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(TimeValue expected) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expected);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(DateValue expectedAtStartPoint, DateValue expectedAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(TimeValue expectedAtStartPoint, TimeValue expectedAtEndPoint) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expectedAtStartPoint,
-        expectedAtEndPoint);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(TimeValue expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(DateTimeValue expected) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expected);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(TimeValue expectedAtStartPoint, TimeValue expectedAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasValues(DateTimeValue expectedAtStartPoint, DateTimeValue expectedAtEndPoint) {
-    return AssertionsOnColumnOfChangeEquality
-      .hasValues(myself, info, valueAtStartPoint, valueAtEndPoint, expectedAtStartPoint,
-        expectedAtEndPoint);
-  }
+    @Override
+    public ChangeColumnAssert hasValues(DateTimeValue expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert hasColumnName(String columnName) {
-    return AssertionsOnColumnName.hasColumnName(myself, info, this.columnName, columnName, valueAtStartPoint.getColumnLetterCase());
-  }
+    @Override
+    public ChangeColumnAssert hasValues(DateTimeValue expectedAtStartPoint, DateTimeValue expectedAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert isOfClass(Class<?> expected, boolean lenient) {
-    return AssertionsOnColumnOfChangeClass.isOfClass(myself, info, valueAtStartPoint, valueAtEndPoint, expected, lenient);
-  }
+    @Override
+    public ChangeColumnAssert hasColumnName(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert isOfType(ValueType expected, boolean lenient) {
-    return AssertionsOnColumnOfChangeType.isOfType(myself, info, valueAtStartPoint, valueAtEndPoint, expected, lenient);
-  }
+    @Override
+    public ChangeColumnAssert isOfClass(Class<?> expected, boolean lenient) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert isOfAnyTypeIn(ValueType... expected) {
-    return AssertionsOnColumnOfChangeType.isOfAnyTypeIn(myself, info, valueAtStartPoint, valueAtEndPoint, expected);
-  }
+    @Override
+    public ChangeColumnAssert isOfType(ValueType expected, boolean lenient) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert isNumber(boolean lenient) {
-    return AssertionsOnColumnOfChangeType.isNumber(myself, info, valueAtStartPoint, valueAtEndPoint, lenient);
-  }
+    @Override
+    public ChangeColumnAssert isOfAnyTypeIn(ValueType... expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert isBoolean(boolean lenient) {
-    return AssertionsOnColumnOfChangeType.isBoolean(myself, info, valueAtStartPoint, valueAtEndPoint, lenient);
-  }
+    @Override
+    public ChangeColumnAssert isNumber(boolean lenient) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert isDate(boolean lenient) {
-    return AssertionsOnColumnOfChangeType.isDate(myself, info, valueAtStartPoint, valueAtEndPoint, lenient);
-  }
+    @Override
+    public ChangeColumnAssert isBoolean(boolean lenient) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert isTime(boolean lenient) {
-    return AssertionsOnColumnOfChangeType.isTime(myself, info, valueAtStartPoint, valueAtEndPoint, lenient);
-  }
+    @Override
+    public ChangeColumnAssert isDate(boolean lenient) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert isDateTime(boolean lenient) {
-    return AssertionsOnColumnOfChangeType.isDateTime(myself, info, valueAtStartPoint, valueAtEndPoint, lenient);
-  }
+    @Override
+    public ChangeColumnAssert isTime(boolean lenient) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert isBytes(boolean lenient) {
-    return AssertionsOnColumnOfChangeType.isBytes(myself, info, valueAtStartPoint, valueAtEndPoint, lenient);
-  }
+    @Override
+    public ChangeColumnAssert isDateTime(boolean lenient) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert isText(boolean lenient) {
-    return AssertionsOnColumnOfChangeType.isText(myself, info, valueAtStartPoint, valueAtEndPoint, lenient);
-  }
+    @Override
+    public ChangeColumnAssert isBytes(boolean lenient) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ChangeColumnAssert isUUID(boolean lenient) {
-    return AssertionsOnColumnOfChangeType.isUUID(myself, info, valueAtStartPoint, valueAtEndPoint, lenient);
-  }
+    @Override
+    public ChangeColumnAssert isText(boolean lenient) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns to level of assertion methods on a {@link org.assertj.db.type.Change}.
-   *
-   * @return a object of assertion methods on a {@link org.assertj.db.type.Change}.
-   */
-  public ChangeAssert returnToChange() {
-    return returnToOrigin();
-  }
+    @Override
+    public ChangeColumnAssert isUUID(boolean lenient) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public ChangeAssert returnToChange() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

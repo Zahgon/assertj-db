@@ -13,7 +13,6 @@
 package org.assertj.db.navigation;
 
 import java.util.List;
-
 import org.assertj.db.exception.AssertJDBException;
 import org.assertj.db.global.AbstractElement;
 import org.assertj.db.type.DbElement;
@@ -31,35 +30,17 @@ import org.assertj.db.util.NameComparator;
  */
 public abstract class PositionWithColumns<E extends AbstractElement<E> & Navigation, N extends AbstractElement<N> & Navigation, D extends DbElement> extends Position<E, N, D> {
 
-  /**
-   * Constructor.
-   *
-   * @param myself       Actual value.
-   * @param elementClass Class of the element of navigation (used to make instance).
-   */
-  public PositionWithColumns(E myself, Class<N> elementClass) {
-    super(myself, elementClass);
-  }
+    /**
+     * Constructor.
+     *
+     * @param myself       Actual value.
+     * @param elementClass Class of the element of navigation (used to make instance).
+     */
+    public PositionWithColumns(E myself, Class<N> elementClass) {
+        super(myself, elementClass);
+    }
 
-  /**
-   * Gets an instance of element of navigation corresponding to the column name.
-   * If this instance is already instanced, the method returns it from the cache.
-   *
-   * @param elementsList    List of elements.
-   * @param columnsNameList List of the columns name.
-   * @param columnName      Name of the column of the element on which is the instance of element of navigation.
-   * @param comparison      Case comparison for column name.
-   * @return The instance of element of navigation.
-   */
-  public N getInstance(List<D> elementsList, List<String> columnsNameList, String columnName, CaseComparison comparison) {
-    if (columnName == null) {
-      throw new NullPointerException("Column name must be not null");
+    public N getInstance(List<D> elementsList, List<String> columnsNameList, String columnName, CaseComparison comparison) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    int index = NameComparator.INSTANCE.indexOf(columnsNameList, columnName, comparison);
-    if (index == -1) {
-      throw new AssertJDBException(String.format("Column <%s> does not exist%nin <%s>%nwith comparison %s",
-        columnName, columnsNameList, comparison.getComparisonName()));
-    }
-    return getInstance(elementsList, index);
-  }
 }

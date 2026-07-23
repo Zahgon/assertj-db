@@ -23,24 +23,17 @@ import org.assertj.db.type.Value;
  */
 public class ShouldBeModified extends BasicErrorMessageFactory {
 
-  /**
-   * Constructor.
-   *
-   * @param valueAtStartPoint The value at start point.
-   * @param valueAtEndPoint   The value at end point.
-   */
-  private ShouldBeModified(Value valueAtStartPoint, Value valueAtEndPoint) {
-    super("%nExpecting :%n  <%s>%nis modified but is still:%n  <%s>", valueAtStartPoint.getValue(), valueAtEndPoint.getValue());
-  }
+    /**
+     * Constructor.
+     *
+     * @param valueAtStartPoint The value at start point.
+     * @param valueAtEndPoint   The value at end point.
+     */
+    private ShouldBeModified(Value valueAtStartPoint, Value valueAtEndPoint) {
+        super("%nExpecting :%n  <%s>%nis modified but is still:%n  <%s>", valueAtStartPoint.getValue(), valueAtEndPoint.getValue());
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldBeModified}</code>.
-   *
-   * @param valueAtStartPoint The value at start point.
-   * @param valueAtEndPoint   The value at end point.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldBeModified(Value valueAtStartPoint, Value valueAtEndPoint) {
-    return new ShouldBeModified(valueAtStartPoint, valueAtEndPoint);
-  }
+    public static ErrorMessageFactory shouldBeModified(Value valueAtStartPoint, Value valueAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

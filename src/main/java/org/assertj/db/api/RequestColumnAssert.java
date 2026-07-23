@@ -20,25 +20,19 @@ import org.assertj.db.type.Request;
  *
  * @author Régis Pouiller
  */
-public class RequestColumnAssert
-  extends AbstractColumnAssert<Request, RequestAssert, RequestColumnAssert, RequestColumnValueAssert, RequestRowAssert, RequestRowValueAssert> {
+public class RequestColumnAssert extends AbstractColumnAssert<Request, RequestAssert, RequestColumnAssert, RequestColumnValueAssert, RequestRowAssert, RequestRowValueAssert> {
 
-  /**
-   * Constructor.
-   *
-   * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param column The column on which do assertion.
-   */
-  public RequestColumnAssert(RequestAssert origin, Column column) {
-    super(origin, RequestColumnAssert.class, RequestColumnValueAssert.class, column);
-  }
+    /**
+     * Constructor.
+     *
+     * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param column The column on which do assertion.
+     */
+    public RequestColumnAssert(RequestAssert origin, Column column) {
+        super(origin, RequestColumnAssert.class, RequestColumnValueAssert.class, column);
+    }
 
-  /**
-   * Returns to level of assertion methods on a {@link Request}.
-   *
-   * @return a object of assertion methods on a {@link Request}.
-   */
-  public RequestAssert returnToRequest() {
-    return returnToOrigin();
-  }
+    public RequestAssert returnToRequest() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

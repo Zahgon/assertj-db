@@ -14,9 +14,7 @@ package org.assertj.db.output;
 
 import static org.assertj.db.util.Descriptions.getColumnDescription;
 import static org.assertj.db.util.Descriptions.getRowDescription;
-
 import java.util.List;
-
 import org.assertj.db.navigation.Position;
 import org.assertj.db.navigation.PositionWithColumns;
 import org.assertj.db.navigation.origin.OriginWithColumnsAndRows;
@@ -36,91 +34,73 @@ import org.assertj.db.type.Row;
  * @param <RV> The class of the equivalent row assertion on the value (an sub-class of {@link AbstractRowValueOutputter}).
  * @author Régis Pouiller
  */
-public abstract class AbstractDbOutputter<D extends AbstractDbData<D>, A extends AbstractDbOutputter<D, A, C, CV, R, RV>, C extends AbstractColumnOutputter<D, A, C, CV, R, RV>, CV extends AbstractColumnValueOutputter<D, A, C, CV, R, RV>, R extends AbstractRowOutputter<D, A, C, CV, R, RV>, RV extends AbstractRowValueOutputter<D, A, C, CV, R, RV>>
-  extends AbstractOutputter<A>
-  implements OriginWithColumnsAndRows<C, R> {
+public abstract class AbstractDbOutputter<D extends AbstractDbData<D>, A extends AbstractDbOutputter<D, A, C, CV, R, RV>, C extends AbstractColumnOutputter<D, A, C, CV, R, RV>, CV extends AbstractColumnValueOutputter<D, A, C, CV, R, RV>, R extends AbstractRowOutputter<D, A, C, CV, R, RV>, RV extends AbstractRowValueOutputter<D, A, C, CV, R, RV>> extends AbstractOutputter<A> implements OriginWithColumnsAndRows<C, R> {
 
-  /**
-   * The actual value on which the assertion is.
-   */
-  protected final D actual;
+    /**
+     * The actual value on which the assertion is.
+     */
+    protected final D actual;
 
-  /**
-   * Position of navigation to column.
-   */
-  private final PositionWithColumns<A, C, Column> columnPosition;
-  /**
-   * Position of navigation to row.
-   */
-  private final Position<A, R, Row> rowPosition;
+    /**
+     * Position of navigation to column.
+     */
+    private final PositionWithColumns<A, C, Column> columnPosition;
 
-  /**
-   * Constructor of the database assertions.
-   *
-   * @param actualValue      The actual value on which the assertion is.
-   * @param selfType         Type of this assertion class.
-   * @param columnAssertType Class of the assertion on the column.
-   * @param rowAssertType    Class of the assertion on the row.
-   */
-  AbstractDbOutputter(D actualValue, Class<A> selfType, Class<C> columnAssertType, Class<R> rowAssertType) {
-    super(selfType);
-    actual = actualValue;
-    columnPosition = new PositionWithColumns<A, C, Column>(selfType.cast(this), columnAssertType) {
-      @Override
-      protected String getDescription(int index) {
-        List<String> columnsNameList = actual.getColumnsNameList();
-        String columnName = columnsNameList.get(index);
-        return getColumnDescription(myself.getInfo(), index, columnName);
-      }
-    };
-    rowPosition = new Position<A, R, Row>(selfType.cast(this), rowAssertType) {
-      @Override
-      protected String getDescription(int index) {
-        return getRowDescription(myself.getInfo(), index);
-      }
-    };
-    withType(OutputType.PLAIN);
-  }
+    /**
+     * Position of navigation to row.
+     */
+    private final Position<A, R, Row> rowPosition;
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public R row() {
-    return rowPosition.getInstance(actual.getRowsList()).withType(outputType);
-  }
+    /**
+     * Constructor of the database assertions.
+     *
+     * @param actualValue      The actual value on which the assertion is.
+     * @param selfType         Type of this assertion class.
+     * @param columnAssertType Class of the assertion on the column.
+     * @param rowAssertType    Class of the assertion on the row.
+     */
+    AbstractDbOutputter(D actualValue, Class<A> selfType, Class<C> columnAssertType, Class<R> rowAssertType) {
+        super(selfType);
+        actual = actualValue;
+        columnPosition = new PositionWithColumns<A, C, Column>(selfType.cast(this), columnAssertType) {
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public R row(int index) {
-    return rowPosition.getInstance(actual.getRowsList(), index).withType(outputType);
-  }
+            @Override
+            protected String getDescription(int index) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
+        rowPosition = new Position<A, R, Row>(selfType.cast(this), rowAssertType) {
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public C column() {
-    return columnPosition.getInstance(actual.getColumnsList()).withType(outputType);
-  }
+            @Override
+            protected String getDescription(int index) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
+        withType(OutputType.PLAIN);
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public C column(int index) {
-    return columnPosition.getInstance(actual.getColumnsList(), index).withType(outputType);
-  }
+    @Override
+    public R row() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public C column(String columnName) {
-    return columnPosition.getInstance(actual.getColumnsList(), actual.getColumnsNameList(),
-        columnName, actual.getColumnLetterCase())
-      .withType(outputType);
-  }
+    @Override
+    public R row(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public C column() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public C column(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public C column(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

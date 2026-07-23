@@ -17,9 +17,7 @@ import static org.assertj.db.error.ShouldHaveChangesSizeGreater.shouldHaveChange
 import static org.assertj.db.error.ShouldHaveChangesSizeGreaterOrEqual.shouldHaveChangesSizeGreaterOrEqual;
 import static org.assertj.db.error.ShouldHaveChangesSizeLess.shouldHaveChangesSizeLess;
 import static org.assertj.db.error.ShouldHaveChangesSizeLessOrEqual.shouldHaveChangesSizeLessOrEqual;
-
 import java.util.List;
-
 import org.assertj.core.api.WritableAssertionInfo;
 import org.assertj.core.internal.Failures;
 import org.assertj.db.api.AbstractAssert;
@@ -34,120 +32,35 @@ import org.assertj.db.type.Changes;
  */
 public class AssertionsOnNumberOfChanges {
 
-  /**
-   * To notice failures in the assertion.
-   */
-  private static final Failures failures = Failures.instance();
+    /**
+     * To notice failures in the assertion.
+     */
+    private static final Failures failures = Failures.instance();
 
-  /**
-   * Private constructor.
-   */
-  private AssertionsOnNumberOfChanges() {
-    // Empty
-  }
-
-  /**
-   * Verifies that the number of changes is equal to the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param changes   The changes.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of changes is different to the number in parameter.
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfChanges(A assertion, WritableAssertionInfo info,
-                                                                   Changes changes, int expected) {
-    List<Change> changesList = changes.getChangesList();
-    int size = changesList.size();
-    if (size != expected) {
-      throw failures.failure(info, shouldHaveChangesSize(size, expected));
+    /**
+     * Private constructor.
+     */
+    private AssertionsOnNumberOfChanges() {
+        // Empty
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that the number of changes is greater than the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param changes   The changes.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of changes is less than or equal to the number in parameter.
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfChangesGreaterThan(A assertion, WritableAssertionInfo info,
-                                                                              Changes changes, int expected) {
-    List<Change> changesList = changes.getChangesList();
-    int size = changesList.size();
-    if (size <= expected) {
-      throw failures.failure(info, shouldHaveChangesSizeGreater(size, expected));
+    public static <A extends AbstractAssert<?>> A hasNumberOfChanges(A assertion, WritableAssertionInfo info, Changes changes, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that the number of changes is less to the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param changes   The changes.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of changes is greater than or equal to the number in parameter.
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfChangesLessThan(A assertion, WritableAssertionInfo info,
-                                                                           Changes changes, int expected) {
-    List<Change> changesList = changes.getChangesList();
-    int size = changesList.size();
-    if (size >= expected) {
-      throw failures.failure(info, shouldHaveChangesSizeLess(size, expected));
+    public static <A extends AbstractAssert<?>> A hasNumberOfChangesGreaterThan(A assertion, WritableAssertionInfo info, Changes changes, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that the number of changes is greater than or equal to the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param changes   The changes.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of changes is less than the number in parameter.
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfChangesGreaterThanOrEqualTo(A assertion, WritableAssertionInfo info,
-                                                                                       Changes changes, int expected) {
-    List<Change> changesList = changes.getChangesList();
-    int size = changesList.size();
-    if (size < expected) {
-      throw failures.failure(info, shouldHaveChangesSizeGreaterOrEqual(size, expected));
+    public static <A extends AbstractAssert<?>> A hasNumberOfChangesLessThan(A assertion, WritableAssertionInfo info, Changes changes, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
 
-  /**
-   * Verifies that the number of changes is less than or equal to the number in parameter.
-   *
-   * @param <A>       The type of the assertion which call this method.
-   * @param assertion The assertion which call this method.
-   * @param info      Writable information about an assertion.
-   * @param changes   The changes.
-   * @param expected  The number to compare to the size.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the number of changes is greater than the number in parameter.
-   */
-  public static <A extends AbstractAssert<?>> A hasNumberOfChangesLessThanOrEqualTo(A assertion, WritableAssertionInfo info,
-                                                                                    Changes changes, int expected) {
-    List<Change> changesList = changes.getChangesList();
-    int size = changesList.size();
-    if (size > expected) {
-      throw failures.failure(info, shouldHaveChangesSizeLessOrEqual(size, expected));
+    public static <A extends AbstractAssert<?>> A hasNumberOfChangesGreaterThanOrEqualTo(A assertion, WritableAssertionInfo info, Changes changes, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return assertion;
-  }
+
+    public static <A extends AbstractAssert<?>> A hasNumberOfChangesLessThanOrEqualTo(A assertion, WritableAssertionInfo info, Changes changes, int expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -21,26 +21,19 @@ import org.assertj.db.type.Table;
  *
  * @author Régis Pouiller
  */
-public class RequestRowOutputter
-  extends
-  AbstractRowOutputter<Request, RequestOutputter, RequestColumnOutputter, RequestColumnValueOutputter, RequestRowOutputter, RequestRowValueOutputter> {
+public class RequestRowOutputter extends AbstractRowOutputter<Request, RequestOutputter, RequestColumnOutputter, RequestColumnValueOutputter, RequestRowOutputter, RequestRowValueOutputter> {
 
-  /**
-   * Constructor.
-   *
-   * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param row    The row on which do assertion.
-   */
-  public RequestRowOutputter(RequestOutputter origin, Row row) {
-    super(origin, RequestRowOutputter.class, RequestRowValueOutputter.class, row);
-  }
+    /**
+     * Constructor.
+     *
+     * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param row    The row on which do assertion.
+     */
+    public RequestRowOutputter(RequestOutputter origin, Row row) {
+        super(origin, RequestRowOutputter.class, RequestRowValueOutputter.class, row);
+    }
 
-  /**
-   * Returns to level of assertion methods on a {@link Request}.
-   *
-   * @return a object of assertion methods on a {@link Request}.
-   */
-  public RequestOutputter returnToRequest() {
-    return returnToOrigin();
-  }
+    public RequestOutputter returnToRequest() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

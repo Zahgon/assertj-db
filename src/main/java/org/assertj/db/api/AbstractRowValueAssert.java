@@ -31,44 +31,30 @@ import org.assertj.db.type.Value;
  * @param <RV> The class of this assertion on the value (an sub-class of {@link AbstractRowValueAssert}).
  * @author Régis Pouiller
  */
-public abstract class AbstractRowValueAssert<D extends AbstractDbData<D>, A extends AbstractDbAssert<D, A, C, CV, R, RV>, C extends AbstractColumnAssert<D, A, C, CV, R, RV>, CV extends AbstractColumnValueAssert<D, A, C, CV, R, RV>, R extends AbstractRowAssert<D, A, C, CV, R, RV>, RV extends AbstractRowValueAssert<D, A, C, CV, R, RV>>
-  extends AbstractValueAssert<D, A, R, RV, C, CV, R, RV>
-  implements ToValueFromRow<RV>,
-  AssertOnColumnName<RV> {
+public abstract class AbstractRowValueAssert<D extends AbstractDbData<D>, A extends AbstractDbAssert<D, A, C, CV, R, RV>, C extends AbstractColumnAssert<D, A, C, CV, R, RV>, CV extends AbstractColumnValueAssert<D, A, C, CV, R, RV>, R extends AbstractRowAssert<D, A, C, CV, R, RV>, RV extends AbstractRowValueAssert<D, A, C, CV, R, RV>> extends AbstractValueAssert<D, A, R, RV, C, CV, R, RV> implements ToValueFromRow<RV>, AssertOnColumnName<RV> {
 
-  /**
-   * Constructor.
-   *
-   * @param selfType    Type of this assertion class : a sub-class of {@code AbstractValueAssert}.
-   * @param origin      The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param actualValue The value on which are the assertion methods.
-   */
-  AbstractRowValueAssert(Class<RV> selfType, R origin, Value actualValue) {
-    super(selfType, origin, actualValue);
-  }
+    /**
+     * Constructor.
+     *
+     * @param selfType    Type of this assertion class : a sub-class of {@code AbstractValueAssert}.
+     * @param origin      The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param actualValue The value on which are the assertion methods.
+     */
+    AbstractRowValueAssert(Class<RV> selfType, R origin, Value actualValue) {
+        super(selfType, origin, actualValue);
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public RV value(String columnName) {
-    return returnToOrigin().value(columnName);
-  }
+    @Override
+    public RV value(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public RV hasColumnName(String columnName) {
-    return AssertionsOnColumnName.hasColumnName(myself, info, value.getColumnName(), columnName, value.getColumnLetterCase());
-  }
+    @Override
+    public RV hasColumnName(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns to level of assertion methods on a {@link Row}.
-   *
-   * @return a object of assertion methods on a {@link Row}.
-   */
-  public R returnToRow() {
-    return returnToOrigin();
-  }
+    public R returnToRow() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

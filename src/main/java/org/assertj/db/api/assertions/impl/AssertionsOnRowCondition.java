@@ -17,9 +17,7 @@ import static org.assertj.db.error.ShouldBeEqual.shouldBeEqual;
 import static org.assertj.db.error.ShouldHaveColumnsSize.shouldHaveColumnsSize;
 import static org.assertj.db.error.ShouldSatisfy.shouldSatisfy;
 import static org.assertj.db.util.Values.areEqual;
-
 import java.util.List;
-
 import org.assertj.core.api.Condition;
 import org.assertj.core.api.WritableAssertionInfo;
 import org.assertj.core.internal.Failures;
@@ -36,67 +34,20 @@ import org.assertj.db.util.Values;
  */
 public class AssertionsOnRowCondition {
 
-  /**
-   * To notice failures in the assertion.
-   */
-  private static final Failures failures = Failures.instance();
+    /**
+     * To notice failures in the assertion.
+     */
+    private static final Failures failures = Failures.instance();
 
-  /**
-   * Private constructor.
-   */
-  private AssertionsOnRowCondition() {
-    // Empty
-  }
-
-  /**
-   * Verifies that the values of a row satisfy to conditions in parameter.
-   *
-   * @param <A>        The type of the assertion which call this method.
-   * @param assertion  The assertion which call this method.
-   * @param info       Writable information about an assertion.
-   * @param valuesList The actual value to validate.
-   * @param expected   The expected conditions.
-   * @return {@code this} assertion object.
-   * @throws AssertionError If the columns of the primary key are different to the names in parameters.
-   */
-  @SuppressWarnings("unchecked")
-  public static <A extends AbstractAssert<?>> A hasValuesSatisfying(A assertion, WritableAssertionInfo info,
-                                                                    List<Value> valuesList, Object... expected) {
-
-    if (valuesList.size() != expected.length) {
-      throw failures.failure(info, shouldHaveColumnsSize(valuesList.size(), expected.length));
+    /**
+     * Private constructor.
+     */
+    private AssertionsOnRowCondition() {
+        // Empty
     }
 
-    int index = 0;
-    for (Value value : valuesList) {
-      Object object = expected[index];
-
-      if (object instanceof Condition) {
-        Condition<Object> condition = (Condition<Object>) object;
-        if (!condition.matches(value.getValue())) {
-          Object actual = Values.getRepresentationFromValueInFrontOfExpected(value, object);
-          throw failures.failure(info, shouldSatisfy(index, actual, condition));
-        }
-        index++;
-        continue;
-      }
-
-      if (!value.isComparisonPossible(object)) {
-        throw failures.failure(info, shouldBeCompatible(value, object));
-      }
-
-      if (!areEqual(value, object)) {
-        if (value.getValueType() == ValueType.BYTES) {
-          throw failures.failure(info, shouldBeEqual(index));
-        } else {
-          Object actual = Values.getRepresentationFromValueInFrontOfExpected(value, object);
-          throw failures.failure(info, shouldBeEqual(index, actual, object));
-        }
-      }
-
-      index++;
+    @SuppressWarnings("unchecked")
+    public static <A extends AbstractAssert<?>> A hasValuesSatisfying(A assertion, WritableAssertionInfo info, List<Value> valuesList, Object... expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-    return assertion;
-  }
 }

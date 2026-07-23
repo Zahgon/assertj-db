@@ -23,31 +23,25 @@ import org.assertj.db.navigation.origin.Origin;
  * @param <O> The type of the assertion class of {@link org.assertj.db.navigation.origin.Origin}.
  * @author Régis Pouiller
  */
-public abstract class AbstractOutputterWithOrigin<E extends AbstractOutputterWithOrigin<E, O>, O extends Origin>
-  extends AbstractOutputter<E> {
+public abstract class AbstractOutputterWithOrigin<E extends AbstractOutputterWithOrigin<E, O>, O extends Origin> extends AbstractOutputter<E> {
 
-  /**
-   * The assertion of origin.
-   */
-  protected final O origin;
+    /**
+     * The assertion of origin.
+     */
+    protected final O origin;
 
-  /**
-   * Constructor.
-   *
-   * @param selfType Type of this assertion class : a sub-class of {@code AbstractOutputterWithOrigin}.
-   * @param origin   The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   */
-  AbstractOutputterWithOrigin(Class<E> selfType, O origin) {
-    super(selfType);
-    this.origin = origin;
-  }
+    /**
+     * Constructor.
+     *
+     * @param selfType Type of this assertion class : a sub-class of {@code AbstractOutputterWithOrigin}.
+     * @param origin   The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     */
+    AbstractOutputterWithOrigin(Class<E> selfType, O origin) {
+        super(selfType);
+        this.origin = origin;
+    }
 
-  /**
-   * Returns the assertion of origin (an instance of a sub-class of {@link org.assertj.db.navigation.origin.Origin}.
-   *
-   * @return The assertion of origin.
-   */
-  protected O returnToOrigin() {
-    return origin;
-  }
+    protected O returnToOrigin() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -20,84 +20,46 @@ package org.assertj.db.type.lettercase;
  */
 public enum CaseComparisons implements CaseComparison {
 
-  /**
-   * Comparison on {@link java.lang.String} which ignore the case.
-   */
-  IGNORE {
     /**
-     * {@inheritDoc}
+     * Comparison on {@link java.lang.String} which ignore the case.
      */
-    @Override
-    public String getComparisonName() {
-      return "IGNORE - Ignore the case";
-    }
+    IGNORE {
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public int compare(String value1, String value2) {
-      if (value1 == null) {
-        if (value2 == null) {
-          return 0;
-        } else {
-          return -1;
+        @Override
+        public String getComparisonName() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-      } else if (value2 == null) {
-        return 1;
-      }
-      return value1.compareToIgnoreCase(value2);
-    }
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean isEqual(String value1, String value2) {
-      if (value1 == null) {
-        return value2 == null;
-      }
-      return value1.equalsIgnoreCase(value2);
-    }
-  },
-  /**
-   * Comparison on {@link java.lang.String} which strictly consider the case.
-   */
-  STRICT {
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public String getComparisonName() {
-      return "STRICT - Strictly compare the case";
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public int compare(String value1, String value2) {
-      if (value1 == null) {
-        if (value2 == null) {
-          return 0;
-        } else {
-          return -1;
+        @Override
+        public int compare(String value1, String value2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-      } else if (value2 == null) {
-        return 1;
-      }
-      return value1.compareTo(value2);
+
+        @Override
+        public boolean isEqual(String value1, String value2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+    ,
+    /**
+     * Comparison on {@link java.lang.String} which strictly consider the case.
+     */
+    STRICT {
+
+        @Override
+        public String getComparisonName() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public int compare(String value1, String value2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public boolean isEqual(String value1, String value2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean isEqual(String value1, String value2) {
-      if (value1 == null) {
-        return value2 == null;
-      }
-      return value1.equals(value2);
-    }
-  }
 }

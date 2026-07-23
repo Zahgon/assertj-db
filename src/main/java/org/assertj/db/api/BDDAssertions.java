@@ -13,10 +13,8 @@
 package org.assertj.db.api;
 
 import static org.assertj.db.util.Descriptions.getDescription;
-
 import java.io.File;
 import java.io.IOException;
-
 import org.assertj.db.exception.AssertJDBException;
 import org.assertj.db.type.Changes;
 import org.assertj.db.type.ConnectionProvider;
@@ -103,63 +101,30 @@ import org.assertj.db.type.Table;
  */
 public final class BDDAssertions {
 
-  /**
-   * Private constructor of the entry point.
-   */
-  private BDDAssertions() {
-    // empty
-  }
+    /**
+     * Private constructor of the entry point.
+     */
+    private BDDAssertions() {
+        // empty
+    }
 
-  /**
-   * Creates a new instance of {@link TableAssert}.
-   *
-   * @param table The table to assert on.
-   * @return The created assertion object.
-   */
-  public static TableAssert then(Table table) {
-    return new TableAssert(table).as(getDescription(table));
-  }
+    public static TableAssert then(Table table) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a new instance of {@link RequestAssert}.
-   *
-   * @param request The request to assert on.
-   * @return The created assertion object.
-   */
-  public static RequestAssert then(Request request) {
-    return new RequestAssert(request).as(getDescription(request));
-  }
+    public static RequestAssert then(Request request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a new instance of {@link ChangesAssert}.
-   *
-   * @param changes The changes to assert on.
-   * @return The created assertion object.
-   */
-  public static ChangesAssert then(Changes changes) {
-    return new ChangesAssert(changes).as(getDescription(changes));
-  }
+    public static ChangesAssert then(Changes changes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Reads the bytes from a file and returns them.
-   *
-   * @param file The {@link File}
-   * @return The bytes of the file.
-   * @throws NullPointerException If the {@code file} field is {@code null}.
-   * @throws AssertJDBException   If triggered, this exception wrap a possible {@link IOException} during the loading.
-   */
-  public static byte[] bytesContentOf(File file) {
-    return Assertions.bytesContentOf(file);
-  }
+    public static byte[] bytesContentOf(File file) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Reads the bytes from a file in the classpath and returns them.
-   *
-   * @param resource The name of the file in the classpath.
-   * @return The bytes of the file.
-   * @throws NullPointerException If the {@code resource} field is {@code null}.
-   */
-  public static byte[] bytesContentFromClassPathOf(String resource) {
-    return Assertions.bytesContentFromClassPathOf(resource);
-  }
+    public static byte[] bytesContentFromClassPathOf(String resource) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

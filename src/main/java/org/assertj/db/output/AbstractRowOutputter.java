@@ -13,9 +13,7 @@
 package org.assertj.db.output;
 
 import static org.assertj.db.util.Descriptions.getRowValueDescription;
-
 import java.util.List;
-
 import org.assertj.db.navigation.Position;
 import org.assertj.db.navigation.PositionWithColumns;
 import org.assertj.db.navigation.ToValueFromRow;
@@ -37,79 +35,59 @@ import org.assertj.db.type.Value;
  * @param <RV> The class of this assertion on the value (an sub-class of {@link AbstractRowValueOutputter}).
  * @author Régis Pouiller
  */
-public abstract class AbstractRowOutputter<D extends AbstractDbData<D>, A extends AbstractDbOutputter<D, A, C, CV, R, RV>, C extends AbstractColumnOutputter<D, A, C, CV, R, RV>, CV extends AbstractColumnValueOutputter<D, A, C, CV, R, RV>, R extends AbstractRowOutputter<D, A, C, CV, R, RV>, RV extends AbstractRowValueOutputter<D, A, C, CV, R, RV>>
-  extends AbstractSubOutputter<D, A, R, RV, C, CV, R, RV>
-  implements RowElement,
-  ToValueFromRow<RV> {
+public abstract class AbstractRowOutputter<D extends AbstractDbData<D>, A extends AbstractDbOutputter<D, A, C, CV, R, RV>, C extends AbstractColumnOutputter<D, A, C, CV, R, RV>, CV extends AbstractColumnValueOutputter<D, A, C, CV, R, RV>, R extends AbstractRowOutputter<D, A, C, CV, R, RV>, RV extends AbstractRowValueOutputter<D, A, C, CV, R, RV>> extends AbstractSubOutputter<D, A, R, RV, C, CV, R, RV> implements RowElement, ToValueFromRow<RV> {
 
-  /**
-   * Position of navigation to value.
-   */
-  private final PositionWithColumns<R, RV, Value> valuePosition;
+    /**
+     * Position of navigation to value.
+     */
+    private final PositionWithColumns<R, RV, Value> valuePosition;
 
-  /**
-   * Row on which do the assertion.
-   */
-  private final Row row;
+    /**
+     * Row on which do the assertion.
+     */
+    private final Row row;
 
-  /**
-   * Constructor.
-   *
-   * @param originalDbOutputter The original assert. That could be a {@link RequestOutputter} or a {@link TableOutputter}.
-   * @param selfType            Type of this assertion class : a sub-class of {@code AbstractRowOutputter}.
-   * @param valueType           Class of the assert on the value : a sub-class of {@code AbstractRowValueOutputter}.
-   */
-  AbstractRowOutputter(A originalDbOutputter, Class<R> selfType, Class<RV> valueType, Row row) {
-    super(originalDbOutputter, selfType);
-    this.row = row;
-    valuePosition = new PositionWithColumns<R, RV, Value>(selfType.cast(this), valueType) {
-      @Override
-      protected String getDescription(int index) {
-        return getValueDescription(index);
-      }
-    };
-  }
+    /**
+     * Constructor.
+     *
+     * @param originalDbOutputter The original assert. That could be a {@link RequestOutputter} or a {@link TableOutputter}.
+     * @param selfType            Type of this assertion class : a sub-class of {@code AbstractRowOutputter}.
+     * @param valueType           Class of the assert on the value : a sub-class of {@code AbstractRowValueOutputter}.
+     */
+    AbstractRowOutputter(A originalDbOutputter, Class<R> selfType, Class<RV> valueType, Row row) {
+        super(originalDbOutputter, selfType);
+        this.row = row;
+        valuePosition = new PositionWithColumns<R, RV, Value>(selfType.cast(this), valueType) {
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  protected String getValueDescription(int index) {
-    List<String> columnsNameList = row.getColumnsNameList();
-    String columnName = columnsNameList.get(index);
-    return getRowValueDescription(info, index, columnName);
-  }
+            @Override
+            protected String getDescription(int index) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  protected Position<R, RV, Value> getValuePosition() {
-    return valuePosition;
-  }
+    @Override
+    protected String getValueDescription(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  protected List<Value> getValuesList() {
-    return row.getValuesList();
-  }
+    @Override
+    protected Position<R, RV, Value> getValuePosition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public RV value(String columnName) {
-    return valuePosition.getInstance(getValuesList(), row.getColumnsNameList(), columnName, row.getColumnLetterCase())
-      .withType(outputType);
-  }
+    @Override
+    protected List<Value> getValuesList() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  protected String getOutput(Output outputType) {
-    return outputType.getRowOutput(info, row);
-  }
+    @Override
+    public RV value(String columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    protected String getOutput(Output outputType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

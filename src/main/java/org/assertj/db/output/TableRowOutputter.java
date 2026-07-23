@@ -20,26 +20,19 @@ import org.assertj.db.type.Table;
  *
  * @author Régis Pouiller
  */
-public class TableRowOutputter
-  extends
-  AbstractRowOutputter<Table, TableOutputter, TableColumnOutputter, TableColumnValueOutputter, TableRowOutputter, TableRowValueOutputter> {
+public class TableRowOutputter extends AbstractRowOutputter<Table, TableOutputter, TableColumnOutputter, TableColumnValueOutputter, TableRowOutputter, TableRowValueOutputter> {
 
-  /**
-   * Constructor.
-   *
-   * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param row    The row on which do assertion.
-   */
-  public TableRowOutputter(TableOutputter origin, Row row) {
-    super(origin, TableRowOutputter.class, TableRowValueOutputter.class, row);
-  }
+    /**
+     * Constructor.
+     *
+     * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param row    The row on which do assertion.
+     */
+    public TableRowOutputter(TableOutputter origin, Row row) {
+        super(origin, TableRowOutputter.class, TableRowValueOutputter.class, row);
+    }
 
-  /**
-   * Returns to level of assertion methods on a {@link Table}.
-   *
-   * @return a object of assertion methods on a {@link Table}.
-   */
-  public TableOutputter returnToTable() {
-    return returnToOrigin();
-  }
+    public TableOutputter returnToTable() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

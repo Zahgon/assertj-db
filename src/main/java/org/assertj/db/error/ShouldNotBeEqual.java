@@ -23,43 +23,32 @@ import org.assertj.core.error.ErrorMessageFactory;
  */
 public class ShouldNotBeEqual extends BasicErrorMessageFactory {
 
-  private static final String EXPECTED_MESSAGE = "%nExpecting:%n  <%s>%nnot to be equal to: %n  <%s>";
-  private static final String EXPECTED_MESSAGE_BUT_NOT = "%nExpecting to be not equal to the value but was equal";
+    private static final String EXPECTED_MESSAGE = "%nExpecting:%n  <%s>%nnot to be equal to: %n  <%s>";
 
-  /**
-   * Constructor.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   */
-  private ShouldNotBeEqual(Object actual, Object expected) {
-    super(EXPECTED_MESSAGE, actual, expected);
-  }
+    private static final String EXPECTED_MESSAGE_BUT_NOT = "%nExpecting to be not equal to the value but was equal";
 
-  /**
-   * Constructor.
-   */
-  private ShouldNotBeEqual() {
-    super(EXPECTED_MESSAGE_BUT_NOT);
-  }
+    /**
+     * Constructor.
+     *
+     * @param actual   The actual value in the failed assertion.
+     * @param expected The expected value to compare to.
+     */
+    private ShouldNotBeEqual(Object actual, Object expected) {
+        super(EXPECTED_MESSAGE, actual, expected);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeEqual}</code>.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldNotBeEqual(Object actual, Object expected) {
-    return new ShouldNotBeEqual(actual, expected);
-  }
+    /**
+     * Constructor.
+     */
+    private ShouldNotBeEqual() {
+        super(EXPECTED_MESSAGE_BUT_NOT);
+    }
 
-  /**
-   * Creates a new <code>{@link ShouldNotBeEqual}</code>.
-   *
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldNotBeEqual() {
-    return new ShouldNotBeEqual();
-  }
+    public static ErrorMessageFactory shouldNotBeEqual(Object actual, Object expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static ErrorMessageFactory shouldNotBeEqual() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

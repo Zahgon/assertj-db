@@ -20,25 +20,19 @@ import org.assertj.db.type.Table;
  *
  * @author Régis Pouiller
  */
-public class TableRowAssert
-  extends AbstractRowAssert<Table, TableAssert, TableColumnAssert, TableColumnValueAssert, TableRowAssert, TableRowValueAssert> {
+public class TableRowAssert extends AbstractRowAssert<Table, TableAssert, TableColumnAssert, TableColumnValueAssert, TableRowAssert, TableRowValueAssert> {
 
-  /**
-   * Constructor.
-   *
-   * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
-   * @param row    The row on which do assertion.
-   */
-  public TableRowAssert(TableAssert origin, Row row) {
-    super(origin, TableRowAssert.class, TableRowValueAssert.class, row);
-  }
+    /**
+     * Constructor.
+     *
+     * @param origin The assertion of {@link org.assertj.db.navigation.origin.Origin}.
+     * @param row    The row on which do assertion.
+     */
+    public TableRowAssert(TableAssert origin, Row row) {
+        super(origin, TableRowAssert.class, TableRowValueAssert.class, row);
+    }
 
-  /**
-   * Returns to level of assertion methods on a {@link Table}.
-   *
-   * @return a object of assertion methods on a {@link Table}.
-   */
-  public TableAssert returnToTable() {
-    return returnToOrigin();
-  }
+    public TableAssert returnToTable() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

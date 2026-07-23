@@ -22,43 +22,32 @@ import org.assertj.core.error.ErrorMessageFactory;
  */
 public class ShouldBeEqualWithStartPoint extends BasicErrorMessageFactory {
 
-  private static final String EXPECTED_MESSAGE = "%nExpecting that start point:%n  <%s>%nto be equal to: %n  <%s>";
-  private static final String EXPECTED_MESSAGE_WITHOUT_VALUES = "%nExpecting that start point to be equal to the expected value but was not equal";
+    private static final String EXPECTED_MESSAGE = "%nExpecting that start point:%n  <%s>%nto be equal to: %n  <%s>";
 
-  /**
-   * Constructor.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   */
-  public ShouldBeEqualWithStartPoint(Object actual, Object expected) {
-    super(EXPECTED_MESSAGE, actual, expected);
-  }
+    private static final String EXPECTED_MESSAGE_WITHOUT_VALUES = "%nExpecting that start point to be equal to the expected value but was not equal";
 
-  /**
-   * Constructor.
-   */
-  private ShouldBeEqualWithStartPoint() {
-    super(EXPECTED_MESSAGE_WITHOUT_VALUES);
-  }
+    /**
+     * Constructor.
+     *
+     * @param actual   The actual value in the failed assertion.
+     * @param expected The expected value to compare to.
+     */
+    public ShouldBeEqualWithStartPoint(Object actual, Object expected) {
+        super(EXPECTED_MESSAGE, actual, expected);
+    }
 
-  /**
-   * Creates a new <code>{@link org.assertj.db.error.ShouldBeEqualWithStartPoint}</code>.
-   *
-   * @param actual   The actual value in the failed assertion.
-   * @param expected The expected value to compare to.
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldBeEqualWithStartPoint(Object actual, Object expected) {
-    return new ShouldBeEqualWithStartPoint(actual, expected);
-  }
+    /**
+     * Constructor.
+     */
+    private ShouldBeEqualWithStartPoint() {
+        super(EXPECTED_MESSAGE_WITHOUT_VALUES);
+    }
 
-  /**
-   * Creates a new <code>{@link org.assertj.db.error.ShouldBeEqualWithStartPoint}</code>.
-   *
-   * @return the created {@code ErrorMessageFactory}.
-   */
-  public static ErrorMessageFactory shouldBeEqualWithStartPoint() {
-    return new ShouldBeEqualWithStartPoint();
-  }
+    public static ErrorMessageFactory shouldBeEqualWithStartPoint(Object actual, Object expected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static ErrorMessageFactory shouldBeEqualWithStartPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

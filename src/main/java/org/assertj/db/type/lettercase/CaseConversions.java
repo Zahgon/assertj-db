@@ -20,70 +20,52 @@ package org.assertj.db.type.lettercase;
  */
 public enum CaseConversions implements CaseConversion {
 
-  /**
-   * Lower conversion of the case of a {@link java.lang.String}.
-   */
-  LOWER {
     /**
-     * {@inheritDoc}
+     * Lower conversion of the case of a {@link java.lang.String}.
      */
-    @Override
-    public String getConversionName() {
-      return "LOWER - Lower case conversion";
+    LOWER {
+
+        @Override
+        public String getConversionName() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public String convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+    ,
+    /**
+     * Upper conversion of the case of a {@link java.lang.String}.
+     */
+    UPPER {
+
+        @Override
+        public String getConversionName() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public String convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+    ,
+    /**
+     * No conversion of the case of a {@link java.lang.String}.
+     */
+    NO {
+
+        @Override
+        public String getConversionName() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public String convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public String convert(String value) {
-      if (value == null) {
-        return null;
-      }
-      return value.toLowerCase();
-    }
-  },
-  /**
-   * Upper conversion of the case of a {@link java.lang.String}.
-   */
-  UPPER {
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public String getConversionName() {
-      return "UPPER - Upper case conversion";
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public String convert(String value) {
-      if (value == null) {
-        return null;
-      }
-      return value.toUpperCase();
-    }
-  },
-  /**
-   * No conversion of the case of a {@link java.lang.String}.
-   */
-  NO {
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public String getConversionName() {
-      return "NO - No case conversion";
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public String convert(String value) {
-      return value;
-    }
-  }
 }

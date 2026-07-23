@@ -17,7 +17,6 @@ import java.sql.Time;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.assertj.core.api.WritableAssertionInfo;
 import org.assertj.db.type.Change;
 import org.assertj.db.type.Changes;
@@ -40,227 +39,94 @@ import org.assertj.db.type.ValueType;
  */
 public enum OutputType implements Output {
 
-  /**
-   * Plain output.
-   *
-   * @see PlainOutput
-   */
-  PLAIN(PlainOutput.INSTANCE),
-  /**
-   * Html output.
-   *
-   * @see HtmlOutput
-   */
-  HTML(HtmlOutput.INSTANCE);
+    /**
+     * Plain output.
+     *
+     * @see PlainOutput
+     */
+    PLAIN(PlainOutput.INSTANCE),
+    /**
+     * Html output.
+     *
+     * @see HtmlOutput
+     */
+    HTML(HtmlOutput.INSTANCE);
 
-  /**
-   * The implementation of the output.
-   */
-  private final Output displayer;
+    /**
+     * The implementation of the output.
+     */
+    private final Output displayer;
 
-  /**
-   * Constructor.
-   *
-   * @param displayer The implementation of the output.
-   */
-  OutputType(Output displayer) {
-    this.displayer = displayer;
-  }
-
-  /**
-   * Returns the data name of the change.
-   *
-   * @param change The change.
-   * @return The data name.
-   */
-  static String getDataName(Change change) {
-    DataType dataType = change.getDataType();
-    String dataName = change.getDataName();
-    if (dataType == DataType.REQUEST && dataName.length() > 30) {
-      dataName = dataName.substring(0, 30) + "...";
+    /**
+     * Constructor.
+     *
+     * @param displayer The implementation of the output.
+     */
+    OutputType(Output displayer) {
+        this.displayer = displayer;
     }
-    return dataName;
-  }
 
-  /**
-   * Returns a text representing the type of values.
-   *
-   * @param values The values.
-   * @return The text.
-   */
-  static String getType(Value... values) {
-    for (Value value : values) {
-      if (value.getValue() != null) {
-        return "(" + value.getValueTypeRepresentation() + ")";
-      }
+    static String getDataName(Change change) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return "(" + ValueType.NOT_IDENTIFIED + ")";
-  }
 
-  /**
-   * Returns the text representing a value.
-   *
-   * @param value The value
-   * @return The text.
-   */
-  static String getText(Value value) {
-    Object object = value.getValue();
-    ValueType type = value.getValueType();
-    if (type == ValueType.BYTES) {
-      return "...";
+    static String getType(Value... values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    if (type == ValueType.DATE_TIME) {
-      return "" + DateTimeValue.from((Timestamp) object);
+
+    static String getText(Value value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    if (type == ValueType.DATE) {
-      return "" + DateValue.from((Date) object);
+
+    static List<String> getTypesList(Row... rows) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    if (type == ValueType.TIME) {
-      return "" + TimeValue.from((Time) object);
-    } else {
-      return "" + object;
+
+    static StringBuilder[] getPksValueStringBuilder(Row... rows) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  /**
-   * Returns the labels for the columns corresponding to the type of the values of the column.
-   *
-   * @param rows The rows.
-   * @return The labels.
-   */
-  static List<String> getTypesList(Row... rows) {
-    List<String> typesList = new ArrayList<>();
-    Row row0 = null;
-    for (Row row : rows) {
-      if (row != null) {
-        row0 = row;
-        break;
-      }
+    static StringBuilder[] getPksValueStringBuilder(Change... changes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    if (row0 != null) {
-      int index = 0;
-      for (; index < row0.getColumnsNameList().size(); index++) {
-        List<Value> valuesList = new ArrayList<>();
-        for (Row row : rows) {
-          if (row != null) {
-            Value value = row.getValuesList().get(index);
-            valuesList.add(value);
-          }
-        }
-        String type = OutputType.getType(valuesList.toArray(new Value[0]));
-        typesList.add(type);
-      }
+
+    @Override
+    public String getTableOutput(WritableAssertionInfo info, Table table) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return typesList;
-  }
 
-  /**
-   * Returns a {@code StringBuilder} representing the values of the primary key.
-   *
-   * @param rows The rows
-   * @return The output.
-   */
-  static StringBuilder[] getPksValueStringBuilder(Row... rows) {
-    List<StringBuilder> stringBuildersList = new ArrayList<>();
-    for (Row row : rows) {
-      List<Value> pksValueList = row.getPksValueList();
-      StringBuilder pksValueStringBuilder = new StringBuilder();
-      for (Value pkValue : pksValueList) {
-        if (pksValueStringBuilder.length() > 0) {
-          pksValueStringBuilder.append(", ");
-        }
-        pksValueStringBuilder.append(getText(pkValue));
-      }
-      stringBuildersList.add(pksValueStringBuilder);
+    @Override
+    public String getRequestOutput(WritableAssertionInfo info, Request request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return stringBuildersList.toArray(new StringBuilder[0]);
-  }
 
-  /**
-   * Returns a {@code StringBuilder} representing the values of the primary key.
-   *
-   * @param changes The changes
-   * @return The output.
-   */
-  static StringBuilder[] getPksValueStringBuilder(Change... changes) {
-    List<StringBuilder> stringBuildersList = new ArrayList<>();
-    for (Change change : changes) {
-      List<Value> pksValueList = change.getPksValueList();
-      StringBuilder pksValueStringBuilder = new StringBuilder();
-      for (Value pkValue : pksValueList) {
-        if (pksValueStringBuilder.length() > 0) {
-          pksValueStringBuilder.append(", ");
-        }
-        pksValueStringBuilder.append(getText(pkValue));
-      }
-      stringBuildersList.add(pksValueStringBuilder);
+    @Override
+    public String getChangesOutput(WritableAssertionInfo info, Changes changes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return stringBuildersList.toArray(new StringBuilder[0]);
-  }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String getTableOutput(WritableAssertionInfo info, Table table) {
-    return displayer.getTableOutput(info, table);
-  }
+    @Override
+    public String getChangeOutput(WritableAssertionInfo info, Change change) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String getRequestOutput(WritableAssertionInfo info, Request request) {
-    return displayer.getRequestOutput(info, request);
-  }
+    @Override
+    public String getRowOutput(WritableAssertionInfo info, Row row) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String getChangesOutput(WritableAssertionInfo info, Changes changes) {
-    return displayer.getChangesOutput(info, changes);
-  }
+    @Override
+    public String getColumnOutput(WritableAssertionInfo info, Column column) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String getChangeOutput(WritableAssertionInfo info, Change change) {
-    return displayer.getChangeOutput(info, change);
-  }
+    @Override
+    public String getChangeColumnOutput(WritableAssertionInfo info, String columnName, Value valueAtStartPoint, Value valueAtEndPoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String getRowOutput(WritableAssertionInfo info, Row row) {
-    return displayer.getRowOutput(info, row);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String getColumnOutput(WritableAssertionInfo info, Column column) {
-    return displayer.getColumnOutput(info, column);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String getChangeColumnOutput(WritableAssertionInfo info, String columnName,
-                                      Value valueAtStartPoint, Value valueAtEndPoint) {
-
-    return displayer.getChangeColumnOutput(info, columnName, valueAtStartPoint, valueAtEndPoint);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String getValueOutput(WritableAssertionInfo info, Value value) {
-    return displayer.getValueOutput(info, value);
-  }
+    @Override
+    public String getValueOutput(WritableAssertionInfo info, Value value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

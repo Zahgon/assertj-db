@@ -14,7 +14,6 @@ package org.assertj.db.type;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-
 import org.assertj.db.type.lettercase.LetterCase;
 import org.assertj.db.type.lettercase.WithLetterCase;
 
@@ -29,97 +28,65 @@ import org.assertj.db.type.lettercase.WithLetterCase;
  */
 public abstract class AbstractDbElement<D extends AbstractDbElement<D>> implements DbElement, WithLetterCase {
 
-  /**
-   * Class of the element.
-   */
-  protected final D myself;
-  /**
-   * Database connection provider.
-   */
-  private final ConnectionProvider connectionProvider;
+    /**
+     * Class of the element.
+     */
+    protected final D myself;
 
-  /**
-   * Constructor.
-   *
-   * @param selfType           Class of this element : a subclass of {@code AbstractDbElement}.
-   * @param connectionProvider The {@link ConnectionProvider} to connect to the database (must be not {@code null}).
-   * @throws NullPointerException If {@code connectionProvider} is {@code null}.
-   */
-  protected AbstractDbElement(Class<D> selfType, ConnectionProvider connectionProvider) {
-    this.myself = selfType.cast(this);
-    if (connectionProvider == null) {
-      throw new IllegalArgumentException("connectionProvider can not be null");
+    /**
+     * Database connection provider.
+     */
+    private final ConnectionProvider connectionProvider;
+
+    /**
+     * Constructor.
+     *
+     * @param selfType           Class of this element : a subclass of {@code AbstractDbElement}.
+     * @param connectionProvider The {@link ConnectionProvider} to connect to the database (must be not {@code null}).
+     * @throws NullPointerException If {@code connectionProvider} is {@code null}.
+     */
+    protected AbstractDbElement(Class<D> selfType, ConnectionProvider connectionProvider) {
+        this.myself = selfType.cast(this);
+        if (connectionProvider == null) {
+            throw new IllegalArgumentException("connectionProvider can not be null");
+        }
+        this.connectionProvider = connectionProvider;
     }
-    this.connectionProvider = connectionProvider;
-  }
 
-  /**
-   * Only used for tests.
-   *
-   * @param selfType Class of DbElement.
-   */
-  protected AbstractDbElement(Class<D> selfType) {
-    this.myself = selfType.cast(this);
-    this.connectionProvider = null;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public LetterCase getColumnLetterCase() {
-    return this.connectionProvider.getColumnLetterCase();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public LetterCase getPrimaryKeyLetterCase() {
-    return this.connectionProvider.getPrimaryKeyLetterCase();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public LetterCase getTableLetterCase() {
-    return this.connectionProvider.getTableLetterCase();
-  }
-
-  /**
-   * Return the connectionProvider.
-   *
-   * @return The {@link ConnectionProvider} to connect.
-   */
-  public ConnectionProvider getConnectionProvider() {
-    return connectionProvider;
-  }
-
-  /**
-   * Returns a {@link Connection} from the {@link ConnectionProvider}
-   *
-   * @return A {@link Connection} from connectionProvider
-   * @throws SQLException         SQL Exception
-   * @throws NullPointerException this connection provider is null
-   */
-  protected Connection getConnection() throws SQLException {
-    if (connectionProvider == null) {
-      throw new NullPointerException("connectionProvider must be not null");
+    /**
+     * Only used for tests.
+     *
+     * @param selfType Class of DbElement.
+     */
+    protected AbstractDbElement(Class<D> selfType) {
+        this.myself = selfType.cast(this);
+        this.connectionProvider = null;
     }
-    return connectionProvider.getConnection();
-  }
 
-  /**
-   * Returns a {@link SchemaMetadata} from the {@link ConnectionProvider}
-   *
-   * @return A {@link SchemaMetadata} from connectionProvider
-   * @throws NullPointerException this connection provider is null
-   */
-  protected SchemaMetadata getMetaData() {
-    if (connectionProvider == null) {
-      throw new NullPointerException("connectionProvider must be not null");
+    @Override
+    public LetterCase getColumnLetterCase() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return connectionProvider.getMetaData();
-  }
+
+    @Override
+    public LetterCase getPrimaryKeyLetterCase() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public LetterCase getTableLetterCase() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public ConnectionProvider getConnectionProvider() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected Connection getConnection() throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected SchemaMetadata getMetaData() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
